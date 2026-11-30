@@ -1,0 +1,85 @@
+{
+ "stadium": "monaco",
+ "views": [
+  {
+   "file": "vues/vue_01.jpg",
+   "thumb": "vues/vue_01_mini.jpg",
+   "seat": "HON/H5/6/14",
+   "eye": [
+    -18.5,
+    6.02,
+    -42.94
+   ]
+  },
+  {
+   "file": "vues/vue_02.jpg",
+   "thumb": "vues/vue_02_mini.jpg",
+   "seat": "HON/H9/4/14",
+   "eye": [
+    -77.611,
+    4.9,
+    -41.34
+   ]
+  },
+  {
+   "file": "vues/vue_03.jpg",
+   "thumb": "vues/vue_03_mini.jpg",
+   "seat": "POP/P5/6/14",
+   "eye": [
+    -18.5,
+    6.02,
+    42.94
+   ]
+  },
+  {
+   "file": "vues/vue_04.jpg",
+   "thumb": "vues/vue_04_mini.jpg",
+   "seat": "POP/P9/4/14",
+   "eye": [
+    40.611,
+    4.9,
+    41.34
+   ]
+  },
+  {
+   "file": "vues/vue_05.jpg",
+   "thumb": "vues/vue_05_mini.jpg",
+   "seat": "SEC/W3/5/15",
+   "eye": [
+    -76.64,
+    3.81,
+    5.375
+   ]
+  },
+  {
+   "file": "vues/vue_06.jpg",
+   "thumb": "vues/vue_06_mini.jpg",
+   "seat": "SEC/W4/4/15",
+   "eye": [
+    -75.84,
+    3.61,
+    20.625
+   ]
+  },
+  {
+   "file": "vues/vue_07.jpg",
+   "thumb": "vues/vue_07_mini.jpg",
+   "seat": "VIR/E4/4/9",
+   "eye": [
+    84.053,
+    4.04,
+    -4.859
+   ]
+  },
+  {
+   "file": "vues/vue_08.jpg",
+   "thumb": "vues/vue_08_mini.jpg",
+   "seat": "VIR/E6/3/9",
+   "eye": [
+    76.568,
+    3.5549999999999997,
+    -22.73
+   ]
+  }
+ ]
+}

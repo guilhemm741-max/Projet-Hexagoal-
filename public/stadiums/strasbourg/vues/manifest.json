@@ -1,0 +1,85 @@
+{
+ "stadium": "strasbourg",
+ "views": [
+  {
+   "file": "vues/vue_01.jpg",
+   "thumb": "vues/vue_01_mini.jpg",
+   "seat": "SUD/S5/5/14",
+   "eye": [
+    9.938,
+    4.17,
+    45.64
+   ]
+  },
+  {
+   "file": "vues/vue_02.jpg",
+   "thumb": "vues/vue_02_mini.jpg",
+   "seat": "SUD/S8/4/14",
+   "eye": [
+    54.563,
+    3.82,
+    44.84
+   ]
+  },
+  {
+   "file": "vues/vue_03.jpg",
+   "thumb": "vues/vue_03_mini.jpg",
+   "seat": "SUD/SH13/7/14",
+   "eye": [
+    9.938,
+    17.53,
+    62.44
+   ]
+  },
+  {
+   "file": "vues/vue_04.jpg",
+   "thumb": "vues/vue_04_mini.jpg",
+   "seat": "NOR/N4/5/16",
+   "eye": [
+    -0.25,
+    4.555,
+    -42.64
+   ]
+  },
+  {
+   "file": "vues/vue_05.jpg",
+   "thumb": "vues/vue_05_mini.jpg",
+   "seat": "NOR/N6/4/16",
+   "eye": [
+    -33.05,
+    4.08,
+    -41.84
+   ]
+  },
+  {
+   "file": "vues/vue_06.jpg",
+   "thumb": "vues/vue_06_mini.jpg",
+   "seat": "NOR/NH12/6/16",
+   "eye": [
+    -0.25,
+    18.284999999999997,
+    -57.04
+   ]
+  },
+  {
+   "file": "vues/vue_07.jpg",
+   "thumb": "vues/vue_07_mini.jpg",
+   "seat": "OUE/O5/9/13",
+   "eye": [
+    -65.84,
+    5.675,
+    12.375
+   ]
+  },
+  {
+   "file": "vues/vue_08.jpg",
+   "thumb": "vues/vue_08_mini.jpg",
+   "seat": "OUE/O6/7/13",
+   "eye": [
+    -64.24,
+    4.87,
+    25.625
+   ]
+  }
+ ]
+}
