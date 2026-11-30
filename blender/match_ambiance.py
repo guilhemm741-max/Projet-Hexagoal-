@@ -183,7 +183,7 @@ def build_realistic_crowd(layout, col, lib_path, cam_seat=None, fill=0.95, seed=
                         continue
                     x, y, z = s["p"]
                     yaw = s.get("y", 0.0)
-                    blocked = False
+                    blocked = near = False
                     for cp, cy in cams:
                         # personne juste devant l'objectif : place laissée vide (vue dégagée, comme sur une photo)
                         fx, fz = math.sin(cy), math.cos(cy)
@@ -192,9 +192,12 @@ def build_realistic_crowd(layout, col, lib_path, cam_seat=None, fill=0.95, seed=
                         side = abs(dx * fz - dz * fx)
                         if 0.2 < ahead < 2.6 and side < 0.45:
                             blocked = True
+                        # voisins immédiats (même rang / rang devant) : assis, sinon leurs bras masquent le bord du cadre
+                        if -0.6 < ahead < 1.6 and side < 1.3:
+                            near = True
                     if blocked:
                         continue
-                    standing = rnd.random() < st_share
+                    standing = not near and rnd.random() < st_share
                     u = rnd.random()
                     style = "maillot" if u < jersey_share * 0.8 else "maillot2" if u < jersey_share else "civil"
                     pool = by.get((not standing, style)) or by.get((not standing, "civil"))
