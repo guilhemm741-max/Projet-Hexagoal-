@@ -28,6 +28,8 @@ export class SeatIndex {
               n: s.n,
               p: s.p,
               status: s.s ?? 'available',
+              yaw: s.y ?? null,
+              color: s.c ?? null,
               tribuneRef: t,
               blockRef: b,
             };

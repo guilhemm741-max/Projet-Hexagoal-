@@ -1,0 +1,310 @@
+{
+ "version": 2,
+ "id": "lehavre",
+ "name": "Stade Océane (CMA CGM)",
+ "city": "Le Havre",
+ "club": "HAVRE AC",
+ "capacity": 25178,
+ "location": {
+  "lat": 49.4987,
+  "lon": 0.1697
+ },
+ "bearing": 178.4,
+ "clubColors": [
+  "#6ec1e4",
+  "#0f2a5c"
+ ],
+ "notes": "Bol continu à angles arrondis enveloppé d'une peau de coussins ETFE bleus (façade et toiture, ~32 000 m²), toiture photovoltaïque, tribune d'honneur plus profonde avec loges. Sièges bleu ciel et marine (couleurs du HAC). +X vers le sud réel.",
+ "sources": [
+  "Imagerie Esri World Imagery (zoom 18, image redressée et mesurée)",
+  "structurae — Stade Océane",
+  "architizer — Stade Océane (SCAU / KSS)",
+  "StadiumDB — Stade Océane",
+  "OpenStreetMap way/238067304"
+ ],
+ "pitch": {
+  "length": 105,
+  "width": 68
+ },
+ "front": {
+  "north": 7,
+  "south": 7,
+  "east": 10,
+  "west": 10
+ },
+ "corners": {
+  "ne": 20,
+  "nw": 20,
+  "se": 20,
+  "sw": 20
+ },
+ "defaults": {
+  "tier": {
+   "tread": 0.8,
+   "cValue": 0.09,
+   "aisleWidth": 1.1,
+   "seatWidth": 0.5,
+   "rowLabels": "numbers",
+   "blockLength": 15
+  }
+ },
+ "stands": [
+  {
+   "id": "OUE",
+   "name": "Tribune Ouest (honneur)",
+   "pieces": [
+    {
+     "piece": "corner:sw",
+     "from": 0.5
+    },
+    {
+     "piece": "south"
+    },
+    {
+     "piece": "corner:se",
+     "to": 0.5
+    }
+   ],
+   "tiers": [
+    {
+     "name": "Bas",
+     "rows": 27,
+     "blockPrefix": "O",
+     "firstRowHeight": 1.2,
+     "vomitory": {
+      "fromRow": 12,
+      "rows": 3,
+      "width": 2.4,
+      "everyBlocks": 2
+     },
+     "boxes": {
+      "height": 3.2
+     }
+    },
+    {
+     "name": "Haut",
+     "rows": 12,
+     "blockPrefix": "OH",
+     "pieces": [
+      1
+     ],
+     "overhang": 3,
+     "clearance": 4.0,
+     "fasciaColor": "#0f2a5c"
+    }
+   ],
+   "seats": {
+    "colors": [
+     "#6ec1e4",
+     "#0f2a5c"
+    ],
+    "pattern": "mix",
+    "weights": [
+     0.7,
+     0.3
+    ]
+   },
+   "roof": {
+    "type": "cantilever",
+    "frontV": -2,
+    "frontH": 22,
+    "backV": 32,
+    "backH": 21,
+    "thickness": 0.9,
+    "fascia": 1.5,
+    "color": "#1f45b8",
+    "underside": "#dfe6ee"
+   },
+   "facade": {
+    "material": "mesh",
+    "color": "#2147c2",
+    "height": 21
+   }
+  },
+  {
+   "id": "EST",
+   "name": "Tribune Est",
+   "pieces": [
+    {
+     "piece": "corner:ne",
+     "from": 0.5
+    },
+    {
+     "piece": "north"
+    },
+    {
+     "piece": "corner:nw",
+     "to": 0.5
+    }
+   ],
+   "tiers": [
+    {
+     "name": "Bas",
+     "rows": 28,
+     "blockPrefix": "E",
+     "firstRowHeight": 1.2,
+     "vomitory": {
+      "fromRow": 12,
+      "rows": 3,
+      "width": 2.4,
+      "everyBlocks": 2
+     }
+    }
+   ],
+   "seats": {
+    "colors": [
+     "#6ec1e4",
+     "#0f2a5c"
+    ],
+    "pattern": "mix",
+    "weights": [
+     0.7,
+     0.3
+    ]
+   },
+   "roof": {
+    "type": "cantilever",
+    "frontV": -2,
+    "frontH": 22,
+    "backV": 32,
+    "backH": 21,
+    "thickness": 0.9,
+    "fascia": 1.5,
+    "color": "#1f45b8",
+    "underside": "#dfe6ee"
+   },
+   "facade": {
+    "material": "mesh",
+    "color": "#2147c2",
+    "height": 21
+   }
+  },
+  {
+   "id": "NOR",
+   "name": "Tribune Nord",
+   "pieces": [
+    {
+     "piece": "corner:nw",
+     "from": 0.5
+    },
+    {
+     "piece": "west"
+    },
+    {
+     "piece": "corner:sw",
+     "to": 0.5
+    }
+   ],
+   "tiers": [
+    {
+     "name": "Bas",
+     "rows": 31,
+     "blockPrefix": "N",
+     "firstRowHeight": 1.2,
+     "vomitory": {
+      "fromRow": 12,
+      "rows": 3,
+      "width": 2.4,
+      "everyBlocks": 2
+     }
+    }
+   ],
+   "seats": {
+    "colors": [
+     "#6ec1e4",
+     "#0f2a5c"
+    ],
+    "pattern": "mix",
+    "weights": [
+     0.7,
+     0.3
+    ]
+   },
+   "roof": {
+    "type": "cantilever",
+    "frontV": -2,
+    "frontH": 22,
+    "backV": 32,
+    "backH": 21,
+    "thickness": 0.9,
+    "fascia": 1.5,
+    "color": "#1f45b8",
+    "underside": "#dfe6ee"
+   },
+   "facade": {
+    "material": "mesh",
+    "color": "#2147c2",
+    "height": 21
+   }
+  },
+  {
+   "id": "SUD",
+   "name": "Tribune Sud",
+   "pieces": [
+    {
+     "piece": "corner:se",
+     "from": 0.5
+    },
+    {
+     "piece": "east"
+    },
+    {
+     "piece": "corner:ne",
+     "to": 0.5
+    }
+   ],
+   "tiers": [
+    {
+     "name": "Bas",
+     "rows": 31,
+     "blockPrefix": "S",
+     "firstRowHeight": 1.2,
+     "vomitory": {
+      "fromRow": 12,
+      "rows": 3,
+      "width": 2.4,
+      "everyBlocks": 2
+     }
+    }
+   ],
+   "seats": {
+    "colors": [
+     "#6ec1e4",
+     "#0f2a5c"
+    ],
+    "pattern": "mix",
+    "weights": [
+     0.7,
+     0.3
+    ]
+   },
+   "roof": {
+    "type": "cantilever",
+    "frontV": -2,
+    "frontH": 22,
+    "backV": 32,
+    "backH": 21,
+    "thickness": 0.9,
+    "fascia": 1.5,
+    "color": "#1f45b8",
+    "underside": "#dfe6ee"
+   },
+   "facade": {
+    "material": "mesh",
+    "color": "#2147c2",
+    "height": 21
+   }
+  }
+ ],
+ "field": {
+  "dugouts": {
+   "side": "south",
+   "gap": 12,
+   "length": 10,
+   "distance": 4.5,
+   "color": "#0f2a5c"
+  },
+  "boardText": "HAVRE AC"
+ },
+ "screens": []
+}

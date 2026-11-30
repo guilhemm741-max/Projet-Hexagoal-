@@ -1,0 +1,337 @@
+{
+ "version": 2,
+ "id": "lyon",
+ "name": "Groupama Stadium (Parc Olympique lyonnais)",
+ "city": "Décines-Charpieu",
+ "club": "OLYMPIQUE LYONNAIS",
+ "capacity": 59186,
+ "location": {
+  "lat": 45.7653,
+  "lon": 4.9822
+ },
+ "bearing": 358.2,
+ "clubColors": [
+  "#1e3d8f",
+  "#d6001c"
+ ],
+ "notes": "Bol continu à deux niveaux, angles en pans coupés ; grande toiture en membrane blanche (polygone d'environ 310 × 280 m) dont l'anneau intérieur translucide couvre le bas des tribunes. Sièges majoritairement rouges. +X orienté vers le nord.",
+ "sources": [
+  "Imagerie Esri World Imagery (zoom 18, image redressée et mesurée)",
+  "StadiumDB — Groupama Stadium",
+  "auvergnerhonealpes-tourisme.com",
+  "OpenStreetMap way/353267337"
+ ],
+ "pitch": {
+  "length": 105,
+  "width": 68
+ },
+ "front": {
+  "north": 8,
+  "south": 8,
+  "east": 10,
+  "west": 10
+ },
+ "corners": {
+  "ne": 16,
+  "nw": 16,
+  "se": 16,
+  "sw": 16
+ },
+ "defaults": {
+  "tier": {
+   "tread": 0.8,
+   "cValue": 0.09,
+   "aisleWidth": 1.1,
+   "seatWidth": 0.5,
+   "rowLabels": "numbers",
+   "blockLength": 15
+  }
+ },
+ "stands": [
+  {
+   "id": "EST",
+   "name": "Tribune Est",
+   "pieces": [
+    {
+     "piece": "corner:sw",
+     "from": 0.5
+    },
+    {
+     "piece": "south"
+    },
+    {
+     "piece": "corner:se",
+     "to": 0.5
+    }
+   ],
+   "tiers": [
+    {
+     "name": "Niveau bas",
+     "rows": 30,
+     "blockPrefix": "E",
+     "firstRowHeight": 1.3,
+     "vomitory": {
+      "fromRow": 12,
+      "rows": 3,
+      "width": 2.4,
+      "everyBlocks": 2
+     },
+     "boxes": {
+      "height": 3.6
+     }
+    },
+    {
+     "name": "Niveau haut",
+     "rows": 33,
+     "blockPrefix": "EH",
+     "overhang": 6,
+     "clearance": 7.5,
+     "fasciaColor": "#c8102e",
+     "maxRakeDeg": 35
+    }
+   ],
+   "seats": {
+    "colors": [
+     "#c8102e",
+     "#55595f"
+    ],
+    "pattern": "mix",
+    "weights": [
+     0.9,
+     0.1
+    ]
+   },
+   "roof": {
+    "type": "cantilever",
+    "frontV": -6,
+    "frontH": 41,
+    "backV": 48,
+    "backH": 38,
+    "thickness": 2.0,
+    "color": "#f3f1ec",
+    "underside": "#d9dde0",
+    "translucent": false
+   },
+   "facade": {
+    "material": "mesh",
+    "color": "#d8dcdf",
+    "height": 36
+   }
+  },
+  {
+   "id": "OUE",
+   "name": "Tribune Ouest",
+   "pieces": [
+    {
+     "piece": "corner:ne",
+     "from": 0.5
+    },
+    {
+     "piece": "north"
+    },
+    {
+     "piece": "corner:nw",
+     "to": 0.5
+    }
+   ],
+   "tiers": [
+    {
+     "name": "Niveau bas",
+     "rows": 30,
+     "blockPrefix": "O",
+     "firstRowHeight": 1.3,
+     "vomitory": {
+      "fromRow": 12,
+      "rows": 3,
+      "width": 2.4,
+      "everyBlocks": 2
+     },
+     "boxes": {
+      "height": 3.6
+     }
+    },
+    {
+     "name": "Niveau haut",
+     "rows": 33,
+     "blockPrefix": "OH",
+     "overhang": 6,
+     "clearance": 7.5,
+     "fasciaColor": "#c8102e",
+     "maxRakeDeg": 35
+    }
+   ],
+   "seats": {
+    "colors": [
+     "#c8102e",
+     "#55595f"
+    ],
+    "pattern": "mix",
+    "weights": [
+     0.9,
+     0.1
+    ]
+   },
+   "roof": {
+    "type": "cantilever",
+    "frontV": -6,
+    "frontH": 41,
+    "backV": 48,
+    "backH": 38,
+    "thickness": 2.0,
+    "color": "#f3f1ec",
+    "underside": "#d9dde0",
+    "translucent": false
+   },
+   "facade": {
+    "material": "mesh",
+    "color": "#d8dcdf",
+    "height": 36
+   }
+  },
+  {
+   "id": "SUD",
+   "name": "Virage Sud",
+   "pieces": [
+    {
+     "piece": "corner:nw",
+     "from": 0.5
+    },
+    {
+     "piece": "west"
+    },
+    {
+     "piece": "corner:sw",
+     "to": 0.5
+    }
+   ],
+   "tiers": [
+    {
+     "name": "Niveau bas",
+     "rows": 29,
+     "blockPrefix": "S",
+     "firstRowHeight": 1.3,
+     "vomitory": {
+      "fromRow": 12,
+      "rows": 3,
+      "width": 2.4,
+      "everyBlocks": 2
+     }
+    },
+    {
+     "name": "Niveau haut",
+     "rows": 30,
+     "blockPrefix": "SH",
+     "overhang": 6,
+     "clearance": 7.5,
+     "fasciaColor": "#c8102e",
+     "maxRakeDeg": 35
+    }
+   ],
+   "seats": {
+    "colors": [
+     "#c8102e",
+     "#55595f"
+    ],
+    "pattern": "mix",
+    "weights": [
+     0.9,
+     0.1
+    ]
+   },
+   "roof": {
+    "type": "cantilever",
+    "frontV": -6,
+    "frontH": 41,
+    "backV": 48,
+    "backH": 38,
+    "thickness": 2.0,
+    "color": "#f3f1ec",
+    "underside": "#d9dde0",
+    "translucent": false
+   },
+   "facade": {
+    "material": "mesh",
+    "color": "#d8dcdf",
+    "height": 36
+   }
+  },
+  {
+   "id": "NOR",
+   "name": "Virage Nord",
+   "pieces": [
+    {
+     "piece": "corner:se",
+     "from": 0.5
+    },
+    {
+     "piece": "east"
+    },
+    {
+     "piece": "corner:ne",
+     "to": 0.5
+    }
+   ],
+   "tiers": [
+    {
+     "name": "Niveau bas",
+     "rows": 29,
+     "blockPrefix": "N",
+     "firstRowHeight": 1.3,
+     "vomitory": {
+      "fromRow": 12,
+      "rows": 3,
+      "width": 2.4,
+      "everyBlocks": 2
+     }
+    },
+    {
+     "name": "Niveau haut",
+     "rows": 30,
+     "blockPrefix": "NH",
+     "overhang": 6,
+     "clearance": 7.5,
+     "fasciaColor": "#c8102e",
+     "maxRakeDeg": 35
+    }
+   ],
+   "seats": {
+    "colors": [
+     "#c8102e",
+     "#55595f"
+    ],
+    "pattern": "mix",
+    "weights": [
+     0.9,
+     0.1
+    ]
+   },
+   "roof": {
+    "type": "cantilever",
+    "frontV": -6,
+    "frontH": 41,
+    "backV": 48,
+    "backH": 38,
+    "thickness": 2.0,
+    "color": "#f3f1ec",
+    "underside": "#d9dde0",
+    "translucent": false
+   },
+   "facade": {
+    "material": "mesh",
+    "color": "#d8dcdf",
+    "height": 36
+   }
+  }
+ ],
+ "field": {
+  "dugouts": {
+   "side": "south",
+   "gap": 12,
+   "length": 11,
+   "distance": 4.5,
+   "color": "#1e3d8f"
+  },
+  "boardText": "OLYMPIQUE LYONNAIS"
+ },
+ "screens": []
+}

@@ -1,0 +1,286 @@
+{
+ "version": 2,
+ "id": "rennes",
+ "name": "Roazhon Park",
+ "city": "Rennes",
+ "club": "STADE RENNAIS FC",
+ "capacity": 29778,
+ "location": {
+  "lat": 48.1075,
+  "lon": -1.7128
+ },
+ "bearing": 249.6,
+ "clubColors": [
+  "#e2001a",
+  "#111111"
+ ],
+ "notes": "Stade « à l'anglaise » : quatre tribunes indépendantes très proches du terrain (~6 m), angles ouverts (coursives courbes visibles derrière la tribune Vilaine). Tribune Lorient la plus grande, à deux niveaux, avec poutre treillis extérieure à l'arrière de la toiture. Noms : Vilaine (honneur, côté rivière), Lorient (route de Lorient), Mordelles et Rennes aux extrémités. Sièges rouges et noirs (identité du club).",
+ "sources": [
+  "Imagerie Esri World Imagery (zoom 18, image redressée et mesurée)",
+  "StadiumDB — Roazhon Park",
+  "areq.net — Roazhon Park (noms de tribunes)",
+  "OpenStreetMap way/1313073237"
+ ],
+ "pitch": {
+  "length": 105,
+  "width": 68
+ },
+ "front": {
+  "north": 6,
+  "south": 6,
+  "east": 6.5,
+  "west": 6.5
+ },
+ "corners": {
+  "ne": 0,
+  "nw": 0,
+  "se": 0,
+  "sw": 0
+ },
+ "defaults": {
+  "tier": {
+   "tread": 0.8,
+   "cValue": 0.09,
+   "aisleWidth": 1.1,
+   "seatWidth": 0.5,
+   "rowLabels": "numbers",
+   "blockLength": 15
+  }
+ },
+ "stands": [
+  {
+   "id": "LOR",
+   "name": "Tribune Lorient",
+   "pieces": [
+    {
+     "piece": "south",
+     "from": -68,
+     "to": 62
+    }
+   ],
+   "tiers": [
+    {
+     "name": "Bas",
+     "rows": 22,
+     "blockPrefix": "L",
+     "firstRowHeight": 1.0,
+     "vomitory": {
+      "fromRow": 10,
+      "rows": 3,
+      "width": 2.4,
+      "everyBlocks": 2
+     },
+     "boxes": {
+      "height": 3.2
+     }
+    },
+    {
+     "name": "Haut",
+     "rows": 24,
+     "blockPrefix": "LH",
+     "overhang": 4,
+     "clearance": 4.0,
+     "fasciaColor": "#e2001a"
+    }
+   ],
+   "seats": {
+    "colors": [
+     "#e2001a",
+     "#111111"
+    ],
+    "pattern": "mix",
+    "weights": [
+     0.88,
+     0.12
+    ]
+   },
+   "roof": {
+    "type": "cantilever",
+    "frontV": -1.0,
+    "rise": 0.6,
+    "clearance": 3.5,
+    "color": "#e8eaeb",
+    "underside": "#9aa0a6",
+    "truss": {
+     "height": 5,
+     "at": "back"
+    }
+   },
+   "facade": {
+    "material": "metal",
+    "color": "#c9cdd1"
+   }
+  },
+  {
+   "id": "VIL",
+   "name": "Tribune Vilaine (honneur)",
+   "pieces": [
+    {
+     "piece": "north",
+     "from": -53,
+     "to": 63
+    }
+   ],
+   "tiers": [
+    {
+     "name": "Vilaine",
+     "rows": 30,
+     "blockPrefix": "V",
+     "firstRowHeight": 1.1,
+     "vomitory": {
+      "fromRow": 14,
+      "rows": 3,
+      "width": 2.4,
+      "everyBlocks": 2
+     }
+    }
+   ],
+   "seats": {
+    "colors": [
+     "#e2001a",
+     "#111111"
+    ],
+    "pattern": "mix",
+    "weights": [
+     0.88,
+     0.12
+    ]
+   },
+   "roof": {
+    "type": "cantilever",
+    "frontV": -1.0,
+    "rise": 0.6,
+    "clearance": 3.5,
+    "color": "#e8eaeb",
+    "underside": "#9aa0a6"
+   },
+   "facade": {
+    "material": "metal",
+    "color": "#c9cdd1"
+   }
+  },
+  {
+   "id": "REN",
+   "name": "Tribune Rennes",
+   "pieces": [
+    {
+     "piece": "west",
+     "from": -42,
+     "to": 30
+    }
+   ],
+   "tiers": [
+    {
+     "name": "Bas",
+     "rows": 26,
+     "blockPrefix": "R",
+     "firstRowHeight": 1.0,
+     "vomitory": {
+      "fromRow": 12,
+      "rows": 3,
+      "width": 2.4,
+      "everyBlocks": 2
+     }
+    },
+    {
+     "name": "Haut",
+     "rows": 22,
+     "blockPrefix": "RH",
+     "overhang": 4,
+     "clearance": 4.0,
+     "fasciaColor": "#e2001a"
+    }
+   ],
+   "seats": {
+    "colors": [
+     "#e2001a",
+     "#111111"
+    ],
+    "pattern": "mix",
+    "weights": [
+     0.88,
+     0.12
+    ]
+   },
+   "roof": {
+    "type": "cantilever",
+    "frontV": -1.0,
+    "rise": 0.6,
+    "clearance": 3.5,
+    "color": "#e8eaeb",
+    "underside": "#9aa0a6"
+   },
+   "facade": {
+    "material": "metal",
+    "color": "#c9cdd1"
+   }
+  },
+  {
+   "id": "MOR",
+   "name": "Tribune Mordelles",
+   "pieces": [
+    {
+     "piece": "east",
+     "from": -30,
+     "to": 42
+    }
+   ],
+   "tiers": [
+    {
+     "name": "Bas",
+     "rows": 26,
+     "blockPrefix": "M",
+     "firstRowHeight": 1.0,
+     "vomitory": {
+      "fromRow": 12,
+      "rows": 3,
+      "width": 2.4,
+      "everyBlocks": 2
+     }
+    },
+    {
+     "name": "Haut",
+     "rows": 20,
+     "blockPrefix": "MH",
+     "overhang": 4,
+     "clearance": 4.0,
+     "fasciaColor": "#e2001a"
+    }
+   ],
+   "seats": {
+    "colors": [
+     "#e2001a",
+     "#111111"
+    ],
+    "pattern": "mix",
+    "weights": [
+     0.88,
+     0.12
+    ]
+   },
+   "roof": {
+    "type": "cantilever",
+    "frontV": -1.0,
+    "rise": 0.6,
+    "clearance": 3.5,
+    "color": "#e8eaeb",
+    "underside": "#9aa0a6"
+   },
+   "facade": {
+    "material": "metal",
+    "color": "#c9cdd1"
+   }
+  }
+ ],
+ "field": {
+  "dugouts": {
+   "side": "south",
+   "gap": 12,
+   "length": 10,
+   "distance": 3.0,
+   "color": "#111111"
+  },
+  "boardText": "STADE RENNAIS"
+ },
+ "screens": []
+}

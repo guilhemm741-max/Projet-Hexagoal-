@@ -1,0 +1,249 @@
+{
+ "version": 2,
+ "id": "brest",
+ "name": "Stade Francis-Le Blé",
+ "city": "Brest",
+ "club": "STADE BRESTOIS 29",
+ "capacity": 15220,
+ "location": {
+  "lat": 48.4031,
+  "lon": -4.4617
+ },
+ "bearing": 175.4,
+ "clubColors": [
+  "#e30613",
+  "#f4f4f4"
+ ],
+ "notes": "Quatre tribunes rectangulaires indépendantes, très proches du terrain, aux toitures de teintes différentes (brun-rouge, grise, rouge, blanche) mesurées sur l'imagerie ; tribune sud en structure tubulaire. Sièges rouges et blancs. Tribune Foucauld dite « RDK » (route de Kemper) ; attribution exacte des noms aux côtés à confirmer (+X vers le sud réel).",
+ "sources": [
+  "Imagerie Esri World Imagery (zoom 18, image redressée et mesurée)",
+  "StadiumDB — Stade Francis-Le Blé",
+  "structurae — Stade Francis-Le Blé",
+  "OpenStreetMap way/5184294"
+ ],
+ "pitch": {
+  "length": 105,
+  "width": 68
+ },
+ "front": {
+  "north": 6,
+  "south": 3,
+  "east": 2.5,
+  "west": 4.5
+ },
+ "corners": {
+  "ne": 0,
+  "nw": 0,
+  "se": 0,
+  "sw": 0
+ },
+ "defaults": {
+  "tier": {
+   "tread": 0.8,
+   "cValue": 0.09,
+   "aisleWidth": 1.1,
+   "seatWidth": 0.5,
+   "rowLabels": "numbers",
+   "blockLength": 15
+  }
+ },
+ "stands": [
+  {
+   "id": "EST",
+   "name": "Tribune côté est (toit brun-rouge)",
+   "pieces": [
+    {
+     "piece": "north",
+     "from": -50,
+     "to": 57
+    }
+   ],
+   "tiers": [
+    {
+     "name": "Tribune",
+     "rows": 27,
+     "blockPrefix": "E",
+     "firstRowHeight": 1.1,
+     "vomitory": {
+      "fromRow": 12,
+      "rows": 3,
+      "width": 2.4,
+      "everyBlocks": 2
+     },
+     "boxes": {
+      "height": 3.0
+     }
+    }
+   ],
+   "seats": {
+    "colors": [
+     "#e30613",
+     "#f4f4f4"
+    ],
+    "pattern": "mix",
+    "weights": [
+     0.75,
+     0.25
+    ]
+   },
+   "roof": {
+    "type": "cantilever",
+    "frontV": -1,
+    "rise": 0.3,
+    "clearance": 3.0,
+    "color": "#a95a3f",
+    "underside": "#7c8187"
+   },
+   "facade": {
+    "material": "metal",
+    "color": "#a3a8ad"
+   }
+  },
+  {
+   "id": "OUE",
+   "name": "Tribune côté ouest (toit gris)",
+   "pieces": [
+    {
+     "piece": "south",
+     "from": -58,
+     "to": 53
+    }
+   ],
+   "tiers": [
+    {
+     "name": "Tribune",
+     "rows": 25,
+     "blockPrefix": "O",
+     "firstRowHeight": 1.0,
+     "vomitory": {
+      "fromRow": 11,
+      "rows": 3,
+      "width": 2.4,
+      "everyBlocks": 2
+     }
+    }
+   ],
+   "seats": {
+    "colors": [
+     "#e30613",
+     "#f4f4f4"
+    ],
+    "pattern": "mix",
+    "weights": [
+     0.75,
+     0.25
+    ]
+   },
+   "roof": {
+    "type": "cantilever",
+    "frontV": -1,
+    "rise": 0.3,
+    "clearance": 3.0,
+    "color": "#c9cbcd",
+    "underside": "#7c8187"
+   },
+   "facade": {
+    "material": "metal",
+    "color": "#a3a8ad"
+   }
+  },
+  {
+   "id": "NOR",
+   "name": "Tribune côté nord (toit rouge)",
+   "pieces": [
+    {
+     "piece": "west",
+     "from": -35,
+     "to": 38
+    }
+   ],
+   "tiers": [
+    {
+     "name": "Tribune",
+     "rows": 20,
+     "blockPrefix": "N",
+     "firstRowHeight": 1.0
+    }
+   ],
+   "seats": {
+    "colors": [
+     "#e30613",
+     "#f4f4f4"
+    ],
+    "pattern": "mix",
+    "weights": [
+     0.75,
+     0.25
+    ]
+   },
+   "roof": {
+    "type": "cantilever",
+    "frontV": -1,
+    "rise": 0.3,
+    "clearance": 3.0,
+    "color": "#e2534a",
+    "underside": "#7c8187"
+   },
+   "facade": {
+    "material": "metal",
+    "color": "#a3a8ad"
+   }
+  },
+  {
+   "id": "SUD",
+   "name": "Tribune côté sud (tubulaire)",
+   "pieces": [
+    {
+     "piece": "east",
+     "from": -30,
+     "to": 38
+    }
+   ],
+   "tiers": [
+    {
+     "name": "Tribune",
+     "rows": 16,
+     "blockPrefix": "S",
+     "firstRowHeight": 0.9,
+     "riser": 0.38,
+     "tread": 0.75
+    }
+   ],
+   "seats": {
+    "colors": [
+     "#e30613",
+     "#f4f4f4"
+    ],
+    "pattern": "mix",
+    "weights": [
+     0.75,
+     0.25
+    ]
+   },
+   "roof": {
+    "type": "cantilever",
+    "frontV": -1,
+    "rise": 0.2,
+    "clearance": 2.6,
+    "color": "#eeeeee",
+    "underside": "#7c8187"
+   },
+   "facade": {
+    "material": "metal",
+    "color": "#bfc3c7",
+    "gables": true
+   }
+  }
+ ],
+ "field": {
+  "dugouts": {
+   "side": "north",
+   "gap": 12,
+   "length": 8,
+   "distance": 2.5,
+   "color": "#e30613"
+  },
+  "boardText": "STADE BRESTOIS"
+ },
+ "screens": []
+}

@@ -128,6 +128,10 @@ export class StadiumViewer extends EventTarget {
       let hasPitch = false;
       model.traverse((o) => { if (o.userData.kind === 'pitch') hasPitch = true; });
       if (!hasPitch) this.root.add(buildSurroundings(layout, createMaterials()));
+    } else if (layout.version === 2) {
+      // Stade réel sans GLB disponible : terrain + sièges seulement (la structure vient de Blender)
+      this.root.add(buildSurroundings(layout, createMaterials()));
+      this.modelSource = 'seats-only';
     } else {
       this.root.add(buildProceduralStadium(layout));
       this.modelSource = 'procedural';

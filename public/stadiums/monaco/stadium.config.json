@@ -1,0 +1,266 @@
+{
+ "version": 2,
+ "id": "monaco",
+ "name": "Stade Louis-II",
+ "city": "Monaco (Fontvieille)",
+ "club": "AS MONACO",
+ "capacity": 16500,
+ "location": {
+  "lat": 43.7276,
+  "lon": 7.4156
+ },
+ "bearing": 225.0,
+ "clubColors": [
+  "#e2001a",
+  "#f4f4f4"
+ ],
+ "notes": "Stade-bâtiment construit sur dalle à Fontvieille (1985), piste d'athlétisme, toitures en croupes couvertes de tuiles terre cuite (pyramides) sur les deux tribunes latérales et la tribune ouest, virage est en arc découvert épousant la piste. Sièges rouges et blancs en mosaïque aléatoire (remplacement par phases 2025-2027). +X vers le virage est (SO réel).",
+ "sources": [
+  "Imagerie Esri World Imagery (zoom 18, image redressée et mesurée)",
+  "Gouvernement de Monaco — sièges rouges et blancs",
+  "Monaco Tribune — remplacement des sièges",
+  "StadiumDB — Stade Louis II",
+  "OpenStreetMap way/49209155"
+ ],
+ "pitch": {
+  "length": 105,
+  "width": 68
+ },
+ "front": {
+  "north": 4.5,
+  "south": 4.5,
+  "east": 29,
+  "west": 20.5
+ },
+ "corners": {
+  "ne": 38.5,
+  "se": 38.5,
+  "nw": 0,
+  "sw": 0
+ },
+ "defaults": {
+  "tier": {
+   "tread": 0.8,
+   "cValue": 0.09,
+   "aisleWidth": 1.1,
+   "seatWidth": 0.5,
+   "rowLabels": "numbers",
+   "blockLength": 15
+  }
+ },
+ "stands": [
+  {
+   "id": "HON",
+   "name": "Tribune d'honneur",
+   "pieces": [
+    {
+     "piece": "north",
+     "from": -48,
+     "to": 85
+    }
+   ],
+   "tiers": [
+    {
+     "name": "Tribune",
+     "rows": 26,
+     "blockPrefix": "H",
+     "firstRowHeight": 1.6,
+     "vomitory": {
+      "fromRow": 12,
+      "rows": 3,
+      "width": 2.4,
+      "everyBlocks": 2
+     },
+     "boxes": {
+      "height": 3.0
+     }
+    }
+   ],
+   "seats": {
+    "colors": [
+     "#e2001a",
+     "#f4f4f4"
+    ],
+    "pattern": "mix",
+    "weights": [
+     0.6,
+     0.4
+    ]
+   },
+   "roof": {
+    "type": "cantilever",
+    "frontV": -1,
+    "rise": 0.3,
+    "clearance": 3.5,
+    "color": "#c9714b",
+    "underside": "#8f8a84",
+    "hips": {
+     "spacing": 15,
+     "height": 5,
+     "color": "#c9714b"
+    }
+   },
+   "facade": {
+    "material": "concrete",
+    "color": "#dcae8c"
+   }
+  },
+  {
+   "id": "POP",
+   "name": "Tribune populaire / pesage",
+   "pieces": [
+    {
+     "piece": "south",
+     "from": -85,
+     "to": 48
+    }
+   ],
+   "tiers": [
+    {
+     "name": "Tribune",
+     "rows": 26,
+     "blockPrefix": "P",
+     "firstRowHeight": 1.6,
+     "vomitory": {
+      "fromRow": 12,
+      "rows": 3,
+      "width": 2.4,
+      "everyBlocks": 2
+     }
+    }
+   ],
+   "seats": {
+    "colors": [
+     "#e2001a",
+     "#f4f4f4"
+    ],
+    "pattern": "mix",
+    "weights": [
+     0.6,
+     0.4
+    ]
+   },
+   "roof": {
+    "type": "cantilever",
+    "frontV": -1,
+    "rise": 0.3,
+    "clearance": 3.5,
+    "color": "#c9714b",
+    "underside": "#8f8a84",
+    "hips": {
+     "spacing": 15,
+     "height": 5,
+     "color": "#c9714b"
+    }
+   },
+   "facade": {
+    "material": "concrete",
+    "color": "#dcae8c"
+   }
+  },
+  {
+   "id": "SEC",
+   "name": "Tribune ouest (couverte)",
+   "pieces": [
+    {
+     "piece": "west",
+     "from": -33,
+     "to": 28
+    }
+   ],
+   "tiers": [
+    {
+     "name": "Tribune",
+     "rows": 24,
+     "blockPrefix": "W",
+     "firstRowHeight": 1.4,
+     "vomitory": {
+      "fromRow": 11,
+      "rows": 3,
+      "width": 2.4,
+      "everyBlocks": 2
+     }
+    }
+   ],
+   "seats": {
+    "colors": [
+     "#e2001a",
+     "#f4f4f4"
+    ],
+    "pattern": "mix",
+    "weights": [
+     0.6,
+     0.4
+    ]
+   },
+   "roof": {
+    "type": "cantilever",
+    "frontV": -1,
+    "rise": 0.3,
+    "clearance": 3.5,
+    "color": "#c9714b",
+    "underside": "#8f8a84",
+    "hips": {
+     "spacing": 15,
+     "height": 5,
+     "color": "#c9714b"
+    }
+   },
+   "facade": {
+    "material": "concrete",
+    "color": "#dcae8c"
+   }
+  },
+  {
+   "id": "VIR",
+   "name": "Virage est (découvert)",
+   "pieces": [
+    {
+     "piece": "corner:se",
+     "from": 0.55
+    },
+    {
+     "piece": "corner:ne",
+     "to": 0.45
+    }
+   ],
+   "tiers": [
+    {
+     "name": "Virage",
+     "rows": 16,
+     "blockPrefix": "E",
+     "firstRowHeight": 1.0,
+     "blockLength": 12
+    }
+   ],
+   "seats": {
+    "colors": [
+     "#e2001a",
+     "#f4f4f4"
+    ],
+    "pattern": "mix",
+    "weights": [
+     0.6,
+     0.4
+    ]
+   },
+   "facade": {
+    "material": "concrete",
+    "color": "#dcae8c",
+    "height": 9
+   }
+  }
+ ],
+ "field": {
+  "dugouts": {
+   "side": "north",
+   "gap": 12,
+   "length": 10,
+   "distance": 3.0,
+   "color": "#e2001a"
+  },
+  "boardText": "AS MONACO",
+  "track": true
+ },
+ "screens": []
+}

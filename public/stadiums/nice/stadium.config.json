@@ -1,0 +1,331 @@
+{
+ "version": 2,
+ "id": "nice",
+ "name": "Allianz Riviera",
+ "city": "Nice",
+ "club": "OGC NICE",
+ "capacity": 35596,
+ "location": {
+  "lat": 43.7051,
+  "lon": 7.1925
+ },
+ "bearing": 169.6,
+ "clubColors": [
+  "#d1001f",
+  "#141414"
+ ],
+ "notes": "Bol continu à deux niveaux et angles arrondis ; toiture à anneau intérieur translucide, bande photovoltaïque, et enveloppe extérieure en résille bois/acier recouverte d'ETFE (Wilmotte & Associés, 2013), hauteur ~40 m. Sièges rouges et noirs. +X vers le sud réel (Populaire Sud).",
+ "sources": [
+  "Imagerie Esri World Imagery (zoom 18, image redressée et mesurée)",
+  "Wilmotte & Associés — Allianz Riviera",
+  "PSS-Archi — fiche Allianz Riviera",
+  "Serge Ferrari — membrane et photovoltaïque",
+  "OpenStreetMap way/202892016"
+ ],
+ "pitch": {
+  "length": 105,
+  "width": 68
+ },
+ "front": {
+  "north": 8,
+  "south": 8,
+  "east": 10.5,
+  "west": 10.5
+ },
+ "corners": {
+  "ne": 18,
+  "nw": 18,
+  "se": 18,
+  "sw": 18
+ },
+ "defaults": {
+  "tier": {
+   "tread": 0.8,
+   "cValue": 0.09,
+   "aisleWidth": 1.1,
+   "seatWidth": 0.5,
+   "rowLabels": "numbers",
+   "blockLength": 15
+  }
+ },
+ "stands": [
+  {
+   "id": "OUE",
+   "name": "Tribune Ouest (honneur)",
+   "pieces": [
+    {
+     "piece": "corner:sw",
+     "from": 0.5
+    },
+    {
+     "piece": "south"
+    },
+    {
+     "piece": "corner:se",
+     "to": 0.5
+    }
+   ],
+   "tiers": [
+    {
+     "name": "Bas",
+     "rows": 23,
+     "blockPrefix": "O",
+     "firstRowHeight": 1.3,
+     "vomitory": {
+      "fromRow": 12,
+      "rows": 3,
+      "width": 2.4,
+      "everyBlocks": 2
+     },
+     "boxes": {
+      "height": 3.4
+     }
+    },
+    {
+     "name": "Haut",
+     "rows": 20,
+     "blockPrefix": "OH",
+     "overhang": 5,
+     "clearance": 5.5,
+     "fasciaColor": "#d1001f"
+    }
+   ],
+   "seats": {
+    "colors": [
+     "#d1001f",
+     "#141414"
+    ],
+    "pattern": "mix",
+    "weights": [
+     0.6,
+     0.4
+    ]
+   },
+   "roof": {
+    "type": "cantilever",
+    "frontV": -5,
+    "frontH": 31,
+    "backV": 44,
+    "backH": 29,
+    "thickness": 1.2,
+    "fascia": 1.4,
+    "color": "#f4f4f2",
+    "underside": "#cfd3d6"
+   },
+   "facade": {
+    "material": "mesh",
+    "color": "#c7ccd0",
+    "height": 31
+   }
+  },
+  {
+   "id": "EST",
+   "name": "Tribune Est",
+   "pieces": [
+    {
+     "piece": "corner:ne",
+     "from": 0.5
+    },
+    {
+     "piece": "north"
+    },
+    {
+     "piece": "corner:nw",
+     "to": 0.5
+    }
+   ],
+   "tiers": [
+    {
+     "name": "Bas",
+     "rows": 23,
+     "blockPrefix": "E",
+     "firstRowHeight": 1.3,
+     "vomitory": {
+      "fromRow": 12,
+      "rows": 3,
+      "width": 2.4,
+      "everyBlocks": 2
+     }
+    },
+    {
+     "name": "Haut",
+     "rows": 20,
+     "blockPrefix": "EH",
+     "overhang": 5,
+     "clearance": 5.5,
+     "fasciaColor": "#d1001f"
+    }
+   ],
+   "seats": {
+    "colors": [
+     "#d1001f",
+     "#141414"
+    ],
+    "pattern": "mix",
+    "weights": [
+     0.6,
+     0.4
+    ]
+   },
+   "roof": {
+    "type": "cantilever",
+    "frontV": -5,
+    "frontH": 31,
+    "backV": 44,
+    "backH": 29,
+    "thickness": 1.2,
+    "fascia": 1.4,
+    "color": "#f4f4f2",
+    "underside": "#cfd3d6"
+   },
+   "facade": {
+    "material": "mesh",
+    "color": "#c7ccd0",
+    "height": 31
+   }
+  },
+  {
+   "id": "NOR",
+   "name": "Tribune Nord",
+   "pieces": [
+    {
+     "piece": "corner:nw",
+     "from": 0.5
+    },
+    {
+     "piece": "west"
+    },
+    {
+     "piece": "corner:sw",
+     "to": 0.5
+    }
+   ],
+   "tiers": [
+    {
+     "name": "Bas",
+     "rows": 22,
+     "blockPrefix": "N",
+     "firstRowHeight": 1.3,
+     "vomitory": {
+      "fromRow": 12,
+      "rows": 3,
+      "width": 2.4,
+      "everyBlocks": 2
+     }
+    },
+    {
+     "name": "Haut",
+     "rows": 18,
+     "blockPrefix": "NH",
+     "overhang": 5,
+     "clearance": 5.5,
+     "fasciaColor": "#d1001f"
+    }
+   ],
+   "seats": {
+    "colors": [
+     "#d1001f",
+     "#141414"
+    ],
+    "pattern": "mix",
+    "weights": [
+     0.6,
+     0.4
+    ]
+   },
+   "roof": {
+    "type": "cantilever",
+    "frontV": -5,
+    "frontH": 31,
+    "backV": 44,
+    "backH": 29,
+    "thickness": 1.2,
+    "fascia": 1.4,
+    "color": "#f4f4f2",
+    "underside": "#cfd3d6"
+   },
+   "facade": {
+    "material": "mesh",
+    "color": "#c7ccd0",
+    "height": 31
+   }
+  },
+  {
+   "id": "SUD",
+   "name": "Populaire Sud",
+   "pieces": [
+    {
+     "piece": "corner:se",
+     "from": 0.5
+    },
+    {
+     "piece": "east"
+    },
+    {
+     "piece": "corner:ne",
+     "to": 0.5
+    }
+   ],
+   "tiers": [
+    {
+     "name": "Bas",
+     "rows": 22,
+     "blockPrefix": "S",
+     "firstRowHeight": 1.3,
+     "vomitory": {
+      "fromRow": 12,
+      "rows": 3,
+      "width": 2.4,
+      "everyBlocks": 2
+     }
+    },
+    {
+     "name": "Haut",
+     "rows": 18,
+     "blockPrefix": "SH",
+     "overhang": 5,
+     "clearance": 5.5,
+     "fasciaColor": "#d1001f"
+    }
+   ],
+   "seats": {
+    "colors": [
+     "#d1001f",
+     "#141414"
+    ],
+    "pattern": "mix",
+    "weights": [
+     0.6,
+     0.4
+    ]
+   },
+   "roof": {
+    "type": "cantilever",
+    "frontV": -5,
+    "frontH": 31,
+    "backV": 44,
+    "backH": 29,
+    "thickness": 1.2,
+    "fascia": 1.4,
+    "color": "#f4f4f2",
+    "underside": "#cfd3d6"
+   },
+   "facade": {
+    "material": "mesh",
+    "color": "#c7ccd0",
+    "height": 31
+   }
+  }
+ ],
+ "field": {
+  "dugouts": {
+   "side": "south",
+   "gap": 12,
+   "length": 10,
+   "distance": 4.5,
+   "color": "#141414"
+  },
+  "boardText": "OGC NICE"
+ },
+ "screens": []
+}

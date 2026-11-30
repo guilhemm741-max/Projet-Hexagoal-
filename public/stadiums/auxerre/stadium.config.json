@@ -1,0 +1,265 @@
+{
+ "version": 2,
+ "id": "auxerre",
+ "name": "Stade de l'Abbé-Deschamps",
+ "city": "Auxerre",
+ "club": "AJ AUXERRE",
+ "capacity": 18541,
+ "location": {
+  "lat": 47.7871,
+  "lon": 3.5885
+ },
+ "bearing": 229.4,
+ "clubColors": [
+  "#003f8f",
+  "#f4f4f4"
+ ],
+ "notes": "Quatre tribunes indépendantes au ras du terrain (piste recouverte en 2007), toitures beige-jaune sur trois tribunes et blanche sur la quatrième (imagerie). Tribunes Leclerc et Vaux derrière les buts (reconstruites en 1994). Sièges bleus et blancs. Attribution Honneur/Arquebuse aux côtés à confirmer (+X vers le SO réel).",
+ "sources": [
+  "Imagerie Esri World Imagery (zoom 18, image redressée et mesurée)",
+  "Wikipédia — Stade de l'Abbé-Deschamps (via moteurs de recherche)",
+  "Livret visiteurs AJA 2025-2026"
+ ],
+ "pitch": {
+  "length": 105,
+  "width": 68
+ },
+ "front": {
+  "north": 3,
+  "south": 1.5,
+  "east": 2.5,
+  "west": 2.5
+ },
+ "corners": {
+  "ne": 0,
+  "nw": 0,
+  "se": 0,
+  "sw": 0
+ },
+ "defaults": {
+  "tier": {
+   "tread": 0.8,
+   "cValue": 0.09,
+   "aisleWidth": 1.1,
+   "seatWidth": 0.5,
+   "rowLabels": "numbers",
+   "blockLength": 15
+  }
+ },
+ "stands": [
+  {
+   "id": "HON",
+   "name": "Tribune d'Honneur",
+   "pieces": [
+    {
+     "piece": "south",
+     "from": -60,
+     "to": 55
+    }
+   ],
+   "tiers": [
+    {
+     "name": "Bas",
+     "rows": 16,
+     "blockPrefix": "H",
+     "firstRowHeight": 1.2,
+     "vomitory": {
+      "fromRow": 8,
+      "rows": 3,
+      "width": 2.4,
+      "everyBlocks": 2
+     }
+    },
+    {
+     "name": "Haut",
+     "rows": 14,
+     "blockPrefix": "HH",
+     "overhang": 3,
+     "clearance": 3.8,
+     "fasciaColor": "#003f8f",
+     "boxes": {
+      "height": 3.0
+     }
+    }
+   ],
+   "seats": {
+    "colors": [
+     "#003f8f",
+     "#f4f4f4"
+    ],
+    "pattern": "mix",
+    "weights": [
+     0.8,
+     0.2
+    ]
+   },
+   "roof": {
+    "type": "cantilever",
+    "frontV": -1,
+    "rise": 0.4,
+    "clearance": 3.2,
+    "color": "#d9c98f",
+    "underside": "#7a7f85"
+   },
+   "facade": {
+    "material": "metal",
+    "color": "#b8bcc0"
+   }
+  },
+  {
+   "id": "ARQ",
+   "name": "Tribune Arquebuse",
+   "pieces": [
+    {
+     "piece": "north",
+     "from": -55,
+     "to": 60
+    }
+   ],
+   "tiers": [
+    {
+     "name": "Tribune",
+     "rows": 24,
+     "blockPrefix": "A",
+     "firstRowHeight": 1.1,
+     "vomitory": {
+      "fromRow": 11,
+      "rows": 3,
+      "width": 2.4,
+      "everyBlocks": 2
+     }
+    }
+   ],
+   "seats": {
+    "colors": [
+     "#003f8f",
+     "#f4f4f4"
+    ],
+    "pattern": "mix",
+    "weights": [
+     0.8,
+     0.2
+    ]
+   },
+   "roof": {
+    "type": "cantilever",
+    "frontV": -1,
+    "rise": 0.4,
+    "clearance": 3.2,
+    "color": "#f2f2f0",
+    "underside": "#7a7f85"
+   },
+   "facade": {
+    "material": "metal",
+    "color": "#b8bcc0"
+   }
+  },
+  {
+   "id": "LEC",
+   "name": "Tribune Leclerc",
+   "pieces": [
+    {
+     "piece": "west",
+     "from": -42,
+     "to": 42
+    }
+   ],
+   "tiers": [
+    {
+     "name": "Tribune",
+     "rows": 26,
+     "blockPrefix": "L",
+     "firstRowHeight": 1.0,
+     "vomitory": {
+      "fromRow": 12,
+      "rows": 3,
+      "width": 2.4,
+      "everyBlocks": 2
+     }
+    }
+   ],
+   "seats": {
+    "colors": [
+     "#003f8f",
+     "#f4f4f4"
+    ],
+    "pattern": "mix",
+    "weights": [
+     0.8,
+     0.2
+    ]
+   },
+   "roof": {
+    "type": "cantilever",
+    "frontV": -1,
+    "rise": 0.4,
+    "clearance": 3.2,
+    "color": "#d9c98f",
+    "underside": "#7a7f85"
+   },
+   "facade": {
+    "material": "metal",
+    "color": "#b8bcc0"
+   }
+  },
+  {
+   "id": "VAU",
+   "name": "Tribune Vaux",
+   "pieces": [
+    {
+     "piece": "east",
+     "from": -42,
+     "to": 38
+    }
+   ],
+   "tiers": [
+    {
+     "name": "Tribune",
+     "rows": 26,
+     "blockPrefix": "V",
+     "firstRowHeight": 1.0,
+     "vomitory": {
+      "fromRow": 12,
+      "rows": 3,
+      "width": 2.4,
+      "everyBlocks": 2
+     }
+    }
+   ],
+   "seats": {
+    "colors": [
+     "#003f8f",
+     "#f4f4f4"
+    ],
+    "pattern": "mix",
+    "weights": [
+     0.8,
+     0.2
+    ]
+   },
+   "roof": {
+    "type": "cantilever",
+    "frontV": -1,
+    "rise": 0.4,
+    "clearance": 3.2,
+    "color": "#d9c98f",
+    "underside": "#7a7f85"
+   },
+   "facade": {
+    "material": "metal",
+    "color": "#b8bcc0"
+   }
+  }
+ ],
+ "field": {
+  "dugouts": {
+   "side": "south",
+   "gap": 12,
+   "length": 9,
+   "distance": 1.5,
+   "color": "#003f8f"
+  },
+  "boardText": "AJ AUXERRE"
+ },
+ "screens": []
+}

@@ -1,0 +1,328 @@
+{
+ "version": 2,
+ "id": "lille",
+ "name": "Decathlon Arena – Stade Pierre-Mauroy",
+ "city": "Villeneuve-d'Ascq",
+ "club": "LOSC LILLE",
+ "capacity": 50186,
+ "location": {
+  "lat": 50.6119,
+  "lon": 3.1305
+ },
+ "bearing": 165.8,
+ "clubColors": [
+  "#c8102e",
+  "#0b1f3f"
+ ],
+ "notes": "Bol continu à deux anneaux et angles arrondis, toit fixe annulaire avec panneaux rétractables (garés au-dessus des virages sur l'image), enveloppe extérieure métallique translucide, ~76 loges. Noms de tribunes simplifiés (orientation réelle : +X vers le SSE).",
+ "sources": [
+  "Imagerie Esri World Imagery (zoom 18, image redressée et mesurée)",
+  "StadiumDB — Decathlon Arena",
+  "Wikipédia — Stade Pierre-Mauroy (via moteurs de recherche)"
+ ],
+ "pitch": {
+  "length": 105,
+  "width": 68
+ },
+ "front": {
+  "north": 9,
+  "south": 9,
+  "east": 11,
+  "west": 11
+ },
+ "corners": {
+  "ne": 18,
+  "nw": 18,
+  "se": 18,
+  "sw": 18
+ },
+ "defaults": {
+  "tier": {
+   "tread": 0.8,
+   "cValue": 0.09,
+   "aisleWidth": 1.1,
+   "seatWidth": 0.5,
+   "rowLabels": "numbers",
+   "blockLength": 15
+  }
+ },
+ "stands": [
+  {
+   "id": "OUE",
+   "name": "Tribune Ouest (honneur)",
+   "pieces": [
+    {
+     "piece": "corner:sw",
+     "from": 0.5
+    },
+    {
+     "piece": "south"
+    },
+    {
+     "piece": "corner:se",
+     "to": 0.5
+    }
+   ],
+   "tiers": [
+    {
+     "name": "Anneau bas",
+     "rows": 27,
+     "blockPrefix": "O",
+     "firstRowHeight": 1.2,
+     "vomitory": {
+      "fromRow": 12,
+      "rows": 3,
+      "width": 2.4,
+      "everyBlocks": 2
+     },
+     "boxes": {
+      "height": 3.4
+     }
+    },
+    {
+     "name": "Anneau haut",
+     "rows": 28,
+     "blockPrefix": "OH",
+     "overhang": 5,
+     "clearance": 6.5,
+     "fasciaColor": "#c8102e"
+    }
+   ],
+   "seats": {
+    "colors": [
+     "#c8102e",
+     "#3b3f45"
+    ],
+    "pattern": "mix",
+    "weights": [
+     0.85,
+     0.15
+    ]
+   },
+   "roof": {
+    "type": "cantilever",
+    "frontV": -3,
+    "frontH": 31,
+    "backV": 34,
+    "backH": 30,
+    "thickness": 1.2,
+    "color": "#e9ebec",
+    "underside": "#c4c8cc"
+   },
+   "facade": {
+    "material": "metal",
+    "color": "#b9c0c6",
+    "height": 33
+   }
+  },
+  {
+   "id": "EST",
+   "name": "Tribune Est",
+   "pieces": [
+    {
+     "piece": "corner:ne",
+     "from": 0.5
+    },
+    {
+     "piece": "north"
+    },
+    {
+     "piece": "corner:nw",
+     "to": 0.5
+    }
+   ],
+   "tiers": [
+    {
+     "name": "Anneau bas",
+     "rows": 27,
+     "blockPrefix": "E",
+     "firstRowHeight": 1.2,
+     "vomitory": {
+      "fromRow": 12,
+      "rows": 3,
+      "width": 2.4,
+      "everyBlocks": 2
+     },
+     "boxes": {
+      "height": 3.4
+     }
+    },
+    {
+     "name": "Anneau haut",
+     "rows": 28,
+     "blockPrefix": "EH",
+     "overhang": 5,
+     "clearance": 6.5,
+     "fasciaColor": "#c8102e"
+    }
+   ],
+   "seats": {
+    "colors": [
+     "#c8102e",
+     "#3b3f45"
+    ],
+    "pattern": "mix",
+    "weights": [
+     0.85,
+     0.15
+    ]
+   },
+   "roof": {
+    "type": "cantilever",
+    "frontV": -3,
+    "frontH": 31,
+    "backV": 34,
+    "backH": 30,
+    "thickness": 1.2,
+    "color": "#e9ebec",
+    "underside": "#c4c8cc"
+   },
+   "facade": {
+    "material": "metal",
+    "color": "#b9c0c6",
+    "height": 33
+   }
+  },
+  {
+   "id": "NOR",
+   "name": "Virage Nord",
+   "pieces": [
+    {
+     "piece": "corner:nw",
+     "from": 0.5
+    },
+    {
+     "piece": "west"
+    },
+    {
+     "piece": "corner:sw",
+     "to": 0.5
+    }
+   ],
+   "tiers": [
+    {
+     "name": "Anneau bas",
+     "rows": 26,
+     "blockPrefix": "N",
+     "firstRowHeight": 1.2,
+     "vomitory": {
+      "fromRow": 12,
+      "rows": 3,
+      "width": 2.4,
+      "everyBlocks": 2
+     }
+    },
+    {
+     "name": "Anneau haut",
+     "rows": 26,
+     "blockPrefix": "NH",
+     "overhang": 5,
+     "clearance": 6.5,
+     "fasciaColor": "#c8102e"
+    }
+   ],
+   "seats": {
+    "colors": [
+     "#c8102e",
+     "#3b3f45"
+    ],
+    "pattern": "mix",
+    "weights": [
+     0.85,
+     0.15
+    ]
+   },
+   "roof": {
+    "type": "cantilever",
+    "frontV": -3,
+    "frontH": 31,
+    "backV": 34,
+    "backH": 30,
+    "thickness": 1.2,
+    "color": "#e9ebec",
+    "underside": "#c4c8cc"
+   },
+   "facade": {
+    "material": "metal",
+    "color": "#b9c0c6",
+    "height": 33
+   }
+  },
+  {
+   "id": "SUD",
+   "name": "Virage Sud",
+   "pieces": [
+    {
+     "piece": "corner:se",
+     "from": 0.5
+    },
+    {
+     "piece": "east"
+    },
+    {
+     "piece": "corner:ne",
+     "to": 0.5
+    }
+   ],
+   "tiers": [
+    {
+     "name": "Anneau bas",
+     "rows": 26,
+     "blockPrefix": "S",
+     "firstRowHeight": 1.2,
+     "vomitory": {
+      "fromRow": 12,
+      "rows": 3,
+      "width": 2.4,
+      "everyBlocks": 2
+     }
+    },
+    {
+     "name": "Anneau haut",
+     "rows": 26,
+     "blockPrefix": "SH",
+     "overhang": 5,
+     "clearance": 6.5,
+     "fasciaColor": "#c8102e"
+    }
+   ],
+   "seats": {
+    "colors": [
+     "#c8102e",
+     "#3b3f45"
+    ],
+    "pattern": "mix",
+    "weights": [
+     0.85,
+     0.15
+    ]
+   },
+   "roof": {
+    "type": "cantilever",
+    "frontV": -3,
+    "frontH": 31,
+    "backV": 34,
+    "backH": 30,
+    "thickness": 1.2,
+    "color": "#e9ebec",
+    "underside": "#c4c8cc"
+   },
+   "facade": {
+    "material": "metal",
+    "color": "#b9c0c6",
+    "height": 33
+   }
+  }
+ ],
+ "field": {
+  "dugouts": {
+   "side": "south",
+   "gap": 12,
+   "length": 10,
+   "distance": 4.5,
+   "color": "#0b1f3f"
+  },
+  "boardText": "LOSC LILLE"
+ },
+ "screens": []
+}

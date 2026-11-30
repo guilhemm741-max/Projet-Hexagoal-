@@ -26,6 +26,8 @@ export const EYE_ABOVE_SEAT = SEATED_EYE_HEIGHT - SEAT_HEIGHT;
 /** Position du siège dans la profondeur de la marche (fraction depuis le nez de marche). */
 export const SEAT_DEPTH_RATIO = 0.55;
 
+import { computeBowlLayout } from './bowl.js';
+
 const SIDES = {
   north: [0, 0, -1],
   south: [0, 0, 1],
@@ -282,8 +284,9 @@ function buildTribune(cfg, pitch, defaults) {
   };
 }
 
-/** Calcule le layout complet d'un stade. */
+/** Calcule le layout complet d'un stade (v2 = stade réel, voir bowl.js). */
 export function computeLayout(config) {
+  if (config.version === 2) return computeBowlLayout(config);
   const pitch = {
     length: config.pitch?.length ?? 105,
     width: config.pitch?.width ?? 68,

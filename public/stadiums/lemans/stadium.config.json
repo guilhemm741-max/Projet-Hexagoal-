@@ -1,0 +1,318 @@
+{
+ "version": 2,
+ "id": "lemans",
+ "name": "Stade Marie-Marvingt",
+ "city": "Le Mans",
+ "club": "LE MANS FC",
+ "capacity": 25064,
+ "location": {
+  "lat": 47.9573,
+  "lon": 0.2246
+ },
+ "bearing": 342.8,
+ "clubColors": [
+  "#d71920",
+  "#f2c200"
+ ],
+ "notes": "Bol continu à angles arrondis (2011, ex-MMArena), toiture claire avec anneau intérieur translucide ; l'extrémité côté sud réel présente une toiture plus profonde, modélisée avec un niveau supérieur. Couleurs des sièges non confirmées par les sources (rouge dominant supposé, couleurs du club). +X vers le NNO réel.",
+ "sources": [
+  "Imagerie Esri World Imagery (zoom 18, image redressée et mesurée)",
+  "StadiumDB — Stade Marie-Marvingt",
+  "PSS-Archi — fiche FR-72181-15710",
+  "Culture.gouv.fr — DRAC Pays de la Loire",
+  "OpenStreetMap way/482284852"
+ ],
+ "pitch": {
+  "length": 105,
+  "width": 68
+ },
+ "front": {
+  "north": 6.5,
+  "south": 6.5,
+  "east": 8,
+  "west": 8
+ },
+ "corners": {
+  "ne": 15,
+  "nw": 15,
+  "se": 15,
+  "sw": 15
+ },
+ "defaults": {
+  "tier": {
+   "tread": 0.8,
+   "cValue": 0.09,
+   "aisleWidth": 1.1,
+   "seatWidth": 0.5,
+   "rowLabels": "numbers",
+   "blockLength": 15
+  }
+ },
+ "stands": [
+  {
+   "id": "EST",
+   "name": "Tribune Est",
+   "pieces": [
+    {
+     "piece": "corner:ne",
+     "from": 0.5
+    },
+    {
+     "piece": "north"
+    },
+    {
+     "piece": "corner:nw",
+     "to": 0.5
+    }
+   ],
+   "tiers": [
+    {
+     "name": "Bas",
+     "rows": 29,
+     "blockPrefix": "E",
+     "firstRowHeight": 1.2,
+     "vomitory": {
+      "fromRow": 12,
+      "rows": 3,
+      "width": 2.4,
+      "everyBlocks": 2
+     },
+     "boxes": {
+      "height": 3.0
+     }
+    }
+   ],
+   "seats": {
+    "colors": [
+     "#d71920",
+     "#f4f4f4",
+     "#f2c200"
+    ],
+    "pattern": "mix",
+    "weights": [
+     0.7,
+     0.2,
+     0.1
+    ]
+   },
+   "roof": {
+    "type": "cantilever",
+    "frontV": -3,
+    "frontH": 21,
+    "backV": 30,
+    "backH": 19.5,
+    "thickness": 0.9,
+    "fascia": 1.2,
+    "color": "#eef0f1",
+    "underside": "#c9d1d8"
+   },
+   "facade": {
+    "material": "metal",
+    "color": "#c4c9ce",
+    "height": 19
+   }
+  },
+  {
+   "id": "OUE",
+   "name": "Tribune Ouest",
+   "pieces": [
+    {
+     "piece": "corner:sw",
+     "from": 0.5
+    },
+    {
+     "piece": "south"
+    },
+    {
+     "piece": "corner:se",
+     "to": 0.5
+    }
+   ],
+   "tiers": [
+    {
+     "name": "Bas",
+     "rows": 29,
+     "blockPrefix": "O",
+     "firstRowHeight": 1.2,
+     "vomitory": {
+      "fromRow": 12,
+      "rows": 3,
+      "width": 2.4,
+      "everyBlocks": 2
+     }
+    }
+   ],
+   "seats": {
+    "colors": [
+     "#d71920",
+     "#f4f4f4",
+     "#f2c200"
+    ],
+    "pattern": "mix",
+    "weights": [
+     0.7,
+     0.2,
+     0.1
+    ]
+   },
+   "roof": {
+    "type": "cantilever",
+    "frontV": -3,
+    "frontH": 21,
+    "backV": 30,
+    "backH": 19.5,
+    "thickness": 0.9,
+    "fascia": 1.2,
+    "color": "#eef0f1",
+    "underside": "#c9d1d8"
+   },
+   "facade": {
+    "material": "metal",
+    "color": "#c4c9ce",
+    "height": 19
+   }
+  },
+  {
+   "id": "SUD",
+   "name": "Tribune Sud (principale)",
+   "pieces": [
+    {
+     "piece": "corner:nw",
+     "from": 0.5
+    },
+    {
+     "piece": "west"
+    },
+    {
+     "piece": "corner:sw",
+     "to": 0.5
+    }
+   ],
+   "tiers": [
+    {
+     "name": "Bas",
+     "rows": 27,
+     "blockPrefix": "S",
+     "firstRowHeight": 1.2,
+     "vomitory": {
+      "fromRow": 12,
+      "rows": 3,
+      "width": 2.4,
+      "everyBlocks": 2
+     }
+    },
+    {
+     "name": "Haut",
+     "rows": 16,
+     "blockPrefix": "SH",
+     "pieces": [
+      1
+     ],
+     "overhang": 3,
+     "clearance": 4.0,
+     "fasciaColor": "#d71920"
+    }
+   ],
+   "seats": {
+    "colors": [
+     "#d71920",
+     "#f4f4f4",
+     "#f2c200"
+    ],
+    "pattern": "mix",
+    "weights": [
+     0.7,
+     0.2,
+     0.1
+    ]
+   },
+   "roof": {
+    "type": "cantilever",
+    "frontV": -3,
+    "frontH": 21,
+    "backV": 30,
+    "backH": 19.5,
+    "thickness": 0.9,
+    "fascia": 1.2,
+    "color": "#eef0f1",
+    "underside": "#c9d1d8"
+   },
+   "facade": {
+    "material": "metal",
+    "color": "#c4c9ce",
+    "height": 19
+   }
+  },
+  {
+   "id": "NOR",
+   "name": "Tribune Nord",
+   "pieces": [
+    {
+     "piece": "corner:se",
+     "from": 0.5
+    },
+    {
+     "piece": "east"
+    },
+    {
+     "piece": "corner:ne",
+     "to": 0.5
+    }
+   ],
+   "tiers": [
+    {
+     "name": "Bas",
+     "rows": 29,
+     "blockPrefix": "N",
+     "firstRowHeight": 1.2,
+     "vomitory": {
+      "fromRow": 12,
+      "rows": 3,
+      "width": 2.4,
+      "everyBlocks": 2
+     }
+    }
+   ],
+   "seats": {
+    "colors": [
+     "#d71920",
+     "#f4f4f4",
+     "#f2c200"
+    ],
+    "pattern": "mix",
+    "weights": [
+     0.7,
+     0.2,
+     0.1
+    ]
+   },
+   "roof": {
+    "type": "cantilever",
+    "frontV": -3,
+    "frontH": 21,
+    "backV": 30,
+    "backH": 19.5,
+    "thickness": 0.9,
+    "fascia": 1.2,
+    "color": "#eef0f1",
+    "underside": "#c9d1d8"
+   },
+   "facade": {
+    "material": "metal",
+    "color": "#c4c9ce",
+    "height": 19
+   }
+  }
+ ],
+ "field": {
+  "dugouts": {
+   "side": "north",
+   "gap": 12,
+   "length": 10,
+   "distance": 4.0,
+   "color": "#d71920"
+  },
+  "boardText": "LE MANS FC"
+ },
+ "screens": []
+}

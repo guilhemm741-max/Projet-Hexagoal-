@@ -1,0 +1,299 @@
+{
+ "version": 2,
+ "id": "parisfc",
+ "name": "Stade Jean-Bouin",
+ "city": "Paris",
+ "club": "PARIS FC",
+ "capacity": 19607,
+ "location": {
+  "lat": 48.8434,
+  "lon": 2.2526
+ },
+ "bearing": 95.8,
+ "clubColors": [
+  "#1f4a8a",
+  "#ffffff"
+ ],
+ "notes": "Bol continu à un niveau et angles arrondis, enveloppe et toiture continues en résille ondulée de béton fibré ultra-performant (R. Ricciotti, 2013), avec une bande de panneaux solaires en rive intérieure. Enceinte au gabarit rugby : fronts à ~18 m des lignes de but. Couleur des sièges non confirmée par les sources (anthracite / bleu supposés).",
+ "sources": [
+  "Imagerie Esri World Imagery (zoom 18, image redressée et mesurée)",
+  "paris.fr — Le stade Jean-Bouin",
+  "ArchDaily — panneaux BFUP Ductal",
+  "Inventaire Île-de-France — stade Jean-Bouin",
+  "OpenStreetMap way/403524549"
+ ],
+ "pitch": {
+  "length": 105,
+  "width": 68
+ },
+ "front": {
+  "north": 11,
+  "south": 11,
+  "east": 18,
+  "west": 18
+ },
+ "corners": {
+  "ne": 15,
+  "nw": 15,
+  "se": 15,
+  "sw": 15
+ },
+ "defaults": {
+  "tier": {
+   "tread": 0.8,
+   "cValue": 0.09,
+   "aisleWidth": 1.1,
+   "seatWidth": 0.5,
+   "rowLabels": "numbers",
+   "blockLength": 15
+  }
+ },
+ "stands": [
+  {
+   "id": "NOR",
+   "name": "Tribune Nord",
+   "pieces": [
+    {
+     "piece": "corner:ne",
+     "from": 0.5
+    },
+    {
+     "piece": "north"
+    },
+    {
+     "piece": "corner:nw",
+     "to": 0.5
+    }
+   ],
+   "tiers": [
+    {
+     "name": "Tribune",
+     "rows": 22,
+     "blockPrefix": "N",
+     "firstRowHeight": 1.5,
+     "vomitory": {
+      "fromRow": 14,
+      "rows": 3,
+      "width": 2.4,
+      "everyBlocks": 2
+     }
+    }
+   ],
+   "seats": {
+    "colors": [
+     "#2e3236",
+     "#1f4a8a"
+    ],
+    "pattern": "mix",
+    "weights": [
+     0.8,
+     0.2
+    ]
+   },
+   "roof": {
+    "type": "cantilever",
+    "frontV": -2,
+    "frontH": 15.5,
+    "backV": 30,
+    "backH": 16.5,
+    "thickness": 0.9,
+    "fascia": 1.2,
+    "color": "#e8e4dc",
+    "underside": "#d6d1c7"
+   },
+   "facade": {
+    "material": "mesh",
+    "color": "#e8e4dc",
+    "height": 16
+   }
+  },
+  {
+   "id": "SUD",
+   "name": "Tribune Sud",
+   "pieces": [
+    {
+     "piece": "corner:sw",
+     "from": 0.5
+    },
+    {
+     "piece": "south"
+    },
+    {
+     "piece": "corner:se",
+     "to": 0.5
+    }
+   ],
+   "tiers": [
+    {
+     "name": "Tribune",
+     "rows": 22,
+     "blockPrefix": "S",
+     "firstRowHeight": 1.5,
+     "vomitory": {
+      "fromRow": 14,
+      "rows": 3,
+      "width": 2.4,
+      "everyBlocks": 2
+     },
+     "boxes": {
+      "height": 3.2
+     }
+    }
+   ],
+   "seats": {
+    "colors": [
+     "#2e3236",
+     "#1f4a8a"
+    ],
+    "pattern": "mix",
+    "weights": [
+     0.8,
+     0.2
+    ]
+   },
+   "roof": {
+    "type": "cantilever",
+    "frontV": -2,
+    "frontH": 15.5,
+    "backV": 30,
+    "backH": 16.5,
+    "thickness": 0.9,
+    "fascia": 1.2,
+    "color": "#e8e4dc",
+    "underside": "#d6d1c7"
+   },
+   "facade": {
+    "material": "mesh",
+    "color": "#e8e4dc",
+    "height": 16
+   }
+  },
+  {
+   "id": "OUE",
+   "name": "Tribune Ouest",
+   "pieces": [
+    {
+     "piece": "corner:nw",
+     "from": 0.5
+    },
+    {
+     "piece": "west"
+    },
+    {
+     "piece": "corner:sw",
+     "to": 0.5
+    }
+   ],
+   "tiers": [
+    {
+     "name": "Tribune",
+     "rows": 20,
+     "blockPrefix": "O",
+     "firstRowHeight": 1.5,
+     "vomitory": {
+      "fromRow": 14,
+      "rows": 3,
+      "width": 2.4,
+      "everyBlocks": 2
+     }
+    }
+   ],
+   "seats": {
+    "colors": [
+     "#2e3236",
+     "#1f4a8a"
+    ],
+    "pattern": "mix",
+    "weights": [
+     0.8,
+     0.2
+    ]
+   },
+   "roof": {
+    "type": "cantilever",
+    "frontV": -2,
+    "frontH": 15.5,
+    "backV": 30,
+    "backH": 16.5,
+    "thickness": 0.9,
+    "fascia": 1.2,
+    "color": "#e8e4dc",
+    "underside": "#d6d1c7"
+   },
+   "facade": {
+    "material": "mesh",
+    "color": "#e8e4dc",
+    "height": 16
+   }
+  },
+  {
+   "id": "EST",
+   "name": "Tribune Est",
+   "pieces": [
+    {
+     "piece": "corner:se",
+     "from": 0.5
+    },
+    {
+     "piece": "east"
+    },
+    {
+     "piece": "corner:ne",
+     "to": 0.5
+    }
+   ],
+   "tiers": [
+    {
+     "name": "Tribune",
+     "rows": 20,
+     "blockPrefix": "E",
+     "firstRowHeight": 1.5,
+     "vomitory": {
+      "fromRow": 14,
+      "rows": 3,
+      "width": 2.4,
+      "everyBlocks": 2
+     }
+    }
+   ],
+   "seats": {
+    "colors": [
+     "#2e3236",
+     "#1f4a8a"
+    ],
+    "pattern": "mix",
+    "weights": [
+     0.8,
+     0.2
+    ]
+   },
+   "roof": {
+    "type": "cantilever",
+    "frontV": -2,
+    "frontH": 15.5,
+    "backV": 30,
+    "backH": 16.5,
+    "thickness": 0.9,
+    "fascia": 1.2,
+    "color": "#e8e4dc",
+    "underside": "#d6d1c7"
+   },
+   "facade": {
+    "material": "mesh",
+    "color": "#e8e4dc",
+    "height": 16
+   }
+  }
+ ],
+ "field": {
+  "dugouts": {
+   "side": "south",
+   "gap": 12,
+   "length": 10,
+   "distance": 5.0,
+   "color": "#1f4a8a"
+  },
+  "boardText": "PARIS FC"
+ },
+ "screens": []
+}

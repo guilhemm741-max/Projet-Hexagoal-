@@ -51,14 +51,17 @@ export class SeatLayer {
     const p = new THREE.Vector3();
     const c = new THREE.Color();
     const grey = new THREE.Color(0x777777);
+    const palette = index.layout.palette ?? null;
     index.seats.forEach((seat, i) => {
+      // v2 : orientation propre à chaque siège (virages courbes) ; v1 : orientation de la tribune
       const f = seat.tribuneRef.frame.facing;
-      q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), Math.atan2(f[0], f[2]));
+      const yaw = seat.yaw ?? Math.atan2(f[0], f[2]);
+      q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), yaw);
       p.set(...seat.p);
       m.compose(p, q, s);
       this.mesh.setMatrixAt(i, m);
       this.matrices.push(m.clone());
-      c.set(seat.tribuneRef.color ?? '#1f4fa3');
+      c.set(palette && seat.color != null ? palette[seat.color] : (seat.tribuneRef.color ?? '#1f4fa3'));
       if (seat.status !== 'available') c.lerp(grey, 0.7);
       c.toArray(this.baseColors, i * 3);
       this.mesh.setColorAt(i, c);

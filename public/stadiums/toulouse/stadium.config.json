@@ -1,0 +1,316 @@
+{
+ "version": 2,
+ "id": "toulouse",
+ "name": "Stadium de Toulouse",
+ "city": "Toulouse",
+ "club": "TOULOUSE FC",
+ "capacity": 33150,
+ "location": {
+  "lat": 43.5833,
+  "lon": 1.4342
+ },
+ "bearing": 111.8,
+ "clubColors": [
+  "#5b2b86",
+  "#f2f0f4"
+ ],
+ "notes": "Bol ovale hérité de l'ancienne piste : virages semi-circulaires à ~25 m des lignes de but, côtés à ~10 m. Couronne de toiture en membrane blanche portée par des mâts et haubans. Tribunes d'honneur à balcon supérieur sur la partie centrale des côtés. Sièges violets (identité du TFC). Noms des tribunes simplifiés (+X vers l'ESE).",
+ "sources": [
+  "Imagerie Esri World Imagery (zoom 18, image redressée et mesurée)",
+  "StadiumDB — Stadium de Toulouse",
+  "UEFA — Stadium de Toulouse",
+  "OpenStreetMap way/534217397"
+ ],
+ "pitch": {
+  "length": 105,
+  "width": 68
+ },
+ "front": {
+  "north": 10,
+  "south": 10,
+  "east": 25,
+  "west": 25
+ },
+ "corners": {
+  "ne": 42,
+  "nw": 42,
+  "se": 42,
+  "sw": 42
+ },
+ "defaults": {
+  "tier": {
+   "tread": 0.8,
+   "cValue": 0.09,
+   "aisleWidth": 1.1,
+   "seatWidth": 0.5,
+   "rowLabels": "numbers",
+   "blockLength": 15
+  }
+ },
+ "stands": [
+  {
+   "id": "HNO",
+   "name": "Tribune Honneur Nord",
+   "pieces": [
+    {
+     "piece": "corner:ne",
+     "from": 0.5
+    },
+    "north",
+    {
+     "piece": "corner:nw",
+     "to": 0.5
+    }
+   ],
+   "tiers": [
+    {
+     "name": "Inférieure",
+     "rows": 28,
+     "blockPrefix": "HN",
+     "firstRowHeight": 1.4,
+     "vomitory": {
+      "fromRow": 12,
+      "rows": 3,
+      "width": 2.4,
+      "everyBlocks": 2
+     }
+    },
+    {
+     "name": "Supérieure (balcon)",
+     "rows": 20,
+     "blockPrefix": "HNS",
+     "pieces": [
+      1
+     ],
+     "overhang": 4,
+     "clearance": 4.2,
+     "fasciaColor": "#5b2b86",
+     "boxes": {
+      "height": 3.0
+     }
+    }
+   ],
+   "seats": {
+    "colors": [
+     "#5b2b86",
+     "#f2f0f4"
+    ],
+    "pattern": "mix",
+    "weights": [
+     0.85,
+     0.15
+    ]
+   },
+   "roof": {
+    "type": "cantilever",
+    "frontV": -1,
+    "frontH": 24,
+    "backV": 33,
+    "backH": 22,
+    "thickness": 0.8,
+    "fascia": 1.6,
+    "color": "#f6f6f4",
+    "underside": "#e2e2df",
+    "translucent": false
+   },
+   "facade": {
+    "material": "concrete",
+    "color": "#c9c3ba",
+    "height": 17
+   }
+  },
+  {
+   "id": "HSU",
+   "name": "Tribune Honneur Sud",
+   "pieces": [
+    {
+     "piece": "corner:sw",
+     "from": 0.5
+    },
+    "south",
+    {
+     "piece": "corner:se",
+     "to": 0.5
+    }
+   ],
+   "tiers": [
+    {
+     "name": "Inférieure",
+     "rows": 28,
+     "blockPrefix": "HS",
+     "firstRowHeight": 1.4,
+     "vomitory": {
+      "fromRow": 12,
+      "rows": 3,
+      "width": 2.4,
+      "everyBlocks": 2
+     }
+    },
+    {
+     "name": "Supérieure (balcon)",
+     "rows": 20,
+     "blockPrefix": "HSS",
+     "pieces": [
+      1
+     ],
+     "overhang": 4,
+     "clearance": 4.2,
+     "fasciaColor": "#5b2b86"
+    }
+   ],
+   "seats": {
+    "colors": [
+     "#5b2b86",
+     "#f2f0f4"
+    ],
+    "pattern": "mix",
+    "weights": [
+     0.85,
+     0.15
+    ]
+   },
+   "roof": {
+    "type": "cantilever",
+    "frontV": -1,
+    "frontH": 24,
+    "backV": 33,
+    "backH": 22,
+    "thickness": 0.8,
+    "fascia": 1.6,
+    "color": "#f6f6f4",
+    "underside": "#e2e2df",
+    "translucent": false
+   },
+   "facade": {
+    "material": "concrete",
+    "color": "#c9c3ba",
+    "height": 17
+   }
+  },
+  {
+   "id": "VOU",
+   "name": "Virage Ouest",
+   "pieces": [
+    {
+     "piece": "corner:nw",
+     "from": 0.5
+    },
+    "west",
+    {
+     "piece": "corner:sw",
+     "to": 0.5
+    }
+   ],
+   "tiers": [
+    {
+     "name": "Virage",
+     "rows": 36,
+     "blockPrefix": "VO",
+     "firstRowHeight": 1.2,
+     "vomitory": {
+      "fromRow": 14,
+      "rows": 3,
+      "width": 2.4,
+      "everyBlocks": 2
+     }
+    }
+   ],
+   "seats": {
+    "colors": [
+     "#5b2b86",
+     "#f2f0f4"
+    ],
+    "pattern": "mix",
+    "weights": [
+     0.85,
+     0.15
+    ]
+   },
+   "roof": {
+    "type": "cantilever",
+    "frontV": -1,
+    "frontH": 24,
+    "backV": 33,
+    "backH": 22,
+    "thickness": 0.8,
+    "fascia": 1.6,
+    "color": "#f6f6f4",
+    "underside": "#e2e2df",
+    "translucent": false
+   },
+   "facade": {
+    "material": "concrete",
+    "color": "#c9c3ba",
+    "height": 17
+   }
+  },
+  {
+   "id": "VES",
+   "name": "Virage Est",
+   "pieces": [
+    {
+     "piece": "corner:se",
+     "from": 0.5
+    },
+    "east",
+    {
+     "piece": "corner:ne",
+     "to": 0.5
+    }
+   ],
+   "tiers": [
+    {
+     "name": "Virage",
+     "rows": 36,
+     "blockPrefix": "VE",
+     "firstRowHeight": 1.2,
+     "vomitory": {
+      "fromRow": 14,
+      "rows": 3,
+      "width": 2.4,
+      "everyBlocks": 2
+     }
+    }
+   ],
+   "seats": {
+    "colors": [
+     "#5b2b86",
+     "#f2f0f4"
+    ],
+    "pattern": "mix",
+    "weights": [
+     0.85,
+     0.15
+    ]
+   },
+   "roof": {
+    "type": "cantilever",
+    "frontV": -1,
+    "frontH": 24,
+    "backV": 33,
+    "backH": 22,
+    "thickness": 0.8,
+    "fascia": 1.6,
+    "color": "#f6f6f4",
+    "underside": "#e2e2df",
+    "translucent": false
+   },
+   "facade": {
+    "material": "concrete",
+    "color": "#c9c3ba",
+    "height": 17
+   }
+  }
+ ],
+ "field": {
+  "dugouts": {
+   "side": "north",
+   "gap": 12,
+   "length": 10,
+   "distance": 5.0,
+   "color": "#5b2b86"
+  },
+  "boardText": "TOULOUSE FC"
+ },
+ "screens": []
+}

@@ -1,0 +1,273 @@
+{
+ "version": 2,
+ "id": "troyes",
+ "name": "Stade de l'Aube",
+ "city": "Troyes",
+ "club": "ESTAC TROYES",
+ "capacity": 21877,
+ "location": {
+  "lat": 48.3076,
+  "lon": 4.0988
+ },
+ "bearing": 196.2,
+ "clubColors": [
+  "#0a4fa3",
+  "#f4f4f4"
+ ],
+ "notes": "Tribune d'honneur à toiture blanche se prolongeant par deux ailes courbes dans les angles ; trois autres tribunes rectangulaires à toitures grises, très proches du terrain. Tribune Seine (ex-tribune Nord, 3 860 places) rouverte pour la saison 2026-2027. Sièges bleus visibles sur l'imagerie. Noms Champagne / Sud attribués par hypothèse (+X vers le SSO réel).",
+ "sources": [
+  "Imagerie Esri World Imagery (zoom 18, image redressée et mesurée)",
+  "info.fr — réouverture de la tribune Seine (2026)",
+  "info.fr — campagne d'abonnements ESTAC 2026-27",
+  "OpenStreetMap"
+ ],
+ "pitch": {
+  "length": 105,
+  "width": 68
+ },
+ "front": {
+  "north": 6,
+  "south": 3,
+  "east": 4.5,
+  "west": 5.5
+ },
+ "corners": {
+  "ne": 0,
+  "nw": 0,
+  "se": 9,
+  "sw": 9
+ },
+ "defaults": {
+  "tier": {
+   "tread": 0.8,
+   "cValue": 0.09,
+   "aisleWidth": 1.1,
+   "seatWidth": 0.5,
+   "rowLabels": "numbers",
+   "blockLength": 15
+  }
+ },
+ "stands": [
+  {
+   "id": "HON",
+   "name": "Tribune d'Honneur",
+   "pieces": [
+    {
+     "piece": "corner:sw"
+    },
+    {
+     "piece": "south"
+    },
+    {
+     "piece": "corner:se"
+    }
+   ],
+   "tiers": [
+    {
+     "name": "Bas",
+     "rows": 22,
+     "blockPrefix": "H",
+     "firstRowHeight": 1.2,
+     "vomitory": {
+      "fromRow": 10,
+      "rows": 3,
+      "width": 2.4,
+      "everyBlocks": 2
+     }
+    },
+    {
+     "name": "Haut",
+     "rows": 18,
+     "blockPrefix": "HH",
+     "pieces": [
+      1
+     ],
+     "overhang": 3,
+     "clearance": 3.8,
+     "fasciaColor": "#0a4fa3",
+     "boxes": {
+      "height": 3.0
+     }
+    }
+   ],
+   "seats": {
+    "colors": [
+     "#0a4fa3",
+     "#f4f4f4"
+    ],
+    "pattern": "mix",
+    "weights": [
+     0.9,
+     0.1
+    ]
+   },
+   "roof": {
+    "type": "cantilever",
+    "frontV": -1,
+    "rise": 0.4,
+    "clearance": 3.0,
+    "color": "#eeeeec",
+    "underside": "#7c8186"
+   },
+   "facade": {
+    "material": "metal",
+    "color": "#b4b9be"
+   }
+  },
+  {
+   "id": "CHA",
+   "name": "Tribune Champagne",
+   "pieces": [
+    {
+     "piece": "north",
+     "from": -60,
+     "to": 63
+    }
+   ],
+   "tiers": [
+    {
+     "name": "Tribune",
+     "rows": 27,
+     "blockPrefix": "C",
+     "firstRowHeight": 1.1,
+     "vomitory": {
+      "fromRow": 12,
+      "rows": 3,
+      "width": 2.4,
+      "everyBlocks": 2
+     }
+    }
+   ],
+   "seats": {
+    "colors": [
+     "#0a4fa3",
+     "#f4f4f4"
+    ],
+    "pattern": "mix",
+    "weights": [
+     0.9,
+     0.1
+    ]
+   },
+   "roof": {
+    "type": "cantilever",
+    "frontV": -1,
+    "rise": 0.4,
+    "clearance": 3.4,
+    "color": "#5f6469",
+    "underside": "#7c8186"
+   },
+   "facade": {
+    "material": "metal",
+    "color": "#b4b9be"
+   }
+  },
+  {
+   "id": "SEI",
+   "name": "Tribune Seine (ex-Nord)",
+   "pieces": [
+    {
+     "piece": "west",
+     "from": -38,
+     "to": 37
+    }
+   ],
+   "tiers": [
+    {
+     "name": "Tribune",
+     "rows": 28,
+     "blockPrefix": "S",
+     "firstRowHeight": 1.0,
+     "vomitory": {
+      "fromRow": 11,
+      "rows": 3,
+      "width": 2.4,
+      "everyBlocks": 2
+     }
+    }
+   ],
+   "seats": {
+    "colors": [
+     "#0a4fa3",
+     "#f4f4f4"
+    ],
+    "pattern": "mix",
+    "weights": [
+     0.9,
+     0.1
+    ]
+   },
+   "roof": {
+    "type": "cantilever",
+    "frontV": -1,
+    "rise": 0.4,
+    "clearance": 3.4,
+    "color": "#6a6f74",
+    "underside": "#7c8186"
+   },
+   "facade": {
+    "material": "metal",
+    "color": "#b4b9be"
+   }
+  },
+  {
+   "id": "SUD",
+   "name": "Tribune Sud",
+   "pieces": [
+    {
+     "piece": "east",
+     "from": -30,
+     "to": 27
+    }
+   ],
+   "tiers": [
+    {
+     "name": "Tribune",
+     "rows": 26,
+     "blockPrefix": "U",
+     "firstRowHeight": 1.0,
+     "vomitory": {
+      "fromRow": 11,
+      "rows": 3,
+      "width": 2.4,
+      "everyBlocks": 2
+     }
+    }
+   ],
+   "seats": {
+    "colors": [
+     "#0a4fa3",
+     "#f4f4f4"
+    ],
+    "pattern": "mix",
+    "weights": [
+     0.9,
+     0.1
+    ]
+   },
+   "roof": {
+    "type": "cantilever",
+    "frontV": -1,
+    "rise": 0.4,
+    "clearance": 3.4,
+    "color": "#6a6f74",
+    "underside": "#7c8186"
+   },
+   "facade": {
+    "material": "metal",
+    "color": "#b4b9be"
+   }
+  }
+ ],
+ "field": {
+  "dugouts": {
+   "side": "south",
+   "gap": 12,
+   "length": 9,
+   "distance": 2.5,
+   "color": "#0a4fa3"
+  },
+  "boardText": "ESTAC TROYES"
+ },
+ "screens": []
+}

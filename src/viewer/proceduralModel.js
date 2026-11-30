@@ -242,19 +242,19 @@ function pitchTexture(layout) {
   return { tex, TL, TW };
 }
 
-function boardsTexture() {
+function boardsTexture(text = 'HEXAGOAL', colors = ['#0b3d91', '#d7263d', '#111', '#0a7a3d']) {
   const c = document.createElement('canvas');
   c.width = 1024; c.height = 64;
   const g = c.getContext('2d');
-  const colors = ['#0b3d91', '#d7263d', '#111', '#0a7a3d'];
   for (let i = 0; i < 4; i++) {
-    g.fillStyle = colors[i];
+    const bg = new THREE.Color(colors[i % colors.length]);
+    g.fillStyle = colors[i % colors.length];
     g.fillRect(i * 256, 0, 256, 64);
-    g.fillStyle = '#fff';
-    g.font = 'bold 38px system-ui, sans-serif';
+    g.fillStyle = bg.r * 0.3 + bg.g * 0.59 + bg.b * 0.11 > 0.6 ? '#111' : '#fff';
+    g.font = `bold ${text.length > 14 ? 24 : 34}px system-ui, sans-serif`;
     g.textAlign = 'center';
     g.textBaseline = 'middle';
-    g.fillText('HEXAGOAL', i * 256 + 128, 34);
+    g.fillText(text, i * 256 + 128, 34, 240);
   }
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
@@ -396,7 +396,8 @@ export function prepareModel(scene, layout) {
       o.receiveShadow = true;
       if (o.userData.kind === 'boards') {
         // Panneaux LED animés côté web (texture générée), quel que soit le matériau Blender
-        const t = boardsTexture();
+        const cc = layout.clubColors ?? [];
+        const t = boardsTexture(layout.field?.boardText ?? layout.club ?? 'HEXAGOAL', [cc[0] ?? '#0b3d91', '#111', cc[1] ?? '#d7263d', '#111']);
         o.material = new THREE.MeshStandardMaterial({ map: t, emissive: 0xffffff, emissiveMap: t, emissiveIntensity: 0.35 });
         boardUVs(o.geometry, layout.pitch.width);
       }

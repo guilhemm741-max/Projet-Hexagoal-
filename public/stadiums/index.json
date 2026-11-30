@@ -1,6 +1,150 @@
 {
   "stadiums": [
     {
+      "id": "psg",
+      "name": "Parc des Princes — Paris Saint-Germain",
+      "league": "Ligue 1 2026-2027",
+      "config": "stadiums/psg/stadium.config.json",
+      "layout": "stadiums/psg/layout.json",
+      "model": "stadiums/psg/model.glb"
+    },
+    {
+      "id": "lens",
+      "name": "Stade Bollaert-Delelis — RC Lens",
+      "league": "Ligue 1 2026-2027",
+      "config": "stadiums/lens/stadium.config.json",
+      "layout": "stadiums/lens/layout.json",
+      "model": "stadiums/lens/model.glb"
+    },
+    {
+      "id": "lille",
+      "name": "Decathlon Arena – Stade Pierre-Mauroy — LOSC Lille",
+      "league": "Ligue 1 2026-2027",
+      "config": "stadiums/lille/stadium.config.json",
+      "layout": "stadiums/lille/layout.json",
+      "model": "stadiums/lille/model.glb"
+    },
+    {
+      "id": "lyon",
+      "name": "Groupama Stadium — Olympique lyonnais",
+      "league": "Ligue 1 2026-2027",
+      "config": "stadiums/lyon/stadium.config.json",
+      "layout": "stadiums/lyon/layout.json",
+      "model": "stadiums/lyon/model.glb"
+    },
+    {
+      "id": "marseille",
+      "name": "Stade Vélodrome — Olympique de Marseille",
+      "league": "Ligue 1 2026-2027",
+      "config": "stadiums/marseille/stadium.config.json",
+      "layout": "stadiums/marseille/layout.json",
+      "model": "stadiums/marseille/model.glb"
+    },
+    {
+      "id": "rennes",
+      "name": "Roazhon Park — Stade rennais FC",
+      "league": "Ligue 1 2026-2027",
+      "config": "stadiums/rennes/stadium.config.json",
+      "layout": "stadiums/rennes/layout.json",
+      "model": "stadiums/rennes/model.glb"
+    },
+    {
+      "id": "monaco",
+      "name": "Stade Louis-II — AS Monaco",
+      "league": "Ligue 1 2026-2027",
+      "config": "stadiums/monaco/stadium.config.json",
+      "layout": "stadiums/monaco/layout.json",
+      "model": "stadiums/monaco/model.glb"
+    },
+    {
+      "id": "strasbourg",
+      "name": "Stade de la Meinau — RC Strasbourg",
+      "league": "Ligue 1 2026-2027",
+      "config": "stadiums/strasbourg/stadium.config.json",
+      "layout": "stadiums/strasbourg/layout.json",
+      "model": "stadiums/strasbourg/model.glb"
+    },
+    {
+      "id": "toulouse",
+      "name": "Stadium de Toulouse — Toulouse FC",
+      "league": "Ligue 1 2026-2027",
+      "config": "stadiums/toulouse/stadium.config.json",
+      "layout": "stadiums/toulouse/layout.json",
+      "model": "stadiums/toulouse/model.glb"
+    },
+    {
+      "id": "lorient",
+      "name": "Stade du Moustoir — FC Lorient",
+      "league": "Ligue 1 2026-2027",
+      "config": "stadiums/lorient/stadium.config.json",
+      "layout": "stadiums/lorient/layout.json",
+      "model": "stadiums/lorient/model.glb"
+    },
+    {
+      "id": "parisfc",
+      "name": "Stade Jean-Bouin — Paris FC",
+      "league": "Ligue 1 2026-2027",
+      "config": "stadiums/parisfc/stadium.config.json",
+      "layout": "stadiums/parisfc/layout.json",
+      "model": "stadiums/parisfc/model.glb"
+    },
+    {
+      "id": "brest",
+      "name": "Stade Francis-Le Blé — Stade brestois 29",
+      "league": "Ligue 1 2026-2027",
+      "config": "stadiums/brest/stadium.config.json",
+      "layout": "stadiums/brest/layout.json",
+      "model": "stadiums/brest/model.glb"
+    },
+    {
+      "id": "angers",
+      "name": "Stade Raymond-Kopa — Angers SCO",
+      "league": "Ligue 1 2026-2027",
+      "config": "stadiums/angers/stadium.config.json",
+      "layout": "stadiums/angers/layout.json",
+      "model": "stadiums/angers/model.glb"
+    },
+    {
+      "id": "lehavre",
+      "name": "Stade Océane — Le Havre AC",
+      "league": "Ligue 1 2026-2027",
+      "config": "stadiums/lehavre/stadium.config.json",
+      "layout": "stadiums/lehavre/layout.json",
+      "model": "stadiums/lehavre/model.glb"
+    },
+    {
+      "id": "auxerre",
+      "name": "Stade de l'Abbé-Deschamps — AJ Auxerre",
+      "league": "Ligue 1 2026-2027",
+      "config": "stadiums/auxerre/stadium.config.json",
+      "layout": "stadiums/auxerre/layout.json",
+      "model": "stadiums/auxerre/model.glb"
+    },
+    {
+      "id": "nice",
+      "name": "Allianz Riviera — OGC Nice",
+      "league": "Ligue 1 2026-2027",
+      "config": "stadiums/nice/stadium.config.json",
+      "layout": "stadiums/nice/layout.json",
+      "model": "stadiums/nice/model.glb"
+    },
+    {
+      "id": "troyes",
+      "name": "Stade de l'Aube — ESTAC Troyes",
+      "league": "Ligue 1 2026-2027",
+      "config": "stadiums/troyes/stadium.config.json",
+      "layout": "stadiums/troyes/layout.json",
+      "model": "stadiums/troyes/model.glb"
+    },
+    {
+      "id": "lemans",
+      "name": "Stade Marie-Marvingt — Le Mans FC",
+      "league": "Ligue 1 2026-2027",
+      "config": "stadiums/lemans/stadium.config.json",
+      "layout": "stadiums/lemans/layout.json",
+      "model": "stadiums/lemans/model.glb"
+    },
+    {
       "id": "gabarit-a",
       "name": "Gabarit A — stade 2 niveaux (modèle de remplacement)",
       "config": "stadiums/gabarit-a/stadium.config.json",

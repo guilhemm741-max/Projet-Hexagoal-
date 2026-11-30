@@ -1,0 +1,262 @@
+{
+ "version": 2,
+ "id": "lorient",
+ "name": "Stade du Moustoir – Yves-Allainmat",
+ "city": "Lorient",
+ "club": "FC LORIENT",
+ "capacity": 18100,
+ "location": {
+  "lat": 47.7487,
+  "lon": -3.3695
+ },
+ "bearing": 301.0,
+ "clubColors": [
+  "#f37021",
+  "#151515"
+ ],
+ "notes": "Quatre tribunes proches du terrain ; la tribune côté est (réel) se prolonge par deux ailes d'angle obliques ; tribune côté ouest (réel) à toiture claire et sièges orange visibles sur l'imagerie. Sièges orange et noirs. La pelouse apparaît beige sur l'imagerie (revêtement) ; rendue en gazon. Dénomination des tribunes incertaine selon les sources (+X vers l'ONO).",
+ "sources": [
+  "Imagerie Esri World Imagery (zoom 18, image redressée et mesurée)",
+  "StadiumDB — Stade Yves Allainmat",
+  "info.fr — tribune du Moustoir (juin 2026)",
+  "OpenStreetMap way/28305037"
+ ],
+ "pitch": {
+  "length": 105,
+  "width": 68
+ },
+ "front": {
+  "north": 8,
+  "south": 4.5,
+  "east": 7.5,
+  "west": 5
+ },
+ "corners": {
+  "ne": 0,
+  "nw": 9,
+  "se": 0,
+  "sw": 9
+ },
+ "defaults": {
+  "tier": {
+   "tread": 0.8,
+   "cValue": 0.09,
+   "aisleWidth": 1.1,
+   "seatWidth": 0.5,
+   "rowLabels": "numbers",
+   "blockLength": 15
+  }
+ },
+ "stands": [
+  {
+   "id": "SUD",
+   "name": "Tribune Sud (2010)",
+   "pieces": [
+    {
+     "piece": "north",
+     "from": -43,
+     "to": 40
+    }
+   ],
+   "tiers": [
+    {
+     "name": "Tribune",
+     "rows": 26,
+     "blockPrefix": "S",
+     "firstRowHeight": 1.2,
+     "vomitory": {
+      "fromRow": 12,
+      "rows": 3,
+      "width": 2.4,
+      "everyBlocks": 2
+     }
+    }
+   ],
+   "seats": {
+    "colors": [
+     "#f37021",
+     "#151515"
+    ],
+    "pattern": "mix",
+    "weights": [
+     0.85,
+     0.15
+    ]
+   },
+   "roof": {
+    "type": "cantilever",
+    "frontV": -1,
+    "rise": 0.4,
+    "clearance": 3.2,
+    "color": "#2d3236",
+    "underside": "#7d838a"
+   },
+   "facade": {
+    "material": "metal",
+    "color": "#8f969d"
+   }
+  },
+  {
+   "id": "NOR",
+   "name": "Tribune Nord",
+   "pieces": [
+    {
+     "piece": "south",
+     "from": -50,
+     "to": 64
+    }
+   ],
+   "tiers": [
+    {
+     "name": "Tribune",
+     "rows": 23,
+     "blockPrefix": "N",
+     "firstRowHeight": 1.1,
+     "vomitory": {
+      "fromRow": 11,
+      "rows": 3,
+      "width": 2.4,
+      "everyBlocks": 2
+     }
+    }
+   ],
+   "seats": {
+    "colors": [
+     "#f37021",
+     "#151515"
+    ],
+    "pattern": "mix",
+    "weights": [
+     0.85,
+     0.15
+    ]
+   },
+   "roof": {
+    "type": "cantilever",
+    "frontV": -1,
+    "rise": 0.4,
+    "clearance": 3.2,
+    "color": "#4a4f55",
+    "underside": "#7d838a"
+   },
+   "facade": {
+    "material": "metal",
+    "color": "#8f969d"
+   }
+  },
+  {
+   "id": "EST",
+   "name": "Tribune Est (avec ailes d'angle)",
+   "pieces": [
+    {
+     "piece": "corner:nw"
+    },
+    {
+     "piece": "west"
+    },
+    {
+     "piece": "corner:sw"
+    }
+   ],
+   "tiers": [
+    {
+     "name": "Tribune",
+     "rows": 26,
+     "blockPrefix": "E",
+     "firstRowHeight": 1.1,
+     "vomitory": {
+      "fromRow": 12,
+      "rows": 3,
+      "width": 2.4,
+      "everyBlocks": 2
+     },
+     "boxes": {
+      "height": 3.0
+     }
+    }
+   ],
+   "seats": {
+    "colors": [
+     "#f37021",
+     "#151515"
+    ],
+    "pattern": "mix",
+    "weights": [
+     0.85,
+     0.15
+    ]
+   },
+   "roof": {
+    "type": "cantilever",
+    "frontV": -1,
+    "rise": 0.4,
+    "clearance": 3.2,
+    "color": "#3b4046",
+    "underside": "#7d838a"
+   },
+   "facade": {
+    "material": "metal",
+    "color": "#8f969d"
+   }
+  },
+  {
+   "id": "OUE",
+   "name": "Tribune Ouest",
+   "pieces": [
+    {
+     "piece": "east",
+     "from": -38,
+     "to": 50
+    }
+   ],
+   "tiers": [
+    {
+     "name": "Tribune",
+     "rows": 28,
+     "blockPrefix": "O",
+     "firstRowHeight": 1.2,
+     "vomitory": {
+      "fromRow": 13,
+      "rows": 3,
+      "width": 2.4,
+      "everyBlocks": 2
+     }
+    }
+   ],
+   "seats": {
+    "colors": [
+     "#f37021",
+     "#151515"
+    ],
+    "pattern": "mix",
+    "weights": [
+     0.85,
+     0.15
+    ]
+   },
+   "roof": {
+    "type": "cantilever",
+    "frontV": -1,
+    "rise": 0.4,
+    "clearance": 3.2,
+    "color": "#eceeef",
+    "underside": "#7d838a"
+   },
+   "facade": {
+    "material": "metal",
+    "color": "#8f969d"
+   }
+  }
+ ],
+ "field": {
+  "dugouts": {
+   "side": "south",
+   "gap": 12,
+   "length": 9,
+   "distance": 3.0,
+   "color": "#151515"
+  },
+  "boardText": "FC LORIENT"
+ },
+ "screens": []
+}

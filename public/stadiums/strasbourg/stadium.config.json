@@ -1,0 +1,286 @@
+{
+ "version": 2,
+ "id": "strasbourg",
+ "name": "Stade de la Meinau",
+ "city": "Strasbourg",
+ "club": "RC STRASBOURG ALSACE",
+ "capacity": 32000,
+ "location": {
+  "lat": 48.5602,
+  "lon": 7.7553
+ },
+ "bearing": 90.0,
+ "clubColors": [
+  "#0055a5",
+  "#f4f6f8"
+ ],
+ "notes": "Imagerie antérieure à la restructuration 2023-2026 (Populous) : l'emprise et la position du terrain sont mesurées, la configuration modélisée suit le projet livré (tribunes nord, est, ouest reconstruites, tribune sud étendue, angles nord comblés, ~32 000 places, nouvelle enveloppe claire). Sièges bleus. Détails de façade et de toiture à affiner avec des photos récentes.",
+ "sources": [
+  "Imagerie Esri World Imagery (zoom 18, image redressée et mesurée)",
+  "strasbourg.eu — Destination Meinau",
+  "Populous — Strasbourg Stade de la Meinau Renovation",
+  "OpenStreetMap relation/3856635"
+ ],
+ "pitch": {
+  "length": 105,
+  "width": 68
+ },
+ "front": {
+  "north": 5,
+  "south": 8,
+  "east": 6.5,
+  "west": 6.5
+ },
+ "corners": {
+  "ne": 18,
+  "nw": 18,
+  "se": 0,
+  "sw": 0
+ },
+ "defaults": {
+  "tier": {
+   "tread": 0.8,
+   "cValue": 0.09,
+   "aisleWidth": 1.1,
+   "seatWidth": 0.5,
+   "rowLabels": "numbers",
+   "blockLength": 15
+  }
+ },
+ "stands": [
+  {
+   "id": "SUD",
+   "name": "Tribune Sud (honneur)",
+   "pieces": [
+    {
+     "piece": "south",
+     "from": -57,
+     "to": 62
+    }
+   ],
+   "tiers": [
+    {
+     "name": "Bas",
+     "rows": 24,
+     "blockPrefix": "S",
+     "firstRowHeight": 1.2,
+     "vomitory": {
+      "fromRow": 10,
+      "rows": 3,
+      "width": 2.4,
+      "everyBlocks": 2
+     },
+     "boxes": {
+      "height": 3.2
+     }
+    },
+    {
+     "name": "Haut",
+     "rows": 22,
+     "blockPrefix": "SH",
+     "overhang": 4,
+     "clearance": 4.2,
+     "fasciaColor": "#0055a5"
+    }
+   ],
+   "seats": {
+    "colors": [
+     "#0055a5",
+     "#f4f6f8"
+    ],
+    "pattern": "mix",
+    "weights": [
+     0.9,
+     0.1
+    ]
+   },
+   "roof": {
+    "type": "cantilever",
+    "frontV": -2,
+    "rise": 1.2,
+    "clearance": 4,
+    "color": "#f2f3f4",
+    "underside": "#b8c0c8"
+   },
+   "facade": {
+    "material": "mesh",
+    "color": "#eef2f6"
+   }
+  },
+  {
+   "id": "NOR",
+   "name": "Tribune Nord",
+   "pieces": [
+    {
+     "piece": "corner:ne",
+     "from": 0.5
+    },
+    "north",
+    {
+     "piece": "corner:nw",
+     "to": 0.5
+    }
+   ],
+   "tiers": [
+    {
+     "name": "Bas",
+     "rows": 22,
+     "blockPrefix": "N",
+     "firstRowHeight": 1.1,
+     "vomitory": {
+      "fromRow": 10,
+      "rows": 3,
+      "width": 2.4,
+      "everyBlocks": 2
+     }
+    },
+    {
+     "name": "Haut",
+     "rows": 18,
+     "blockPrefix": "NH",
+     "overhang": 4,
+     "clearance": 4.2,
+     "fasciaColor": "#0055a5"
+    }
+   ],
+   "seats": {
+    "colors": [
+     "#0055a5",
+     "#f4f6f8"
+    ],
+    "pattern": "mix",
+    "weights": [
+     0.9,
+     0.1
+    ]
+   },
+   "roof": {
+    "type": "cantilever",
+    "frontV": -2,
+    "rise": 1.2,
+    "clearance": 4,
+    "color": "#f2f3f4",
+    "underside": "#b8c0c8"
+   },
+   "facade": {
+    "material": "mesh",
+    "color": "#eef2f6"
+   }
+  },
+  {
+   "id": "OUE",
+   "name": "Tribune Ouest (kop)",
+   "pieces": [
+    {
+     "piece": "corner:nw",
+     "from": 0.5
+    },
+    {
+     "piece": "west",
+     "to": 32
+    }
+   ],
+   "tiers": [
+    {
+     "name": "Kop",
+     "rows": 44,
+     "blockPrefix": "O",
+     "firstRowHeight": 1.0,
+     "maxRakeDeg": 34,
+     "vomitory": {
+      "fromRow": 16,
+      "rows": 3,
+      "width": 2.4,
+      "everyBlocks": 2
+     }
+    }
+   ],
+   "seats": {
+    "colors": [
+     "#0055a5",
+     "#f4f6f8"
+    ],
+    "pattern": "mix",
+    "weights": [
+     0.9,
+     0.1
+    ]
+   },
+   "roof": {
+    "type": "cantilever",
+    "frontV": -2,
+    "rise": 1.2,
+    "clearance": 4,
+    "color": "#f2f3f4",
+    "underside": "#b8c0c8"
+   },
+   "facade": {
+    "material": "mesh",
+    "color": "#eef2f6"
+   }
+  },
+  {
+   "id": "EST",
+   "name": "Tribune Est",
+   "pieces": [
+    {
+     "piece": "east",
+     "from": -32
+    },
+    {
+     "piece": "corner:ne",
+     "to": 0.5
+    }
+   ],
+   "tiers": [
+    {
+     "name": "Est",
+     "rows": 42,
+     "blockPrefix": "E",
+     "firstRowHeight": 1.0,
+     "maxRakeDeg": 34,
+     "vomitory": {
+      "fromRow": 16,
+      "rows": 3,
+      "width": 2.4,
+      "everyBlocks": 2
+     }
+    }
+   ],
+   "seats": {
+    "colors": [
+     "#0055a5",
+     "#f4f6f8"
+    ],
+    "pattern": "mix",
+    "weights": [
+     0.9,
+     0.1
+    ]
+   },
+   "roof": {
+    "type": "cantilever",
+    "frontV": -2,
+    "rise": 1.2,
+    "clearance": 4,
+    "color": "#f2f3f4",
+    "underside": "#b8c0c8"
+   },
+   "facade": {
+    "material": "mesh",
+    "color": "#eef2f6"
+   }
+  }
+ ],
+ "field": {
+  "dugouts": {
+   "side": "south",
+   "gap": 12,
+   "length": 10,
+   "distance": 4.0,
+   "color": "#0055a5"
+  },
+  "boardText": "RC STRASBOURG"
+ },
+ "screens": []
+}

@@ -3,3 +3,5 @@ dist/
 build/
 *.blend1
 .DS_Store
+renders/*.png
+__pycache__/
