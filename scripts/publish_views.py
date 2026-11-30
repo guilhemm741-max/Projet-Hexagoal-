@@ -10,7 +10,7 @@ import json
 import os
 import sys
 
-from PIL import Image
+from PIL import Image, ImageStat
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 
@@ -20,6 +20,8 @@ def publish(sid):
     dst = os.path.join(ROOT, "public", "stadiums", sid, "vues")
     os.makedirs(dst, exist_ok=True)
     views = []
+    for old in glob.glob(os.path.join(dst, "vue_*.jpg")):
+        os.remove(old)
     for png in sorted(glob.glob(os.path.join(src, "vue_*.png"))):
         meta_path = png[:-4] + ".json"
         if not os.path.exists(meta_path):
@@ -27,6 +29,9 @@ def publish(sid):
         meta = json.load(open(meta_path))
         name = os.path.basename(png)[:-4] + ".jpg"
         im = Image.open(png).convert("RGB")
+        if ImageStat.Stat(im.convert("L")).mean[0] < 8:
+            print(f"  {os.path.basename(png)} ignorée (caméra masquée, image noire)")
+            continue
         if im.width > 1600:
             im = im.resize((1600, round(im.height * 1600 / im.width)), Image.LANCZOS)
         im.save(os.path.join(dst, name), quality=86, optimize=True, progressive=True)

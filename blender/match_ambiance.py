@@ -190,7 +190,7 @@ def build_realistic_crowd(layout, col, lib_path, cam_seat=None, fill=0.95, seed=
                         dx, dz = x - cp[0], z - cp[2]
                         ahead = dx * fx + dz * fz
                         side = abs(dx * fz - dz * fx)
-                        if 0.2 < ahead < 2.6 and side < 0.45:
+                        if (0.2 < ahead < 2.6 and side < 0.45) or (-0.5 < ahead < 0.6 and side < 0.75):
                             blocked = True
                         # voisins immédiats (même rang / rang devant) : assis, sinon leurs bras masquent le bord du cadre
                         if -0.6 < ahead < 1.6 and side < 1.3:
