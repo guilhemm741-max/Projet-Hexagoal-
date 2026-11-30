@@ -17,6 +17,8 @@ from mathutils import Matrix, Vector
 import real_stadium as rs
 
 SKIN_TOL = 0.0
+# Tenues longues traditionnelles : présentes mais rares dans un public de stade français
+RARE = {a: 0.12 for a in ("Male_Adult_15", "Male_Adult_19", "Male_Adult_21", "Female_Adult_06", "Female_Adult_10", "Female_Adult_16")}
 
 
 # ------------------------------------------------------------ maillots ---
@@ -104,7 +106,7 @@ def build_variants(objs, layout, rnd):
             ob.name = f"{idx:04d}_{o.name}_{style}"
             if ob.name not in lib.objects:
                 lib.objects.link(ob)
-            variants.append((idx, bool(o.get("assis")), style, o.get("pose", "")))
+            variants.append((idx, bool(o.get("assis")), style, o.get("pose", ""), av))
     return lib, variants
 
 
@@ -151,8 +153,8 @@ def build_realistic_crowd(layout, col, lib_path, cam_seat=None, fill=0.95, seed=
     objs = load_library(lib_path)
     inst_col, variants = build_variants(objs, layout, rnd)
     by = {}
-    for idx, seated, style, pose in variants:
-        by.setdefault((seated, style), []).append((idx, pose))
+    for idx, seated, style, pose, av in variants:
+        by.setdefault((seated, style), []).append((idx, pose, RARE.get(av, 1.0)))
     cam_p = None
     if cam_seat:
         for t in layout["tribunes"]:
@@ -198,10 +200,10 @@ def build_realistic_crowd(layout, col, lib_path, cam_seat=None, fill=0.95, seed=
                     pool = by.get((not standing, style)) or by.get((not standing, "civil"))
                     if standing:
                         # les debout encouragent : bras levés / applaudissements fréquents
-                        w = [(i, 3 if p in ("bras_leves", "applaudit") else 2) for i, p in pool]
+                        w = [(i, (3 if p in ("bras_leves", "applaudit") else 2) * r) for i, p, r in pool]
                         idx = rnd.choices([i for i, _ in w], [k for _, k in w])[0]
                     else:
-                        w = [(i, 1 if p == "assis_poings" else 4) for i, p in pool]
+                        w = [(i, (1 if p == "assis_poings" else 4) * r) for i, p, r in pool]
                         idx = rnd.choices([i for i, _ in w], [k for _, k in w])[0]
                     fx, fz = math.sin(yaw), math.cos(yaw)
                     rz = math.atan2(-fx, -fz) + rnd.uniform(-0.22, 0.22)
@@ -218,7 +220,7 @@ def build_realistic_crowd(layout, col, lib_path, cam_seat=None, fill=0.95, seed=
 def build_players(layout, inst_col, variants, col, seed=11):
     """22 joueurs (maillots domicile / extérieur) et un arbitre, en position de jeu."""
     rnd = random.Random(seed)
-    standing = [(i, st) for i, seated, st, p in variants if not seated and p in ("debout",)]
+    standing = [(i, st) for i, seated, st, p, av in variants if not seated and p in ("debout",) and av not in RARE]
     home = [i for i, st in standing if st == "maillot"]
     away = [i for i, st in standing if st == "maillot2"]
     ref = [i for i, st in standing if st == "civil"]
