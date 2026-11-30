@@ -333,5 +333,10 @@
   },
   "boardText": "OLYMPIQUE LYONNAIS"
  },
- "screens": []
+ "screens": [],
+ "kit": {
+  "home": "#f4f4f4",
+  "band": "#1e3d8f",
+  "alt": "#1e3d8f"
+ }
 }

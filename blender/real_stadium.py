@@ -22,6 +22,7 @@ import sys
 import tempfile
 
 import bpy  # noqa: I001 (bpy doit être importé avant bmesh)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bmesh
 import numpy as np
 from mathutils import Matrix, Vector
@@ -313,7 +314,7 @@ def pitch_image(layout, ppm=10):
     X, Y = np.meshgrid(xs, zs)
     img = np.zeros((h, w, 4), np.float32)
     img[..., 3] = 1
-    g1, g2, g0 = np.array(hex_rgb("#2c7a1c")), np.array(hex_rgb("#22661a")), np.array(hex_rgb("#1f5a1c"))
+    g1, g2, g0 = np.array(hex_rgb("#3a9a22")), np.array(hex_rgb("#2b8019")), np.array(hex_rgb("#25701b"))
     img[..., :3] = g0
     stripe = (np.floor(X / (L / 20)).astype(int) % 2) == 0
     inside = (X >= -3) & (X <= L + 3) & (Y >= -3) & (Y <= W + 3)
@@ -730,10 +731,10 @@ def build_field(layout, M, col, root, render):
         z = W / 2 * sgn + sgn * dg.get("distance", 4.0)
         for sx in (-1, 1):
             cx = sx * dg.get("gap", 10) / 2 + sx * dg.get("length", 10) / 2
-            db.box(wb(cx, 0.05, z + sgn * 0.7), (dg.get("length", 10), 1.6, 0.1), M.dugout)
+            db.box(wb(cx, 0.03, z + sgn * 0.7), (dg.get("length", 10), 1.6, 0.06), M.dugout)
             db.box(wb(cx, 0.55, z + sgn * 1.1), (dg.get("length", 10), 0.55, 0.5), M.color("Sieges_banc", dg.get("color", "#1c3f94"), 0.5))
-            db.box(wb(cx, 2.1, z + sgn * 0.7), (dg.get("length", 10), 1.8, 0.06), M.glass)
-            db.box(wb(cx, 1.05, z + sgn * 1.55), (dg.get("length", 10), 0.05, 2.1), M.glass)
+            db.box(wb(cx, 1.45, z + sgn * 0.7), (dg.get("length", 10), 1.8, 0.05), M.glass)
+            db.box(wb(cx, 0.75, z + sgn * 1.55), (dg.get("length", 10), 0.05, 1.4), M.glass)
         db.box(wb(0, 0.6, W / 2 * sgn + sgn * 2.5), (2.0, 1.0, 1.2), M.dugout)  # table du 4e arbitre
         db.build("Bancs_de_touche", col, root, {"kind": "dugout"})
     tn = fld.get("tunnel")
@@ -768,7 +769,7 @@ def build_field(layout, M, col, root, render):
             vs = [lb.bm.verts.new(a), lb.bm.verts.new(b), lb.bm.verts.new(b + UP * 0.9), lb.bm.verts.new(a + UP * 0.9)]
             lb.face(vs, lm, [(0, 0), (ln / 24, 0), (ln / 24, 1), (0, 1)])
             back = [lb.bm.verts.new(v.co + n * 0.15) for v in vs]
-            lb.face(list(reversed(back)), M.black)
+            lb.face(list(reversed(back)), lm, [(ln / 24, 1), (0, 1), (0, 0), (ln / 24, 0)])  # écran double face, texte lisible
             lb.face([vs[3], vs[2], back[2], back[3]], M.black)
 
         # chaque panneau est orienté face à la tribune opposée (texte lisible depuis les tribunes en face)
@@ -1165,7 +1166,6 @@ def render(out, samples=96, res=(1600, 900)):
             scn.view_settings.look = "Medium High Contrast"
         except TypeError:
             pass
-    scn.view_settings.exposure = 0.0
     scn.render.filepath = os.path.abspath(out)
     bpy.ops.render.render(write_still=True)
 
@@ -1193,6 +1193,36 @@ def auto_seat(layout):
     return f"{t['id']}/{b['id']}/{r['label']}/{s['n']}"
 
 
+def auto_views(layout, n_max=None):
+    n_max = n_max or int(os.environ.get("VIEWS_MAX", "12"))
+    """Points de vue répartis : pour chaque tribune, niveau bas (côté et angle) et niveau haut s'il existe."""
+    views = []
+    for t in layout["tribunes"]:
+        lows = [b for b in t["blocks"] if b["tier"] == 0]
+        side = [b for b in lows if b["piece"] in ("south", "north", "east", "west")] or lows
+        picks = [(side[len(side) // 2], 0.2), (side[-1] if len(side) > 2 else side[0], 0.15)]
+        ups = [b for b in t["blocks"] if b["tier"] > 0]
+        if ups:
+            picks.append((ups[len(ups) // 2], 0.3))
+        for b, frac in picks:
+            r = b["rows"][min(len(b["rows"]) - 1, int(len(b["rows"]) * frac))]
+            st = r["seats"][len(r["seats"]) // 2]
+            key = f"{t['id']}/{b['id']}/{r['label']}/{st['n']}"
+            if key not in views:
+                views.append(key)
+    return views[:n_max]
+
+
+def seat_by_key(layout, key):
+    for t in layout["tribunes"]:
+        for b in t["blocks"]:
+            for r in b["rows"]:
+                for st in r["seats"]:
+                    if f"{t['id']}/{b['id']}/{r['label']}/{st['n']}" == key:
+                        return st
+    return None
+
+
 def main(argv):
     ap = argparse.ArgumentParser()
     ap.add_argument("--layout", required=True)
@@ -1208,6 +1238,12 @@ def main(argv):
     ap.add_argument("--cam", help="position libre de caméra x,y,z (web) au lieu d'une place, ex. vue aérienne")
     ap.add_argument("--no-crowd", action="store_true")
     ap.add_argument("--eye", choices=["standing", "seated"], default="standing")
+    ap.add_argument("--crowd", choices=["procedural", "realistic"], default="realistic")
+    ap.add_argument("--crowd-lib", default=os.environ.get("CROWD_LIB", "build/crowd_library.blend"))
+    ap.add_argument("--light", choices=["day", "night"], default="night")
+    ap.add_argument("--exposure", type=float, default=0.0)
+    ap.add_argument("--players", action="store_true", default=True)
+    ap.add_argument("--views", help="'auto' ou liste de places séparées par des virgules : rendus multiples dans la même scène")
     args = ap.parse_args(argv)
     layout = json.load(open(args.layout, encoding="utf-8"))
     if args.seat == "auto":
@@ -1224,11 +1260,51 @@ def main(argv):
     if args.render or args.blend:
         root_col, _ = build_stadium(layout, render=True)
         crowd_col = new_col("Sieges_et_public", root_col)
-        cam, ns, nc = build_seats_and_crowd(layout, crowd_col, args.seat, fill=0.0 if args.no_crowd else 0.93)
+        realistic = args.crowd == "realistic" and not args.no_crowd and os.path.exists(args.crowd_lib)
+        cam, ns, nc = build_seats_and_crowd(layout, crowd_col, args.seat, fill=0.0 if (args.no_crowd or realistic) else 0.93)
+        if realistic:
+            import match_ambiance as ma
+            for t in layout["tribunes"]:
+                if t.get("standing") is None:
+                    kop = any(k in t["name"].lower() for k in ("virage", "kop", "populaire", "auteuil", "boulogne", "marek"))
+                    t["standing"] = 0.65 if kop else 0.12
+            vkeys = (auto_views(layout) if args.views == "auto" else args.views.split(",")) if args.views else []
+            nc, inst_col, variants = ma.build_realistic_crowd(layout, crowd_col, os.path.abspath(args.crowd_lib), args.seat,
+                                                              extra_cams=vkeys)
+            if args.players:
+                print(f"joueurs : {ma.build_players(layout, inst_col, variants, crowd_col)}")
+            ma.build_ribbons(layout, None, crowd_col)
+            ma.build_banners(layout, crowd_col)
         print(f"sièges {ns}, spectateurs {nc}")
-        elev, az = setup_world_and_sun(layout, args.hour)
-        print(f"soleil : élévation {elev:.1f}°, azimut {az:.1f}°")
-        if args.render:
+        if args.light == "night":
+            import match_ambiance as ma
+            print(f"projecteurs : {ma.setup_night(layout, None, crowd_col)}")
+        else:
+            elev, az = setup_world_and_sun(layout, args.hour)
+            print(f"soleil : élévation {elev:.1f}°, azimut {az:.1f}°")
+        bpy.context.scene.view_settings.exposure = args.exposure
+        if args.render and args.views:
+            keys = auto_views(layout) if args.views == "auto" else args.views.split(",")
+            w, h = (int(v) for v in args.res.split("x"))
+            base, ext = os.path.splitext(args.render)
+            for i, key in enumerate(keys):
+                st = seat_by_key(layout, key)
+                if not st:
+                    continue
+                eye = wb(*st["p"]) + Vector((0, 0, 1.62 - 0.45))
+                yaw = st.get("y", 0.0)
+                # regard vers le terrain, légèrement décalé vers le centre
+                fx, fz = math.sin(yaw), math.cos(yaw)
+                look = wb(st["p"][0] * 0.35 + fx * 25, 2.0, st["p"][2] * 0.35 + fz * 25)
+                for o in [o for o in bpy.context.scene.objects if o.type == "CAMERA"]:
+                    bpy.data.objects.remove(o, do_unlink=True)
+                setup_camera(eye, yaw, args.focal, look, dof_dist=(look - eye).length)
+                out = f"{base}_{i + 1:02d}{ext}"
+                render(out, args.samples, (w, h))
+                with open(f"{base}_{i + 1:02d}.json", "w") as fh:
+                    json.dump({"seat": key, "eye_web": [st["p"][0], st["p"][1] + 1.17, st["p"][2]]}, fh)
+                print(f"Rendu : {out} ({key})", flush=True)
+        elif args.render:
             if args.cam:
                 eye = wb(*(float(v) for v in args.cam.split(",")))
                 yaw = 0.0

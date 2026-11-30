@@ -317,6 +317,7 @@ function buildStand(st, outline, cfg, palette, standIndex) {
     roof,
     facade: { color: '#6b7178', material: 'concrete', ...(st.facade ?? {}) },
     blocks,
+    standing: st.standing ?? null,
     geometryV2: true,
   };
 }
@@ -347,6 +348,7 @@ export function computeBowlLayout(cfg) {
     eye: { seatHeight: SEAT_HEIGHT, eyeAboveSeat: EYE_ABOVE_SEAT },
     palette,
     clubColors: cfg.clubColors ?? null,
+    kit: cfg.kit ?? null,
     boards: cfg.boards ?? true,
     floodlights: cfg.floodlights ?? false,
     field: cfg.field ?? {},

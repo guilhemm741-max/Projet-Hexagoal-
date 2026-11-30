@@ -262,5 +262,6 @@
   "boardText": "AS MONACO",
   "track": true
  },
- "screens": []
+ "screens": [],
+ "kit": null
 }

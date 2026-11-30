@@ -327,5 +327,10 @@
   },
   "boardText": "OGC NICE"
  },
- "screens": []
+ "screens": [],
+ "kit": {
+  "home": "#d1001f",
+  "band": "#141414",
+  "alt": "#141414"
+ }
 }

@@ -62,6 +62,17 @@ def vom(frm=10, every=2):
     return {"fromRow": frm, "rows": 3, "width": 2.4, "everyBlocks": every}
 
 
+KITS = {
+    # maillots des supporters (domicile / alternatif) quand ils diffèrent de la 1re couleur du club
+    "marseille": {"home": "#f4f6f8", "alt": "#5bb4e5"},
+    "lyon": {"home": "#f4f4f4", "band": "#1e3d8f", "alt": "#1e3d8f"},
+    "auxerre": {"home": "#f4f4f4", "alt": "#003f8f"},
+    "nice": {"home": "#d1001f", "band": "#141414", "alt": "#141414"},
+    "angers": {"home": "#151515", "band": "#f2f2f2", "alt": "#f2f2f2"},
+    "lens": {"home": "#d6001c", "band": "#ffd200", "alt": "#ffd200"},
+}
+
+
 def base(sid, name, city, club, capacity, lat, lon, bearing, colors, front, corners, stands, notes, sources,
          field=None, screens=None, tier_defaults=None, pitch=(105, 68)):
     d = {"tread": 0.8, "cValue": 0.09, "aisleWidth": 1.1, "seatWidth": 0.5, "rowLabels": "numbers", "blockLength": 15}
@@ -73,6 +84,7 @@ def base(sid, name, city, club, capacity, lat, lon, bearing, colors, front, corn
         "pitch": {"length": pitch[0], "width": pitch[1]},
         "front": front, "corners": corners if isinstance(corners, dict) else {k: corners for k in ("ne", "nw", "se", "sw")},
         "defaults": {"tier": d}, "stands": stands, "field": field or {}, "screens": screens or [],
+        "kit": KITS.get(sid),
     }
 
 

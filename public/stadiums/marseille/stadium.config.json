@@ -349,5 +349,9 @@
   },
   "boardText": "OLYMPIQUE DE MARSEILLE"
  },
- "screens": []
+ "screens": [],
+ "kit": {
+  "home": "#f4f6f8",
+  "alt": "#5bb4e5"
+ }
 }

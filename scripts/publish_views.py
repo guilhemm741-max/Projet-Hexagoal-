@@ -1,0 +1,44 @@
+#!/usr/bin/env python3
+"""
+Publie les rendus photoréalistes d'un stade pour le site :
+renders/<id>/vue_XX.png (+ .json) -> public/stadiums/<id>/vues/vue_XX.jpg + manifest.json
+
+  python3 scripts/publish_views.py psg lens ...
+"""
+import glob
+import json
+import os
+import sys
+
+from PIL import Image
+
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+
+
+def publish(sid):
+    src = os.path.join(ROOT, "renders", sid)
+    dst = os.path.join(ROOT, "public", "stadiums", sid, "vues")
+    os.makedirs(dst, exist_ok=True)
+    views = []
+    for png in sorted(glob.glob(os.path.join(src, "vue_*.png"))):
+        meta_path = png[:-4] + ".json"
+        if not os.path.exists(meta_path):
+            continue
+        meta = json.load(open(meta_path))
+        name = os.path.basename(png)[:-4] + ".jpg"
+        im = Image.open(png).convert("RGB")
+        if im.width > 1600:
+            im = im.resize((1600, round(im.height * 1600 / im.width)), Image.LANCZOS)
+        im.save(os.path.join(dst, name), quality=86, optimize=True, progressive=True)
+        im.resize((400, round(im.height * 400 / im.width)), Image.LANCZOS).save(
+            os.path.join(dst, name.replace(".jpg", "_mini.jpg")), quality=80)
+        views.append({"file": f"vues/{name}", "thumb": f"vues/{name.replace('.jpg', '_mini.jpg')}",
+                      "seat": meta["seat"], "eye": meta["eye_web"]})
+    with open(os.path.join(dst, "manifest.json"), "w", encoding="utf-8") as fh:
+        json.dump({"stadium": sid, "views": views}, fh, indent=1)
+    print(f"{sid} : {len(views)} vues publiées")
+
+
+if __name__ == "__main__":
+    for sid in sys.argv[1:]:
+        publish(sid)

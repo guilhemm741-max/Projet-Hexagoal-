@@ -169,6 +169,54 @@ export class SeatPicker {
         <div><dt>Angle de vue</dt><dd>${fmt(info.viewAngle)}°</dd></div>
       </dl>`;
     el.analysis.innerHTML = '<p class="muted">Analyse de la visibilité…</p>';
+    this._showPhoto(info.photo);
+  }
+
+  /** Vignette du rendu photoréaliste le plus proche + visionneuse plein écran. */
+  _showPhoto(photo) {
+    let box = this.root.querySelector('#photo-view');
+    if (!box) {
+      box = document.createElement('section');
+      box.id = 'photo-view';
+      this.el.analysis.after(box);
+    }
+    if (!photo) { box.innerHTML = ''; return; }
+    const far = photo.distance > 8 ? ` (point de vue à ${photo.distance.toFixed(0)} m)` : '';
+    box.innerHTML = `
+      <button class="photo-thumb" title="Afficher en grand">
+        <img src="${photo.thumbUrl}" alt="Vue photoréaliste depuis la place ${escape(photo.seat)}" loading="lazy" />
+        <span>Vue photoréaliste${escape(far)}</span>
+      </button>`;
+    box.querySelector('button').addEventListener('click', () => this._openLightbox(photo));
+  }
+
+  _openLightbox(photo) {
+    const views = this.viewer.photoViews;
+    let i = Math.max(0, views.findIndex((v) => v.file === photo.file));
+    const lb = document.createElement('div');
+    lb.className = 'lightbox';
+    lb.innerHTML = `<img alt="" /><div class="lb-bar">
+        <button data-d="-1" aria-label="Vue précédente">‹</button>
+        <span class="lb-caption"></span>
+        <button data-d="1" aria-label="Vue suivante">›</button>
+        <button class="lb-close" aria-label="Fermer">✕</button></div>`;
+    const img = lb.querySelector('img');
+    const cap = lb.querySelector('.lb-caption');
+    const show = () => { img.src = views[i].url; cap.textContent = `Place ${views[i].seat} — ${i + 1}/${views.length}`; };
+    lb.addEventListener('click', (e) => {
+      const d = e.target.dataset?.d;
+      if (d) { i = (i + Number(d) + views.length) % views.length; show(); }
+      else if (e.target === lb || e.target.classList.contains('lb-close')) lb.remove();
+    });
+    const key = (e) => {
+      if (!document.body.contains(lb)) { window.removeEventListener('keydown', key, true); return; }
+      if (e.key === 'Escape') { lb.remove(); e.stopPropagation(); }
+      if (e.key === 'ArrowRight') { i = (i + 1) % views.length; show(); e.stopPropagation(); }
+      if (e.key === 'ArrowLeft') { i = (i - 1 + views.length) % views.length; show(); e.stopPropagation(); }
+    };
+    window.addEventListener('keydown', key, true);
+    show();
+    document.body.appendChild(lb);
   }
 
   _onAnalysis(a) {

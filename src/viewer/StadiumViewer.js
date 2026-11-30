@@ -137,6 +137,20 @@ export class StadiumViewer extends EventTarget {
       this.modelSource = 'procedural';
     }
 
+    // Rendus photoréalistes pré-calculés (facultatifs) : stadiums/<id>/vues/manifest.json
+    this.photoViews = [];
+    if (entry.layout) {
+      const dir = entry.layout.replace(/[^/]+$/, '');
+      try {
+        const res = await fetch((import.meta.env?.BASE_URL ?? '/') + dir + 'vues/manifest.json');
+        if (res.ok) {
+          const m = await res.json();
+          this.photoViews = m.views.map((v) => ({ ...v, url: (import.meta.env?.BASE_URL ?? '/') + dir + v.file,
+            thumbUrl: (import.meta.env?.BASE_URL ?? '/') + dir + v.thumb }));
+        }
+      } catch { /* pas de rendus pour ce stade */ }
+    }
+
     this.seats = new SeatLayer(this.index);
     this.root.add(this.seats.group);
     if (this.options.crowd) this.seats.setCrowd(true, this.options.crowdRate);
@@ -249,6 +263,18 @@ export class StadiumViewer extends EventTarget {
     return info;
   }
 
+  /** Rendu photoréaliste pris depuis la place la plus proche de `seat` (ou null). */
+  nearestPhoto(seat) {
+    if (!this.photoViews?.length) return null;
+    const e = this.index.eye(seat);
+    let best = null;
+    for (const v of this.photoViews) {
+      const d = Math.hypot(v.eye[0] - e[0], v.eye[1] - e[1], v.eye[2] - e[2]);
+      if (!best || d < best.distance) best = { ...v, distance: d };
+    }
+    return best;
+  }
+
   /** Point regardé par défaut : centre du terrain. */
   lookTargetFor() { return [0, 0, 0]; }
 
@@ -275,6 +301,7 @@ export class StadiumViewer extends EventTarget {
       distanceToPitch: dPitch,
       eyeHeight: eye[1],
       viewAngle: angle,
+      photo: this.nearestPhoto(seat),
     };
   }
 

@@ -255,5 +255,10 @@
   },
   "boardText": "ANGERS SCO"
  },
- "screens": []
+ "screens": [],
+ "kit": {
+  "home": "#151515",
+  "band": "#f2f2f2",
+  "alt": "#f2f2f2"
+ }
 }

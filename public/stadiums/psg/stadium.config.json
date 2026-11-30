@@ -116,7 +116,8 @@
           "color": "#d2ccbf",
           "top": 27.5
         }
-      }
+      },
+      "standing": 0.15
     },
     {
       "id": "PAR",
@@ -183,7 +184,8 @@
           "color": "#d2ccbf",
           "top": 27.5
         }
-      }
+      },
+      "standing": 0.15
     },
     {
       "id": "AUT",
@@ -250,7 +252,8 @@
           "color": "#d2ccbf",
           "top": 27.5
         }
-      }
+      },
+      "standing": 0.8
     },
     {
       "id": "BOU",
@@ -317,7 +320,8 @@
           "color": "#d2ccbf",
           "top": 27.5
         }
-      }
+      },
+      "standing": 0.8
     }
   ],
   "field": {
@@ -332,6 +336,12 @@
       "side": "south",
       "x": 0
     },
-    "boardText": "PARIS SAINT-GERMAIN"
+    "boardText": "PARIS SAINT-GERMAIN",
+    "ribbonText": "PARIS SAINT-GERMAIN"
+  },
+  "kit": {
+    "home": "#0b1f4b",
+    "band": "#d6001c",
+    "alt": "#f2f2f2"
   }
 }

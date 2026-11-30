@@ -1,38 +1,307 @@
 {
-  "version": 2, "id": "lens", "name": "Stade Bollaert-Delelis", "city": "Lens", "club": "RC LENS", "capacity": 38223,
-  "location": { "lat": 50.4329, "lon": 2.8149 }, "bearing": 256.4,
-  "clubColors": ["#d6001c", "#ffd200"],
-  "notes": "Quatre tribunes indépendantes, angles ouverts, toitures portées par de grandes poutres treillis blanches et pylônes d'angle (rénovation Euro 2016). Capacités par tribune : Delacourt 12 577, Trannin 12 178, Marek 8 494, Lepagnot 7 980. Mesures sur imagerie : fronts à ~7 m des lignes. Attribution Trannin/Marek aux extrémités à confirmer ; couleurs des sièges (rouge/jaune) d'après l'identité du club.",
-  "sources": ["Imagerie Esri World Imagery", "OpenStreetMap way/268785933", "areq.net — Stade Bollaert-Delelis (capacités par tribune)", "archiferret.eu — projet de restructuration"],
-  "pitch": { "length": 105, "width": 68 },
-  "front": { "north": 7, "south": 6.5, "east": 7, "west": 7.5 },
-  "corners": { "ne": 0, "nw": 0, "se": 0, "sw": 0 },
-  "defaults": { "tier": { "tread": 0.8, "cValue": 0.09, "aisleWidth": 1.1, "seatWidth": 0.5, "rowLabels": "numbers", "blockLength": 16, "maxRakeDeg": 35 } },
-  "stands": [
-    { "id": "DEL", "name": "Tribune Delacourt", "pieces": [ { "piece": "south", "from": -60, "to": 55 } ],
-      "tiers": [ { "name": "Bas", "rows": 28, "firstRowHeight": 1.1, "blockPrefix": "D", "boxes": { "height": 3.2 }, "vomitory": { "fromRow": 13, "rows": 3, "width": 2.4, "everyBlocks": 2 } },
-                 { "name": "Haut", "rows": 27, "overhang": 5, "clearance": 4.2, "blockPrefix": "DH", "fasciaColor": "#d6001c" } ],
-      "seats": { "colors": ["#d6001c", "#ffd200"], "pattern": "mix", "weights": [0.62, 0.38] },
-      "roof": { "type": "cantilever", "frontV": -1.5, "rise": 0.8, "clearance": 4, "color": "#eef0f0", "underside": "#b9bfc4", "truss": { "height": 6, "pylons": true } },
-      "facade": { "material": "metal", "color": "#e6e8e8" } },
-    { "id": "LEP", "name": "Tribune Lepagnot", "pieces": [ { "piece": "north", "from": -53, "to": 56 } ],
-      "tiers": [ { "name": "Bas", "rows": 21, "firstRowHeight": 1.1, "blockPrefix": "L", "vomitory": { "fromRow": 10, "rows": 3, "width": 2.4, "everyBlocks": 2 } },
-                 { "name": "Haut", "rows": 18, "overhang": 4, "clearance": 4.2, "blockPrefix": "LH", "fasciaColor": "#d6001c" } ],
-      "seats": { "colors": ["#d6001c", "#ffd200"], "pattern": "mix", "weights": [0.62, 0.38] },
-      "roof": { "type": "cantilever", "frontV": -1.5, "rise": 0.8, "clearance": 4, "color": "#eef0f0", "underside": "#b9bfc4", "truss": { "height": 6, "pylons": true } },
-      "facade": { "material": "metal", "color": "#e6e8e8" } },
-    { "id": "TRA", "name": "Tribune Trannin", "pieces": [ { "piece": "west", "from": -50, "to": 49 } ],
-      "tiers": [ { "name": "Bas", "rows": 30, "firstRowHeight": 1.0, "blockPrefix": "T", "vomitory": { "fromRow": 14, "rows": 3, "width": 2.4, "everyBlocks": 2 } },
-                 { "name": "Haut", "rows": 29, "overhang": 5, "clearance": 4.2, "blockPrefix": "TH", "fasciaColor": "#ffd200" } ],
-      "seats": { "colors": ["#d6001c", "#ffd200"], "pattern": "mix", "weights": [0.62, 0.38] },
-      "roof": { "type": "cantilever", "frontV": -1.5, "rise": 0.8, "clearance": 4, "color": "#eef0f0", "underside": "#b9bfc4" },
-      "facade": { "material": "metal", "color": "#e6e8e8" } },
-    { "id": "MAR", "name": "Tribune Marek", "pieces": [ { "piece": "east", "from": -46, "to": 42 } ],
-      "tiers": [ { "name": "Bas", "rows": 30, "firstRowHeight": 1.0, "blockPrefix": "M", "vomitory": { "fromRow": 14, "rows": 3, "width": 2.4, "everyBlocks": 2 } },
-                 { "name": "Mezzanine", "rows": 20, "overhang": 4, "clearance": 4.2, "blockPrefix": "MH", "fasciaColor": "#ffd200" } ],
-      "seats": { "colors": ["#d6001c", "#ffd200"], "pattern": "mix", "weights": [0.62, 0.38] },
-      "roof": { "type": "cantilever", "frontV": -1.5, "rise": 0.8, "clearance": 4, "color": "#eef0f0", "underside": "#b9bfc4" },
-      "facade": { "material": "metal", "color": "#e6e8e8" } }
+  "version": 2,
+  "id": "lens",
+  "name": "Stade Bollaert-Delelis",
+  "city": "Lens",
+  "club": "RC LENS",
+  "capacity": 38223,
+  "location": {
+    "lat": 50.4329,
+    "lon": 2.8149
+  },
+  "bearing": 256.4,
+  "clubColors": [
+    "#d6001c",
+    "#ffd200"
   ],
-  "field": { "dugouts": { "side": "south", "gap": 12, "length": 10, "distance": 3.5, "color": "#d6001c" }, "boardText": "RC LENS" }
+  "notes": "Quatre tribunes indépendantes, angles ouverts, toitures portées par de grandes poutres treillis blanches et pylônes d'angle (rénovation Euro 2016). Capacités par tribune : Delacourt 12 577, Trannin 12 178, Marek 8 494, Lepagnot 7 980. Mesures sur imagerie : fronts à ~7 m des lignes. Attribution Trannin/Marek aux extrémités à confirmer ; couleurs des sièges (rouge/jaune) d'après l'identité du club.",
+  "sources": [
+    "Imagerie Esri World Imagery",
+    "OpenStreetMap way/268785933",
+    "areq.net — Stade Bollaert-Delelis (capacités par tribune)",
+    "archiferret.eu — projet de restructuration"
+  ],
+  "pitch": {
+    "length": 105,
+    "width": 68
+  },
+  "front": {
+    "north": 7,
+    "south": 6.5,
+    "east": 7,
+    "west": 7.5
+  },
+  "corners": {
+    "ne": 0,
+    "nw": 0,
+    "se": 0,
+    "sw": 0
+  },
+  "defaults": {
+    "tier": {
+      "tread": 0.8,
+      "cValue": 0.09,
+      "aisleWidth": 1.1,
+      "seatWidth": 0.5,
+      "rowLabels": "numbers",
+      "blockLength": 16,
+      "maxRakeDeg": 35
+    }
+  },
+  "stands": [
+    {
+      "id": "DEL",
+      "name": "Tribune Delacourt",
+      "pieces": [
+        {
+          "piece": "south",
+          "from": -60,
+          "to": 55
+        }
+      ],
+      "tiers": [
+        {
+          "name": "Bas",
+          "rows": 28,
+          "firstRowHeight": 1.1,
+          "blockPrefix": "D",
+          "boxes": {
+            "height": 3.2
+          },
+          "vomitory": {
+            "fromRow": 13,
+            "rows": 3,
+            "width": 2.4,
+            "everyBlocks": 2
+          }
+        },
+        {
+          "name": "Haut",
+          "rows": 27,
+          "overhang": 5,
+          "clearance": 4.2,
+          "blockPrefix": "DH",
+          "fasciaColor": "#d6001c"
+        }
+      ],
+      "seats": {
+        "colors": [
+          "#d6001c",
+          "#ffd200"
+        ],
+        "pattern": "mix",
+        "weights": [
+          0.62,
+          0.38
+        ]
+      },
+      "roof": {
+        "type": "cantilever",
+        "frontV": -1.5,
+        "rise": 0.8,
+        "clearance": 4,
+        "color": "#eef0f0",
+        "underside": "#b9bfc4",
+        "truss": {
+          "height": 6,
+          "pylons": true
+        }
+      },
+      "facade": {
+        "material": "metal",
+        "color": "#e6e8e8"
+      },
+      "standing": 0.15
+    },
+    {
+      "id": "LEP",
+      "name": "Tribune Lepagnot",
+      "pieces": [
+        {
+          "piece": "north",
+          "from": -53,
+          "to": 56
+        }
+      ],
+      "tiers": [
+        {
+          "name": "Bas",
+          "rows": 21,
+          "firstRowHeight": 1.1,
+          "blockPrefix": "L",
+          "vomitory": {
+            "fromRow": 10,
+            "rows": 3,
+            "width": 2.4,
+            "everyBlocks": 2
+          }
+        },
+        {
+          "name": "Haut",
+          "rows": 18,
+          "overhang": 4,
+          "clearance": 4.2,
+          "blockPrefix": "LH",
+          "fasciaColor": "#d6001c"
+        }
+      ],
+      "seats": {
+        "colors": [
+          "#d6001c",
+          "#ffd200"
+        ],
+        "pattern": "mix",
+        "weights": [
+          0.62,
+          0.38
+        ]
+      },
+      "roof": {
+        "type": "cantilever",
+        "frontV": -1.5,
+        "rise": 0.8,
+        "clearance": 4,
+        "color": "#eef0f0",
+        "underside": "#b9bfc4",
+        "truss": {
+          "height": 6,
+          "pylons": true
+        }
+      },
+      "facade": {
+        "material": "metal",
+        "color": "#e6e8e8"
+      },
+      "standing": 0.15
+    },
+    {
+      "id": "TRA",
+      "name": "Tribune Trannin",
+      "pieces": [
+        {
+          "piece": "west",
+          "from": -50,
+          "to": 49
+        }
+      ],
+      "tiers": [
+        {
+          "name": "Bas",
+          "rows": 30,
+          "firstRowHeight": 1.0,
+          "blockPrefix": "T",
+          "vomitory": {
+            "fromRow": 14,
+            "rows": 3,
+            "width": 2.4,
+            "everyBlocks": 2
+          }
+        },
+        {
+          "name": "Haut",
+          "rows": 29,
+          "overhang": 5,
+          "clearance": 4.2,
+          "blockPrefix": "TH",
+          "fasciaColor": "#ffd200"
+        }
+      ],
+      "seats": {
+        "colors": [
+          "#d6001c",
+          "#ffd200"
+        ],
+        "pattern": "mix",
+        "weights": [
+          0.62,
+          0.38
+        ]
+      },
+      "roof": {
+        "type": "cantilever",
+        "frontV": -1.5,
+        "rise": 0.8,
+        "clearance": 4,
+        "color": "#eef0f0",
+        "underside": "#b9bfc4"
+      },
+      "facade": {
+        "material": "metal",
+        "color": "#e6e8e8"
+      },
+      "standing": 0.15
+    },
+    {
+      "id": "MAR",
+      "name": "Tribune Marek",
+      "pieces": [
+        {
+          "piece": "east",
+          "from": -46,
+          "to": 42
+        }
+      ],
+      "tiers": [
+        {
+          "name": "Bas",
+          "rows": 30,
+          "firstRowHeight": 1.0,
+          "blockPrefix": "M",
+          "vomitory": {
+            "fromRow": 14,
+            "rows": 3,
+            "width": 2.4,
+            "everyBlocks": 2
+          }
+        },
+        {
+          "name": "Mezzanine",
+          "rows": 20,
+          "overhang": 4,
+          "clearance": 4.2,
+          "blockPrefix": "MH",
+          "fasciaColor": "#ffd200"
+        }
+      ],
+      "seats": {
+        "colors": [
+          "#d6001c",
+          "#ffd200"
+        ],
+        "pattern": "mix",
+        "weights": [
+          0.62,
+          0.38
+        ]
+      },
+      "roof": {
+        "type": "cantilever",
+        "frontV": -1.5,
+        "rise": 0.8,
+        "clearance": 4,
+        "color": "#eef0f0",
+        "underside": "#b9bfc4"
+      },
+      "facade": {
+        "material": "metal",
+        "color": "#e6e8e8"
+      },
+      "standing": 0.7
+    }
+  ],
+  "field": {
+    "dugouts": {
+      "side": "south",
+      "gap": 12,
+      "length": 10,
+      "distance": 3.5,
+      "color": "#d6001c"
+    },
+    "boardText": "RC LENS"
+  },
+  "kit": {
+    "home": "#d6001c",
+    "band": "#ffd200",
+    "alt": "#ffd200"
+  }
 }
