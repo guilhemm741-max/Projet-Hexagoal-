@@ -38,18 +38,19 @@ Alignée sur la charte du site [hexagoal-tv.pages.dev](https://hexagoal-tv.pages
 - Numéros de page continus de 02 à 16 (la diapositive Canal+ n'avait pas de numéro dans l'original).
 - Aucun titre, phrase, chiffre ou exemple n'a été ajouté, reformulé, corrigé ou supprimé.
 
-## Points à vérifier dans le contenu d'origine (non modifiés)
+## Corrections apportées au contenu (à la demande)
 
-1. **Finance — unité du premier scénario.** 100 000 abonnés × 18 € = 1,8 m€ par mois, soit 21,6 m€ **par an** (et non « par mois »). Le second scénario est cohérent : 1 000 000 × 18 € = 18 m€/mois = 216 m€/an. La note « À vérifier » de l'original est conservée.
-2. **Finance — prix de 18 €.** Aucune des quatre offres ne coûte 18 € (19,99 / 24,99 / 12,99 / 16,99 €). Si c'est un panier moyen, il serait utile de le dire.
-3. **Comparatif du marché — Pass Direct 1 an.** « 199 € » est un prix annuel placé dans la colonne « Prix mensuel ».
-4. **Cibles.** Les deux cibles (supporters 20–35 ans, étudiants 18–25 ans) ont exactement le même texte de description.
-5. **Communication.** L'étiquette « SITE INTERNET » n'est accompagnée d'aucune capture du site.
-6. **Fautes de frappe conservées telles quelles** :
-   - « engagements des supporters » → *engagement* (diapositive 7) ;
-   - « -portail hexagonal tv … canal + », « football europée et francais » → *Hexagoal TV*, *Canal+*, *européen*, *français* (diapositive 13) ;
-   - « Où va l’argent, dʼoù il vient » : deux apostrophes différentes dans l'original ;
-   - sur l'affiche Ligue 1 (dans l'image) : « football francais sur une seule chaine » → *français*, *chaîne*.
+1. **Finance** : le scénario à 100 000 abonnés affiche désormais « 21,6 m€ par an » (100 000 × 18 € × 12 mois). La mention « À vérifier » a été retirée, la question étant tranchée.
+2. **Comparatif du marché** : « Pass Direct 1 an » affiche « 199 €/an » (prix annuel dans la colonne des prix mensuels).
+3. **Orthographe** : « engagement des supporters » ; « Où va l’argent, d’où il vient » (apostrophes harmonisées).
+4. **Diapositive Canal+** : titre « Hexagoal TV × Canal+ » ; texte « Portail Hexagoal TV directement dans Canal+ » et « Partenariat pour regrouper le football européen et français ».
+5. **Communication** : l’étiquette « SITE INTERNET » montre maintenant une capture de la page d’accueil de hexagoal-tv.pages.dev.
+
+## Points restant à trancher par l’équipe
+
+- **Prix de 18 €** des scénarios : aucune offre ne coûte 18 € ; si c’est un panier moyen, il faut le dire.
+- **Cibles** : les deux cibles ont le même texte de description.
+- **Affiche Ligue 1** (texte dans l’image) : « football francais sur une seule chaine » → *français*, *chaîne*. À corriger dans le fichier source de l’affiche.
 
 ## Reconstruire après modification
 
