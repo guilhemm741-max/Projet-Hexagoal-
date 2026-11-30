@@ -9,7 +9,7 @@ Refonte complète de la présentation « Notre histoire ». Le contenu (titres, 
 | `dist/Hexagoal-TV.html` | **Version de projection.** Un seul fichier, fonctionne hors ligne : double-clic, puis `F` pour le plein écran. |
 | `dist/Hexagoal-TV.pptx` | **Version modifiable** (PowerPoint, Keynote, Google Slides). Chaque texte est une vraie zone de texte éditable. |
 | `dist/Hexagoal-TV.pdf` | Version à envoyer ou imprimer (16 pages, 1920 × 1080). |
-| `dist/polices/` | Les polices utilisées (Barlow, Barlow Condensed, JetBrains Mono — gratuites, licence OFL). **À installer avant d'ouvrir le PowerPoint**, sinon il remplacera les polices et les textes déborderont. |
+| `dist/polices/` | La police utilisée (Inter — gratuite, licence OFL). **À installer avant d'ouvrir le PowerPoint**, sinon il remplacera les polices et les textes déborderont. |
 
 ### Commandes en projection (HTML)
 
@@ -23,12 +23,14 @@ Pour changer un texte : cliquez dessus et tapez. Pour changer une photo ou une f
 
 ## Direction artistique
 
-- **Univers** : celui du logo — l'hexagone chromé, le « H » vert citron, la nuit de match — au lieu du vert/jaune générique de la version d'origine.
-- **Grammaire télé** : chaque diapositive porte un « scorebug » (le petit encart en haut à gauche, comme à l'antenne), les messages clés passent en bandeaux « lower-third », les émissions d'avant-match sont présentées comme une grille de programmes.
+Alignée sur la charte du site [hexagoal-tv.pages.dev](https://hexagoal-tv.pages.dev) (valeurs reprises de sa feuille de style) :
+
+- **Couleurs** : fond `#03060D`, bleu marque `#085FFF` (boutons, bandeaux, prix), bleu clair `#4D8DFF` (chiffres, mots en relief), une couleur par ligue comme sur le site (Ligue 1 `#4D8DFF`, Ligue 2 `#FF8A3D`, Ligue 3 `#2FD38A`).
+- **Typographie** : Inter, très grasse et serrée pour les titres (la police de secours du site, qui affiche SF Pro sur Apple), petites étiquettes en capitales espacées.
+- **Surfaces** : cartes vitrées aux coins arrondis de 22 px, bandeaux en pilule bleue lumineuse (comme le bouton « S'abonner »), pastilles de rubrique en haut de chaque diapositive.
+- **Photos** : trouvées par recherche web, toutes sous licence libre (Wikimedia Commons), virées en bichromie bleue. Crédits sur la diapositive 16.
 - **L'hexagone** structure la diapositive des six fondateurs : six amis, six sommets.
-- **Typographie** : Barlow Condensed italique (écho au lettrage incliné du logo) pour les titres, Barlow pour les textes, JetBrains Mono pour les étiquettes.
-- **Rythme** : fonds nuit pour le récit, fonds clairs pour les deux diapositives chiffrées (offres, finance), bandeaux citron pour les phrases à retenir.
-- **Photos** : trouvées par recherche web, toutes sous licence libre (Wikimedia Commons). Crédits sur la diapositive 16.
+- Pour retoucher une couleur : variables `--brand`, `--brand-2`, `--l1`, `--l2`, `--l3` en haut de `deck.html`, puis reconstruire.
 
 ## Ce qui a été ajouté (hors contenu du projet)
 

@@ -36,7 +36,7 @@ const url = m => 'file://' + path.join(ROOT, 'deck.html') + '?mode=' + m;
   await pp.evaluate(async (map) => {
     const imgs = [...document.querySelectorAll('#stage > .slide img')];
     await Promise.all(Object.entries(map).map(([i, src]) => new Promise(res => {
-      const im = imgs[+i]; im.style.filter = 'none'; im.style.objectFit = 'fill'; im.style.objectPosition = '0 0';
+      const im = imgs[+i]; im.style.setProperty('filter', 'none', 'important'); im.style.objectFit = 'fill'; im.style.objectPosition = '0 0'; im.style.setProperty('animation', 'none', 'important');
       im.onload = res; im.onerror = res; im.src = src;
     })));
   }, bakedFiles);

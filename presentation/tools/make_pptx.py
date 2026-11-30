@@ -13,9 +13,12 @@ from pptx.enum.text import PP_ALIGN, MSO_ANCHOR, MSO_AUTO_SIZE
 
 ROOT = Path(__file__).resolve().parent.parent
 PX = 6350  # EMU per CSS px on a 13.333 in / 1920 px slide
-ASCENT = {"Barlow": 1.31, "Barlow Condensed": 1.275, "JetBrains Mono": 1.205}
+ASCENT = {"Inter": 1.31}  # measured against a LibreOffice render
 
 def font_name(family, weight):
+    if family == "Inter":
+        return {400: ("Inter", False), 500: ("Inter Medium", False), 600: ("Inter SemiBold", False),
+                700: ("Inter", True), 800: ("Inter ExtraBold", False), 900: ("Inter Black", False)}.get(weight, ("Inter", weight >= 700))
     if family == "Barlow Condensed":
         return {500: ("Barlow Condensed Medium", False), 600: ("Barlow Condensed SemiBold", False),
                 700: ("Barlow Condensed", True), 800: ("Barlow Condensed ExtraBold", False),

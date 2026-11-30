@@ -1,339 +1,324 @@
 <title>Hexagoal TV</title>
 <style>
-/* Layout: 1920×1080 broadcast canvas, scaled to fit. Night-match world taken from the logo
-   (chrome hexagon + lime H), broadcast grammar: scorebug, lower-third straps, schedule slots. */
-@font-face{font-family:"Barlow";font-weight:400;src:url(assets/fonts/Barlow-400.ttf)}
-@font-face{font-family:"Barlow";font-weight:500;src:url(assets/fonts/Barlow-500.ttf)}
-@font-face{font-family:"Barlow";font-weight:600;src:url(assets/fonts/Barlow-600.ttf)}
-@font-face{font-family:"Barlow Condensed";font-weight:500;src:url(assets/fonts/BarlowCondensed-500.ttf)}
-@font-face{font-family:"Barlow Condensed";font-weight:600;src:url(assets/fonts/BarlowCondensed-600.ttf)}
-@font-face{font-family:"Barlow Condensed";font-weight:700;src:url(assets/fonts/BarlowCondensed-700.ttf)}
-@font-face{font-family:"Barlow Condensed";font-weight:800;src:url(assets/fonts/BarlowCondensed-800.ttf)}
-@font-face{font-family:"Barlow Condensed";font-weight:700;font-style:italic;src:url(assets/fonts/BarlowCondensed-700Italic.ttf)}
-@font-face{font-family:"Barlow Condensed";font-weight:800;font-style:italic;src:url(assets/fonts/BarlowCondensed-800Italic.ttf)}
-@font-face{font-family:"Barlow Condensed";font-weight:900;font-style:italic;src:url(assets/fonts/BarlowCondensed-900Italic.ttf)}
-@font-face{font-family:"JetBrains Mono";font-weight:500;src:url(assets/fonts/JetBrainsMono-500.ttf)}
-@font-face{font-family:"JetBrains Mono";font-weight:700;src:url(assets/fonts/JetBrainsMono-700.ttf)}
+/* Layout: 1920×1080 canvas scaled to fit. Charte du site hexagoal-tv.pages.dev :
+   fond quasi noir #03060D, bleu marque #085FFF / #4D8DFF, Inter très gras et serré,
+   cartes vitrées arrondies (22 px), pilules, une couleur par ligue (L1 bleu, L2 orange, L3 vert). */
+@font-face{font-family:"Inter";font-weight:400;src:url(assets/fonts/Inter-400.ttf)}
+@font-face{font-family:"Inter";font-weight:500;src:url(assets/fonts/Inter-500.ttf)}
+@font-face{font-family:"Inter";font-weight:600;src:url(assets/fonts/Inter-600.ttf)}
+@font-face{font-family:"Inter";font-weight:700;src:url(assets/fonts/Inter-700.ttf)}
+@font-face{font-family:"Inter";font-weight:800;src:url(assets/fonts/Inter-800.ttf)}
+@font-face{font-family:"Inter";font-weight:900;src:url(assets/fonts/Inter-900.ttf)}
 
 :root{
   color-scheme:dark;
-  --ink:#08090B;        /* nuit de match */
-  --carbon:#101416;
-  --steel:#1A2023;
-  --line:#2C3438;
-  --chrome:#C3CACD;     /* hexagone chromé du logo */
-  --mute:#8B9599;
-  --white:#F3F5F2;
-  --paper:#E8EBE7;      /* fond clair des diapositives chiffrées */
-  --paper-2:#F6F7F4;
-  --lime:#DBF71E;       /* le H du logo */
-  --lime-ink:#4F5C00;
-  --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
-  --body:"Barlow","Helvetica Neue",Arial,sans-serif;
-  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --bg:#03060D;          /* --g-bg du site */
+  --bg-2:#071225;        /* --deep-blue du site */
+  --brand:#085FFF;       /* --g-brand */
+  --brand-2:#4D8DFF;     /* --g-brand-2 */
+  --ink:#F4F7FC;         /* --g-ink */
+  --ink-2:#BCC3CE;       /* --g-ink-2 sur fond */
+  --ink-3:#8A93A3;       /* --g-ink-3 sur fond */
+  --line:rgba(255,255,255,.10);
+  --line-2:rgba(255,255,255,.18);
+  --glass:linear-gradient(180deg,rgba(22,30,50,.78),rgba(10,15,28,.72));
+  --l1:#4D8DFF; --l2:#FF8A3D; --l3:#2FD38A;
+  --font:"Inter","SF Pro Display",-apple-system,"Segoe UI",Arial,sans-serif;
 }
 html,body{height:100%}
-body{margin:0;background:#000;color:var(--white);font-family:var(--body);overflow:hidden;
-}
+body{margin:0;background:#000;color:var(--ink);font-family:var(--font);overflow:hidden}
 #viewport{position:fixed;inset:0;display:grid;place-items:center;overflow:hidden}
 #stage{position:relative;width:1920px;height:1080px;transform-origin:center center;flex:none}
 
-.slide{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;background:var(--ink);
-  visibility:hidden;opacity:0;transition:opacity .45s ease}
+.slide{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;
+  background:radial-gradient(1100px 620px at 12% -12%,rgba(8,95,255,.20),rgba(8,95,255,0) 62%),var(--bg);
+  visibility:hidden;opacity:0;transition:opacity .45s ease;font-family:var(--font)}
 .slide.active{visibility:visible;opacity:1}
 .slide *{box-sizing:border-box}
 .slide p,.slide h1,.slide h2,.slide h3,.slide ul{margin:0;padding:0}
-.abs{position:absolute}
 
-/* ---------- photo treatment ---------- */
+/* ---------- photos : bichromie bleue ---------- */
 .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.duo{filter:grayscale(1) sepia(1) hue-rotate(178deg) saturate(3.4) brightness(.5) contrast(1.15)!important}
+.duo.lit{filter:grayscale(1) sepia(1) hue-rotate(178deg) saturate(3) brightness(.95) contrast(1.15)!important}
 .shade{position:absolute;inset:0}
-.hexgrid{position:absolute;inset:0;opacity:.07;pointer-events:none;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 0l28 16v32L28 64 0 48V16zM28 64v33M0 16L-28 0M56 16L84 0' fill='none' stroke='%23C3CACD' stroke-width='1'/%3E%3C/svg%3E");}
-.grain::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.18;mix-blend-mode:overlay;
+.hexgrid{position:absolute;inset:0;opacity:.05;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 0l28 16v32L28 64 0 48V16zM28 64v33M0 16L-28 0M56 16L84 0' fill='none' stroke='%23F4F7FC' stroke-width='1'/%3E%3C/svg%3E");}
+.grain::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.14;mix-blend-mode:overlay;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
 
-/* ---------- broadcast chrome: scorebug + footer ---------- */
-.bug{position:absolute;left:128px;top:62px;height:44px;display:flex;align-items:stretch;
-  clip-path:polygon(0 0,100% 0,calc(100% - 14px) 100%,0 100%)}
-.bug .mark{width:58px;background:var(--white);display:grid;place-items:center}
-.bug .mark img{width:34px;height:auto}
-.bug .lab{background:var(--lime);color:var(--ink);font:700 18px/44px var(--mono);letter-spacing:.2em;padding:0 32px 0 18px;text-transform:uppercase}
+/* ---------- surfaces du site ---------- */
+.glass{background:var(--glass);border:1px solid var(--line);border-radius:22px;
+  box-shadow:0 1px 0 rgba(255,255,255,.14) inset,0 24px 60px -24px rgba(0,0,0,.7)}
+.pill-cta{background:var(--brand);border-radius:999px;box-shadow:0 12px 40px -8px rgba(8,95,255,.65),0 1px 0 rgba(255,255,255,.25) inset}
+.hl{color:var(--brand-2);background:linear-gradient(90deg,#7FB0FF 0%,#4D8DFF 45%,#085FFF 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+
+/* ---------- en-tête : pastille de rubrique + pied ---------- */
+.bug{position:absolute;left:128px;top:60px;height:46px;display:flex;align-items:center;gap:12px;padding:0 22px 0 8px;
+  background:var(--glass);border:1px solid var(--line);border-radius:999px}
+.bug .mark{width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.08);display:grid;place-items:center}
+.bug .mark img{width:22px;height:auto}
+.bug .lab{font:600 15px/1 var(--font);letter-spacing:.16em;color:var(--ink-2);text-transform:uppercase}
 .foot{position:absolute;left:128px;right:128px;bottom:40px;display:flex;justify-content:space-between;
-  font:500 16px/1 var(--mono);letter-spacing:.24em;color:var(--mute)}
+  font:600 14px/1 var(--font);letter-spacing:.18em;color:var(--ink-3)}
 .foot::before{content:"";position:absolute;left:0;right:0;top:-18px;height:1px;background:var(--line)}
 
-/* ---------- type ---------- */
-.title{position:absolute;left:128px;top:140px;width:1664px;font:800 italic 96px/.92 var(--display);
-  text-transform:uppercase;letter-spacing:-.005em;color:var(--white);text-wrap:balance}
-.sub{position:absolute;left:128px;font:400 30px/1.35 var(--body);color:var(--chrome);width:1300px}
-.eyebrow{font:700 18px/1.2 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--lime)}
-.h-col{font:800 italic 60px/.95 var(--display);text-transform:uppercase;color:var(--white)}
-.list{list-style:none;display:flex;flex-direction:column;gap:14px}
-.list li{position:relative;padding-left:30px;font:400 26px/1.32 var(--body);color:var(--chrome)}
-.list li::before{content:"";position:absolute;left:0;top:15px;width:16px;height:5px;background:var(--lime);transform:skewX(-20deg)}
-.list.chrome li::before{background:var(--chrome)}
+/* ---------- typographie ---------- */
+.title{position:absolute;left:128px;top:138px;width:1664px;font:800 72px/1.04 var(--font);letter-spacing:-.035em;color:var(--ink);text-wrap:balance}
+.sub{position:absolute;left:128px;font:400 28px/1.42 var(--font);color:var(--ink-2);width:1300px;letter-spacing:-.005em}
+.eyebrow{font:600 15px/1.3 var(--font);letter-spacing:.16em;text-transform:uppercase;color:var(--brand-2)}
+.h-col{font:800 48px/1.04 var(--font);letter-spacing:-.03em;color:var(--ink)}
+.list{list-style:none;display:flex;flex-direction:column;gap:13px}
+.list li{position:relative;padding-left:26px;font:400 24px/1.36 var(--font);color:var(--ink-2)}
+.list li::before{content:"";position:absolute;left:2px;top:12px;width:9px;height:9px;border-radius:50%;background:var(--brand-2)}
+.list.chrome li::before{background:var(--ink-3)}
+.dot{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:14px;vertical-align:middle;position:relative;top:-4px}
+.l1 .dot,.dot.l1{background:var(--l1)} .l2 .dot,.dot.l2{background:var(--l2)} .l3 .dot,.dot.l3{background:var(--l3)}
 
-/* ---------- light (data) slides ---------- */
-.light{background:var(--paper)}
-.light .title{color:var(--ink)}
-.light .foot{color:#6B7478}
-.light .foot::before{background:#C9CFCB}
-.light .bug .mark{background:var(--ink)}
-
-/* ================= S1 COVER ================= */
-.s1 .bg{filter:grayscale(.25) brightness(.62) contrast(1.15) saturate(1.1);object-position:60% 50%}
-.s1 .shade{background:linear-gradient(90deg,rgba(8,9,11,.97) 0%,rgba(8,9,11,.88) 34%,rgba(8,9,11,.25) 72%,rgba(8,9,11,.55) 100%),
-  linear-gradient(0deg,rgba(8,9,11,.95) 0%,rgba(8,9,11,0) 40%)}
-.s1 .logo{position:absolute;left:120px;top:92px;width:700px;filter:drop-shadow(0 10px 30px rgba(0,0,0,.6))}
-.s1 .live{position:absolute;left:128px;top:404px;display:flex;align-items:center;gap:16px}
-.s1 .live i{width:14px;height:14px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 6px rgba(219,247,30,.18)}
-.s1 h1{position:absolute;left:122px;top:450px;width:1500px;font:900 italic 150px/.86 var(--display);
-  text-transform:uppercase;letter-spacing:-.01em;color:var(--white)}
-.s1 .strap{position:absolute;left:128px;top:782px;height:78px;padding:0 44px 0 34px;background:var(--lime);
-  display:flex;align-items:center;clip-path:polygon(0 0,100% 0,calc(100% - 26px) 100%,0 100%)}
-.s1 .strap p{font:700 42px/1 var(--display);color:var(--ink);letter-spacing:.01em}
-.s1 .strap-tail{position:absolute;top:782px;height:78px;width:120px;background:var(--white);
-  clip-path:polygon(26px 0,100% 0,calc(100% - 26px) 100%,0 100%)}
-.s1 .jury{position:absolute;left:128px;bottom:72px;font:500 20px/1 var(--mono);letter-spacing:.3em;color:var(--chrome);text-transform:uppercase}
-.s1 .tc{position:absolute;right:128px;bottom:72px;font:500 20px/1 var(--mono);letter-spacing:.2em;color:var(--mute)}
+/* ================= S1 COUVERTURE ================= */
+.s1 .bg{object-position:60% 50%}
+.s1 .shade{background:linear-gradient(90deg,rgba(3,6,13,.97) 0%,rgba(3,6,13,.86) 38%,rgba(3,6,13,.25) 75%,rgba(3,6,13,.5) 100%),
+  linear-gradient(0deg,rgba(3,6,13,.96) 0%,rgba(3,6,13,0) 42%)}
+.s1 .logo{position:absolute;left:120px;top:92px;width:640px;filter:drop-shadow(0 10px 30px rgba(0,0,0,.6))}
+.s1 .live{position:absolute;left:128px;top:392px;height:42px;padding:0 20px 0 16px;display:flex;align-items:center;gap:12px;
+  background:var(--glass);border:1px solid var(--line);border-radius:999px}
+.s1 .live i{width:10px;height:10px;border-radius:50%;background:var(--brand-2);box-shadow:0 0 0 5px rgba(77,141,255,.22)}
+.s1 .live .eyebrow{color:var(--ink-2)}
+.s1 h1{position:absolute;left:124px;top:460px;width:1600px;font:800 124px/1.0 var(--font);letter-spacing:-.045em;color:var(--ink)}
+.s1 .strap{position:absolute;left:128px;top:762px;height:76px;padding:0 40px;display:flex;align-items:center}
+.s1 .strap p{font:700 32px/1 var(--font);color:#fff;letter-spacing:-.01em}
+.s1 .jury{position:absolute;left:128px;bottom:72px;font:600 16px/1 var(--font);letter-spacing:.22em;color:var(--ink-3);text-transform:uppercase}
 
 /* ================= S2 HISTOIRE ================= */
-.s2 .bg{filter:grayscale(1) brightness(.22) contrast(1.2);object-position:50% 40%}
-.s2 .shade{background:linear-gradient(90deg,var(--ink) 0%,rgba(8,9,11,.92) 42%,rgba(8,9,11,.7) 100%)}
-.s2 .title{width:520px;font-size:90px;top:150px}
-.s2 .sub{top:470px;width:470px;font-size:28px}
-.s2 .six{position:absolute;left:128px;top:660px;width:470px}
+.s2 .bg{object-position:50% 40%}
+.s2 .shade{background:linear-gradient(90deg,var(--bg) 0%,rgba(3,6,13,.93) 42%,rgba(3,6,13,.78) 100%)}
+.s2 .title{width:500px;font-size:64px;top:150px}
+.s2 .sub{top:420px;width:460px;font-size:26px}
+.s2 .six{position:absolute;left:128px;top:620px;width:460px}
 .s2 .hex{position:absolute;left:0;top:0;width:1920px;height:1080px}
 .s2 .core{position:absolute;left:1160px;top:510px;width:180px}
 .s2 .p{position:absolute;width:340px}
-.s2 .p .n{font:700 18px/1 var(--mono);letter-spacing:.2em;color:var(--lime)}
-.s2 .p .nm{font:700 italic 42px/1 var(--display);text-transform:uppercase;color:var(--white);margin-top:8px}
-.s2 .p .q{font:400 24px/1.3 var(--body);color:var(--chrome);margin-top:8px}
+.s2 .p .n{font:700 15px/1 var(--font);letter-spacing:.16em;color:var(--brand-2)}
+.s2 .p .nm{font:800 32px/1.08 var(--font);letter-spacing:-.025em;color:var(--ink);margin-top:10px}
+.s2 .p .q{font:400 22px/1.3 var(--font);color:var(--ink-2);margin-top:8px}
 .s2 .p.r{text-align:right}
 .s2 .p.c{text-align:center}
 
 /* ================= S3 CONTEXTE ================= */
-.s3 .photo{position:absolute;right:0;top:0;width:900px;height:1080px;object-fit:cover;object-position:30% 50%;
-  filter:grayscale(.5) brightness(.55) contrast(1.15)}
-.s3 .shade{background:linear-gradient(90deg,var(--ink) 0%,var(--ink) 52%,rgba(8,9,11,.55) 75%,rgba(8,9,11,.35) 100%)}
-.s3 .sub{top:252px}
-.s3 .thead{position:absolute;top:350px;left:128px;width:1300px;height:40px;border-bottom:1px solid var(--line)}
-.s3 .thead p{position:absolute;top:8px}
-.s3 .row{position:absolute;left:128px;width:1300px;height:106px;border-bottom:1px solid var(--line)}
-.s3 .row.fr{background:linear-gradient(90deg,rgba(219,247,30,.13),rgba(219,247,30,0) 80%)}
-.s3 .row.fr::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--lime)}
-.s3 .row .c{position:absolute;left:32px;top:30px;width:300px;font:700 38px/1.1 var(--body);color:var(--white)}
-.s3 .row .d{position:absolute;left:340px;top:0;height:106px;width:620px;display:flex;align-items:center}
-.s3 .row .d p{font:400 24px/1.3 var(--body);color:var(--chrome)}
-.s3 .row .k{position:absolute;left:980px;top:14px;width:80px;text-align:right;font:900 italic 80px/1 var(--display);color:var(--white)}
-.s3 .row.fr .k{color:var(--lime)}
-.s3 .bars{position:absolute;left:1092px;top:30px;display:flex;gap:8px}
-.s3 .bars i{width:20px;height:46px;background:var(--chrome);opacity:.85;transform:skewX(-14deg)}
-.s3 .bars i.o{background:transparent;border:1px solid var(--line);opacity:1}
-.s3 .row.fr .bars i{background:var(--lime);opacity:1}
+.s3 .photo{position:absolute;right:0;top:0;width:900px;height:1080px;object-fit:cover;object-position:30% 50%}
+.s3 .shade{background:linear-gradient(90deg,var(--bg) 0%,var(--bg) 52%,rgba(3,6,13,.55) 75%,rgba(3,6,13,.3) 100%)}
+.s3 .sub{top:236px}
+.s3 .thead{position:absolute;top:340px;left:128px;width:1300px;height:40px}
+.s3 .thead p{position:absolute;top:10px;color:var(--ink-3)}
+.s3 .row{position:absolute;left:128px;width:1300px;height:96px;border-radius:18px}
+.s3 .row:not(.fr){border-top:1px solid var(--line);border-radius:0}
+.s3 .row.fr{background:var(--glass);border:1px solid rgba(77,141,255,.45);box-shadow:0 0 0 4px rgba(8,95,255,.12)}
+.s3 .row .c{position:absolute;left:32px;top:28px;width:300px;font:700 34px/1.1 var(--font);letter-spacing:-.02em;color:var(--ink)}
+.s3 .row .d{position:absolute;left:340px;top:0;height:96px;width:620px;display:flex;align-items:center}
+.s3 .row .d p{font:400 22px/1.3 var(--font);color:var(--ink-2)}
+.s3 .row .k{position:absolute;left:960px;top:14px;width:90px;text-align:right;font:800 64px/1 var(--font);letter-spacing:-.04em;color:var(--ink)}
+.s3 .row.fr .k{color:var(--brand-2)}
+.s3 .bars{position:absolute;left:1084px;top:34px;display:flex;gap:7px}
+.s3 .bars i{width:22px;height:28px;border-radius:7px;background:var(--ink-2);opacity:.75}
+.s3 .bars i.o{background:transparent;border:1px solid var(--line-2);opacity:1}
+.s3 .row.fr .bars i{background:var(--brand);opacity:1;box-shadow:0 0 14px rgba(8,95,255,.6)}
 
 /* ================= S4 DIVISIONS ================= */
-.s4{background:var(--carbon)}
-.s4 .pitch{position:absolute;inset:0;opacity:.09}
-.s4 .col{position:absolute;top:290px;width:520px}
-.s4 .col .rule{height:4px;background:var(--chrome);width:100%;margin-bottom:26px}
-.s4 .col .h-col{margin-bottom:26px;font-size:72px}
-.s4 .band{position:absolute;left:128px;top:742px;width:1664px;height:122px;background:var(--steel);border-left:6px solid var(--lime)}
-.s4 .band .eyebrow{position:absolute;left:40px;top:22px}
-.s4 .band .cell{position:absolute;top:56px;width:380px;font:600 26px/1.2 var(--body);color:var(--white)}
-.s4 .concl{position:absolute;left:128px;top:892px;width:1664px;font:700 30px/1.3 var(--body);color:var(--lime)}
+.s4 .col{position:absolute;top:262px;width:520px;height:440px;padding:30px 32px}
+.s4 .col .rule{display:none}
+.s4 .col .h-col{margin-bottom:24px}
+.s4 .list li{font-size:22px}
+.s4 .pitch{display:none}
+.l2 .list li::before{background:var(--l2)} .l3 .list li::before{background:var(--l3)}
+.s4 .band{position:absolute;left:128px;top:730px;width:1664px;height:126px;border-radius:22px;background:var(--glass);border:1px solid var(--line)}
+.s4 .band .eyebrow{position:absolute;left:36px;top:22px}
+.s4 .band .cell{position:absolute;top:58px;width:380px;font:600 24px/1.22 var(--font);color:var(--ink)}
+.s4 .concl{position:absolute;left:128px;top:884px;width:1664px;font:600 27px/1.34 var(--font);letter-spacing:-.01em;color:var(--brand-2)}
 
-/* ================= S5 MARCHE ================= */
-.s5 .bg{width:1120px;object-position:50% 50%;filter:grayscale(.4) brightness(.5) contrast(1.15)}
-.s5 .shade{background:linear-gradient(90deg,rgba(8,9,11,.82) 0%,rgba(8,9,11,.55) 35%,rgba(8,9,11,.92) 56%,var(--ink) 62%)}
-.s5 .big{position:absolute;left:112px;top:212px;font:900 italic 400px/.8 var(--display);color:var(--lime);letter-spacing:-.02em}
-.s5 .unit{position:absolute;left:128px;top:676px;font:700 30px/1 var(--mono);letter-spacing:.3em;color:var(--white)}
-.s5 .unit-2{position:absolute;left:128px;top:716px;font:800 italic 76px/1 var(--display);text-transform:uppercase;color:var(--white)}
-.s5 .dash{position:absolute;left:128px;top:812px;width:64px;height:6px;background:var(--lime);transform:skewX(-20deg)}
-.s5 .para{position:absolute;left:128px;top:846px;width:760px;font:400 28px/1.4 var(--body);color:var(--chrome)}
-.s5 .stat{position:absolute;left:1240px;width:552px}
-.s5 .stat .num{font:900 italic 128px/.85 var(--display);color:var(--white)}
-.s5 .stat .lbl{margin-top:16px}
-.s5 .stat .hd{font:800 italic 44px/1 var(--display);text-transform:uppercase;color:var(--white);margin-top:10px}
-.s5 .stat .tx{font:400 23px/1.4 var(--body);color:var(--chrome);margin-top:14px}
-.s5 .vr{position:absolute;left:1180px;top:290px;width:1px;height:690px;background:var(--line)}
-.s5 .hr{position:absolute;left:1240px;top:624px;width:552px;height:1px;background:var(--line)}
+/* ================= S5 MARCHÉ ================= */
+.s5 .bg{width:1120px;object-position:50% 50%}
+.s5 .shade{background:linear-gradient(90deg,rgba(3,6,13,.8) 0%,rgba(3,6,13,.55) 35%,rgba(3,6,13,.92) 56%,var(--bg) 62%)}
+.s5 .big{position:absolute;left:116px;top:292px;font:800 330px/.86 var(--font);letter-spacing:-.06em}
+.s5 .unit{position:absolute;left:128px;top:628px;font:700 26px/1 var(--font);letter-spacing:.28em;color:var(--ink)}
+.s5 .unit-2{position:absolute;left:128px;top:666px;font:800 64px/1.04 var(--font);letter-spacing:-.035em;color:var(--ink)}
+.s5 .dash{position:absolute;left:128px;top:764px;width:48px;height:6px;border-radius:3px;background:var(--brand-2)}
+.s5 .para{position:absolute;left:128px;top:796px;width:760px;font:400 26px/1.42 var(--font);color:var(--ink-2)}
+.s5 .stat{position:absolute;left:1220px;width:572px;padding:30px 34px}
+.s5 .stat .num{font:800 92px/.95 var(--font);letter-spacing:-.05em;color:var(--ink)}
+.s5 .stat .lbl{margin-top:14px}
+.s5 .stat .hd{font:800 34px/1.05 var(--font);letter-spacing:-.025em;color:var(--ink);margin-top:8px}
+.s5 .stat .tx{font:400 21px/1.42 var(--font);color:var(--ink-2);margin-top:12px}
+.s5 .vr,.s5 .hr{display:none}
 
 /* ================= S6 POURQUOI ================= */
-.s6 .photo{position:absolute;left:0;top:0;width:600px;height:1080px;object-fit:cover;object-position:78% 38%;filter:brightness(1.05) contrast(1.15) saturate(.55)}
-.s6 .ph-shade{position:absolute;left:0;top:0;width:600px;height:1080px;background:linear-gradient(90deg,rgba(8,9,11,0) 60%,var(--ink) 100%)}
-.s6 .bug{left:128px}
-.s6 .title{left:680px;width:1112px;font-size:88px;top:150px}
-.s6 .sub{left:680px;top:346px;width:1112px}
-.s6 .cell{position:absolute;width:520px}
-.s6 .cell .hd{display:flex;align-items:baseline;gap:18px;margin-bottom:18px;border-top:2px solid var(--line);padding-top:16px}
-.s6 .cell .k{font:900 italic 64px/.8 var(--display);color:var(--lime)}
-.s6 .cell .h{font:800 italic 50px/.9 var(--display);text-transform:uppercase;color:var(--white)}
-.s6 .list li{font-size:25px}
+.s6 .photo{position:absolute;left:0;top:0;width:600px;height:1080px;object-fit:cover;object-position:78% 38%}
+.s6 .ph-shade{position:absolute;left:0;top:0;width:600px;height:1080px;background:linear-gradient(90deg,rgba(3,6,13,0) 55%,var(--bg) 100%)}
+.s6 .title{left:680px;width:1112px;font-size:64px;top:150px}
+.s6 .sub{left:680px;top:306px;width:1112px}
+.s6 .cell{position:absolute;width:536px;height:250px;padding:26px 30px}
+.s6 .cell .hd{display:flex;align-items:baseline;gap:14px;margin-bottom:16px}
+.s6 .cell .k{font:800 44px/1 var(--font);letter-spacing:-.04em;color:var(--brand-2)}
+.s6 .cell .h{font:800 38px/1 var(--font);letter-spacing:-.03em;color:var(--ink)}
+.s6 .list{gap:10px}
+.s6 .list li{font-size:22px}
 
 /* ================= S7 ENSEIGNEMENTS ================= */
-.s7 .card{position:absolute;top:282px;width:518px;height:584px;background:var(--steel)}
-.s7 .tile{height:150px;background:var(--paper);display:grid;place-items:center}
-.s7 .tile img{max-height:92px;max-width:300px}
-.s7 .in{position:absolute;left:36px;right:36px;top:186px}
-.s7 .nm{font:800 italic 58px/1 var(--display);text-transform:uppercase;color:var(--white);margin-top:10px}
-.s7 .ds{font:400 25px/1.38 var(--body);color:var(--chrome);margin-top:16px}
-.s7 .rp{position:absolute;left:36px;right:36px;bottom:34px;font:600 25px/1.36 var(--body);color:var(--lime);border-top:1px solid var(--line);padding-top:20px}
-.s7 .banner{position:absolute;left:128px;top:900px;width:1664px;height:92px;background:var(--lime);display:flex;align-items:center;padding-left:40px;
-  clip-path:polygon(0 0,100% 0,calc(100% - 30px) 100%,0 100%)}
-.s7 .banner p{font:800 italic 44px/1 var(--display);text-transform:uppercase;color:var(--ink)}
+.s7 .card{position:absolute;top:262px;width:518px;height:600px;overflow:hidden}
+.s7 .tile{height:150px;background:#EEF2F8;display:grid;place-items:center}
+.s7 .tile img{max-height:88px;max-width:290px}
+.s7 .in{position:absolute;left:34px;right:34px;top:184px}
+.s7 .nm{font:800 44px/1.04 var(--font);letter-spacing:-.035em;color:var(--ink);margin-top:10px}
+.s7 .ds{font:400 23px/1.42 var(--font);color:var(--ink-2);margin-top:14px}
+.s7 .rp{position:absolute;left:34px;right:34px;bottom:30px;font:600 23px/1.4 var(--font);color:var(--brand-2);border-top:1px solid var(--line);padding-top:20px}
+.s7 .banner{position:absolute;left:128px;top:892px;width:1664px;height:84px;display:flex;align-items:center;padding-left:40px}
+.s7 .banner p{font:700 32px/1 var(--font);letter-spacing:-.015em;color:#fff}
 
 /* ================= S8 CONCEPT ================= */
-.s8 .bg{filter:brightness(.42) contrast(1.15) saturate(.7);object-position:30% 70%}
-.s8 .shade{background:linear-gradient(180deg,rgba(8,9,11,.95) 0%,rgba(8,9,11,.6) 45%,rgba(8,9,11,.8) 100%)}
-.s8 .sub{top:252px}
-.s8 .lg{position:absolute;top:372px;width:520px;height:250px;background:rgba(16,20,22,.82);border-top:4px solid var(--chrome);padding:30px 36px}
-.s8 .lg .n{font:700 18px/1 var(--mono);letter-spacing:.2em;color:var(--lime)}
-.s8 .lg .t{font:900 italic 112px/.9 var(--display);text-transform:uppercase;color:var(--white);margin-top:16px}
-.s8 .lg .s{font:400 26px/1.2 var(--body);color:var(--chrome);margin-top:14px}
+.s8 .bg{object-position:30% 70%}
+.s8 .shade{background:linear-gradient(180deg,rgba(3,6,13,.95) 0%,rgba(3,6,13,.62) 45%,rgba(3,6,13,.82) 100%)}
+.s8 .sub{top:236px}
+.s8 .lg{position:absolute;top:362px;width:520px;height:250px;padding:30px 34px}
+.s8 .lg .n{font:700 15px/1 var(--font);letter-spacing:.16em;color:var(--ink-3)}
+.s8 .lg .t{font:800 92px/1 var(--font);letter-spacing:-.05em;color:var(--ink);margin-top:18px}
+.s8 .lg .s{font:400 24px/1.2 var(--font);color:var(--ink-2);margin-top:14px}
 .s8 .brace{position:absolute;left:0;top:0;width:1920px;height:1080px}
-.s8 .excl{position:absolute;left:128px;top:742px;width:1664px;height:150px;background:var(--lime);display:flex;align-items:center;justify-content:center;
-  clip-path:polygon(0 0,100% 0,calc(100% - 40px) 100%,40px 100%)}
-.s8 .excl p{font:900 italic 104px/1 var(--display);text-transform:uppercase;color:var(--ink);letter-spacing:-.005em}
+.s8 .excl{position:absolute;left:128px;top:742px;width:1664px;height:150px;display:flex;align-items:center;justify-content:center}
+.s8 .excl p{font:800 84px/1 var(--font);letter-spacing:-.045em;color:#fff}
 
 /* ================= S9 CIBLES ================= */
-.s9 .bg{filter:grayscale(.35) brightness(.38) contrast(1.15);object-position:50% 40%}
-.s9 .shade{background:linear-gradient(180deg,rgba(8,9,11,.92) 0%,rgba(8,9,11,.55) 40%,rgba(8,9,11,.9) 100%)}
-.s9 .card{position:absolute;top:282px;width:812px;height:530px;background:rgba(10,12,14,.86);border-top:6px solid var(--chrome);padding:40px 48px}
-.s9 .card.prio{border-top-color:var(--lime)}
-.s9 .card .who{font:800 italic 64px/1 var(--display);text-transform:uppercase;color:var(--white);margin-top:16px}
-.s9 .card .age{font:900 italic 88px/1 var(--display);color:var(--chrome);margin-top:18px}
-.s9 .card.prio .age{color:var(--lime)}
-.s9 .card .eyebrow{color:var(--chrome)}
-.s9 .card.prio .eyebrow{color:var(--lime)}
-.s9 .card .tx{font:400 26px/1.4 var(--body);color:var(--chrome);margin-top:22px}
-.s9 .card .tx+.tx{margin-top:16px}
-.s9 .strap{position:absolute;left:128px;top:858px;width:1664px;height:92px;background:var(--lime);display:flex;align-items:center;padding-left:40px;
-  clip-path:polygon(0 0,100% 0,calc(100% - 30px) 100%,0 100%)}
-.s9 .strap p{font:800 italic 44px/1 var(--display);text-transform:uppercase;color:var(--ink)}
+.s9 .bg{object-position:50% 40%}
+.s9 .shade{background:linear-gradient(180deg,rgba(3,6,13,.92) 0%,rgba(3,6,13,.6) 40%,rgba(3,6,13,.9) 100%)}
+.s9 .card{position:absolute;top:262px;width:812px;height:550px;padding:40px 46px}
+.s9 .card.prio{border-color:rgba(77,141,255,.5);box-shadow:0 0 0 4px rgba(8,95,255,.12),0 24px 60px -24px rgba(0,0,0,.7)}
+.s9 .card .who{font:800 46px/1.06 var(--font);letter-spacing:-.035em;color:var(--ink);margin-top:14px}
+.s9 .card .age{font:800 68px/1 var(--font);letter-spacing:-.045em;color:var(--ink-2);margin-top:18px}
+.s9 .card.prio .age{color:var(--brand-2)}
+.s9 .card .eyebrow{color:var(--ink-3)}
+.s9 .card.prio .eyebrow{color:var(--brand-2)}
+.s9 .card .tx{font:400 24px/1.42 var(--font);color:var(--ink-2);margin-top:22px}
+.s9 .card .tx+.tx{margin-top:14px}
+.s9 .strap{position:absolute;left:128px;top:852px;width:1664px;height:84px;display:flex;align-items:center;padding-left:40px}
+.s9 .strap p{font:700 32px/1 var(--font);letter-spacing:-.015em;color:#fff}
 
-/* ================= S10 OFFRES (light) ================= */
-.s10 .title{top:140px}
-.s10 .tb{position:absolute;left:128px;width:1664px}
+/* ================= S10 OFFRES ================= */
+.s10 .tb{position:absolute;left:128px;width:1664px;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:rgba(10,15,28,.6)}
 .s10 .tr{display:grid;grid-template-columns:330px 220px 1fr 380px;align-items:center}
-.s10 .th{height:46px;background:var(--ink)}
-.s10 .th p{font:700 16px/1 var(--mono);letter-spacing:.2em;color:var(--lime);padding-left:24px}
-.s10 .td{height:64px;background:#fff;border-bottom:2px solid var(--paper)}
+.s10 .th{height:46px;background:rgba(255,255,255,.05);border-bottom:1px solid var(--line)}
+.s10 .th p{font:600 14px/1 var(--font);letter-spacing:.16em;color:var(--ink-3);padding-left:24px}
+.s10 .td{height:64px;border-bottom:1px solid var(--line)}
+.s10 .td:last-child{border-bottom:0}
 .s10 .td p{padding-left:24px}
-.s10 .f{font:700 28px/1.1 var(--body);color:var(--ink)}
-.s10 .e{font:400 25px/1.1 var(--body);color:#3D4548}
-.s10 .de{font:400 22px/1.25 var(--body);color:#3D4548;padding-right:20px}
-.s10 .pr{height:100%;background:var(--lime);display:flex;align-items:center}
-.s10 .pr p{font:800 italic 38px/1 var(--display);color:var(--ink)}
-.s10 .lbl2{position:absolute;left:128px;top:610px;display:flex;align-items:center;gap:14px}
-.s10 .lbl2 i{width:8px;height:28px;background:var(--ink)}
-.s10 .lbl2 p{font:700 20px/1 var(--mono);letter-spacing:.3em;color:var(--ink)}
-.s10 .mk .th{background:#3B4346}
-.s10 .mk .th p{color:#C7CDD0}
-.s10 .mk .td{height:54px;background:var(--paper-2)}
-.s10 .mk .f{font-size:25px}
-.s10 .mk .e{font-size:23px;color:#5A6367}
-.s10 .mk .de{color:#8A9396}
-.s10 .mk .pm{font:700 27px/1 var(--body);color:#3D4548;padding-left:24px}
+.s10 .f{font:700 25px/1.1 var(--font);letter-spacing:-.015em;color:var(--ink)}
+.s10 .e{font:400 22px/1.1 var(--font);color:var(--ink-2)}
+.s10 .de{font:400 20px/1.25 var(--font);color:var(--ink-2);padding-right:20px}
+.s10 .pr{height:100%;display:flex;align-items:center;background:linear-gradient(90deg,rgba(8,95,255,.95),rgba(8,95,255,.8))}
+.s10 .pr p{font:800 30px/1 var(--font);letter-spacing:-.025em;color:#fff}
+.s10 .lbl2{position:absolute;left:128px;top:606px;display:flex;align-items:center;gap:12px}
+.s10 .lbl2 i{width:9px;height:9px;border-radius:50%;background:var(--ink-3)}
+.s10 .lbl2 p{font:600 15px/1 var(--font);letter-spacing:.16em;color:var(--ink-2)}
+.s10 .mk{background:rgba(10,15,28,.35)}
+.s10 .mk .td{height:54px}
+.s10 .mk .f{font-size:22px;color:var(--ink-2)}
+.s10 .mk .e{font-size:20px;color:var(--ink-3)}
+.s10 .mk .de{color:var(--ink-3)}
+.s10 .mk .pm{font:700 24px/1 var(--font);letter-spacing:-.015em;color:var(--ink-2);padding-left:24px}
 
 /* ================= S11 CONTENUS ================= */
-.s11 .photo{position:absolute;right:0;top:0;width:1000px;height:640px;object-fit:cover;object-position:50% 35%;filter:brightness(.55) saturate(.85)}
-.s11 .ph-shade{position:absolute;right:0;top:0;width:1000px;height:640px;background:linear-gradient(90deg,var(--ink) 0%,rgba(8,9,11,.6) 40%,rgba(8,9,11,.7) 100%),linear-gradient(0deg,var(--ink) 0%,rgba(8,9,11,0) 60%)}
-.s11 .col{position:absolute;top:282px;width:520px}
-.s11 .col .rule{height:4px;background:var(--chrome);margin-bottom:22px}
-.s11 .col.dj .rule{background:var(--lime)}
-.s11 .col .h-col{font-size:50px;margin-bottom:22px}
-.s11 .list{gap:12px}
-.s11 .list li{font-size:24px}
-.s11 .sched{position:absolute;left:128px;top:800px;width:1664px}
-.s11 .slots{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:18px}
-.s11 .slot{height:104px;background:var(--steel);display:flex;align-items:center;gap:20px;padding:0 26px;border-left:5px solid var(--lime)}
+.s11 .photo{position:absolute;right:0;top:0;width:1000px;height:640px;object-fit:cover;object-position:50% 35%}
+.s11 .ph-shade{position:absolute;right:0;top:0;width:1000px;height:640px;background:linear-gradient(90deg,var(--bg) 0%,rgba(3,6,13,.6) 40%,rgba(3,6,13,.7) 100%),linear-gradient(0deg,var(--bg) 0%,rgba(3,6,13,0) 60%)}
+.s11 .col{position:absolute;top:262px;width:520px;height:500px;padding:28px 30px}
+.s11 .col .rule{display:none}
+.s11 .col.dj{border-color:rgba(77,141,255,.5)}
+.s11 .col .h-col{font-size:34px;margin-bottom:20px}
+.s11 .list{gap:11px}
+.s11 .list li{font-size:21px;padding-left:22px}
+.s11 .list li::before{top:11px;width:8px;height:8px}
+.s11 .sched{position:absolute;left:128px;top:790px;width:1664px}
+.s11 .slots{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:16px}
+.s11 .slot{height:98px;display:flex;align-items:center;gap:18px;padding:0 26px;border-radius:22px;background:var(--glass);border:1px solid var(--line)}
 .s11 .slot svg{flex:none}
-.s11 .slot p{font:700 30px/1.1 var(--display);color:var(--white);text-transform:uppercase}
+.s11 .slot p{font:700 24px/1.15 var(--font);letter-spacing:-.015em;color:var(--ink)}
 
-/* ================= S12 FINANCE (light) ================= */
-.s12 .col{position:absolute;top:282px;width:800px}
-.s12 .col .hd{display:flex;align-items:center;gap:18px;padding-bottom:18px;border-bottom:4px solid var(--ink)}
-.s12 .col.rev .hd{border-bottom-color:var(--lime-ink)}
-.s12 .col .hd h3{font:800 italic 58px/1 var(--display);text-transform:uppercase;color:var(--ink)}
-.s12 .it{display:flex;align-items:center;gap:18px;height:54px;border-bottom:1px solid #C9CFCB}
-.s12 .it i{width:16px;height:5px;background:var(--ink);transform:skewX(-20deg);flex:none}
-.s12 .rev .it i{background:var(--lime-ink)}
-.s12 .it p{font:400 26px/1 var(--body);color:#283033}
-.s12 .scen{position:absolute;left:128px;top:654px;width:1664px;height:280px;background:var(--ink);padding:30px 44px}
-.s12 .scen .sb{font:400 26px/1.2 var(--body);color:var(--chrome);margin-top:12px}
-.s12 .grp{position:absolute;top:142px;display:flex;align-items:flex-start;gap:34px}
-.s12 .v p.n{font:900 italic 100px/.9 var(--display);color:var(--white)}
-.s12 .v.m p.n{color:var(--lime)}
-.s12 .v p.l{font:500 20px/1 var(--mono);letter-spacing:.14em;color:var(--mute);margin-top:10px;text-transform:uppercase}
-.s12 .grp svg{margin-top:28px}
-.s12 .note{position:absolute;left:128px;top:946px;width:1664px;font:italic 400 21px/1.3 var(--body);color:#4F585C}
+/* ================= S12 FINANCE ================= */
+.s12 .col{position:absolute;top:262px;width:800px}
+.s12 .col .hd{display:flex;align-items:center;gap:16px;padding-bottom:18px;border-bottom:1px solid var(--line-2)}
+.s12 .col .hd h3{font:800 44px/1 var(--font);letter-spacing:-.035em;color:var(--ink)}
+.s12 .it{display:flex;align-items:center;gap:16px;height:52px;border-bottom:1px solid var(--line)}
+.s12 .it i{width:9px;height:9px;border-radius:50%;background:var(--ink-3);flex:none}
+.s12 .rev .it i{background:var(--brand-2)}
+.s12 .it p{font:400 24px/1 var(--font);color:var(--ink-2)}
+.s12 .scen{position:absolute;left:128px;top:640px;width:1664px;height:290px;padding:30px 44px;border-color:rgba(77,141,255,.35)}
+.s12 .scen .sb{font:400 24px/1.2 var(--font);color:var(--ink-2);margin-top:12px}
+.s12 .grp{position:absolute;top:140px;display:flex;align-items:flex-start;gap:30px}
+.s12 .v p.n{font:800 76px/.95 var(--font);letter-spacing:-.05em;color:var(--ink)}
+.s12 .v.m p.n{color:var(--brand-2)}
+.s12 .v p.l{font:600 15px/1 var(--font);letter-spacing:.16em;color:var(--ink-3);margin-top:12px;text-transform:uppercase}
+.s12 .grp svg{margin-top:22px}
+.s12 .note{position:absolute;left:128px;top:948px;width:1664px;font:italic 400 19px/1.3 var(--font);color:var(--ink-3)}
 
 /* ================= S13 CANAL+ ================= */
-.s13{background:radial-gradient(ellipse 900px 700px at 1530px 0px,#2A3D63 0%,#121B2E 45%,var(--ink) 80%)}
-.s13 h2{position:absolute;left:128px;top:250px;width:1100px;font:900 italic 168px/.86 var(--display);text-transform:uppercase;color:var(--white);letter-spacing:-.01em}
-.s13 h2 span{color:var(--lime)}
-.s13 .txt{position:absolute;left:128px;top:640px;width:1000px;font:400 40px/1.4 var(--body);color:var(--chrome);padding-left:36px;border-left:6px solid var(--lime)}
-.s13 .poster{position:absolute;left:1300px;top:120px;height:840px;width:auto;box-shadow:0 40px 90px rgba(0,0,0,.65),0 0 0 1px rgba(195,202,205,.25)}
-.s13 .halo{position:absolute;left:1160px;top:20px;width:760px;height:1060px;background:radial-gradient(ellipse at 50% 30%,rgba(219,247,30,.10),rgba(219,247,30,0) 60%)}
+.s13{background:radial-gradient(ellipse 1000px 760px at 1530px 0px,rgba(8,95,255,.55) 0%,rgba(7,18,37,.9) 40%,var(--bg) 80%)}
+.s13 h2{position:absolute;left:128px;top:250px;width:1100px;font:800 140px/.98 var(--font);letter-spacing:-.05em;color:var(--ink)}
+.s13 h2 span{color:var(--brand-2)}
+.s13 .txt{position:absolute;left:128px;top:620px;width:1000px;font:400 36px/1.42 var(--font);color:var(--ink-2);padding:28px 36px}
+.s13 .poster{position:absolute;left:1300px;top:120px;height:840px;width:auto;border-radius:22px;box-shadow:0 40px 90px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.14)}
+.s13 .halo{position:absolute;left:1160px;top:20px;width:760px;height:1060px;background:radial-gradient(ellipse at 50% 30%,rgba(77,141,255,.16),rgba(77,141,255,0) 60%)}
 
 /* ================= S14 / S15 AFFICHES ================= */
-.wall{background:radial-gradient(ellipse 1400px 700px at 60% 110%,#1C2427 0%,var(--ink) 70%)}
-.wall .floor{position:absolute;left:0;right:0;top:1010px;bottom:0;background:linear-gradient(180deg,#0E1214,#08090B)}
-.poster-f{position:absolute;box-shadow:0 30px 70px rgba(0,0,0,.7),0 0 0 1px rgba(195,202,205,.18);background:#000}
+.wall{background:radial-gradient(ellipse 1400px 700px at 60% 112%,rgba(8,95,255,.35) 0%,var(--bg) 70%)}
+.wall .floor{display:none}
+.poster-f{position:absolute;border-radius:22px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.14);background:#000}
 .poster-f img{display:block;width:100%;height:100%;object-fit:cover}
-.s14 .labs{position:absolute;left:128px;top:300px;width:330px;display:flex;flex-direction:column;gap:22px}
-.s14 .labs p{font:700 20px/1.5 var(--mono);letter-spacing:.2em;color:var(--lime)}
-.s14 .labs p+p{color:var(--chrome)}
-.s14 .labs i{display:block;width:48px;height:5px;background:var(--lime);transform:skewX(-20deg)}
+.s14 .labs{position:absolute;left:128px;top:290px;width:330px;display:flex;flex-direction:column;gap:20px}
+.s14 .labs p{font:600 17px/1.5 var(--font);letter-spacing:.14em;color:var(--brand-2)}
+.s14 .labs p+p{color:var(--ink-2)}
+.s14 .labs i{display:block;width:40px;height:6px;border-radius:3px;background:var(--brand-2)}
 
-/* ================= S16 CREDITS ================= */
+/* ================= S16 CRÉDITS ================= */
 .s16 .cr{position:absolute;left:128px;top:300px;width:1664px;display:grid;grid-template-columns:1fr 1fr;gap:18px 64px}
 .s16 .cr div{border-top:1px solid var(--line);padding-top:14px}
-.s16 .cr .a{font:600 24px/1.25 var(--body);color:var(--white)}
-.s16 .cr .b{font:500 17px/1.4 var(--mono);color:var(--mute);margin-top:6px;letter-spacing:.04em}
-.s16 .sub{top:228px;font-size:24px;color:var(--mute)}
+.s16 .cr .a{font:600 22px/1.25 var(--font);color:var(--ink)}
+.s16 .cr .b{font:500 16px/1.4 var(--font);color:var(--ink-3);margin-top:6px;letter-spacing:.02em}
+.s16 .sub{top:222px;font-size:22px;color:var(--ink-3)}
 
-/* ---------- entrance motion (resting state = visible) ---------- */
+/* ---------- animation d'entrée (état de repos = visible) ---------- */
 @media (prefers-reduced-motion:no-preference){
-  .slide.active .rise{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+  .slide.active .rise{animation:rise .8s cubic-bezier(.22,1,.36,1) both}
   .slide.active .rise.d1{animation-delay:.08s}.slide.active .rise.d2{animation-delay:.16s}
   .slide.active .rise.d3{animation-delay:.24s}.slide.active .rise.d4{animation-delay:.32s}
   .slide.active .rise.d5{animation-delay:.4s}.slide.active .rise.d6{animation-delay:.48s}
-  .slide.active .wipe{animation:wipe .9s cubic-bezier(.7,0,.2,1) .2s both}
+  .slide.active .wipe{animation:rise .9s cubic-bezier(.22,1,.36,1) .25s both}
   .slide.active .bg{animation:push 9s ease-out both}
 }
-@keyframes rise{from{opacity:0;transform:translateY(26px)}}
-@keyframes wipe{from{clip-path:polygon(0 0,0 0,0 100%,0 100%)}}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
 @keyframes push{from{transform:scale(1.06)}}
 
-/* ---------- viewer UI ---------- */
-#ui{position:fixed;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.08);z-index:5}
-#bar{height:100%;width:0;background:var(--lime);transition:width .4s}
-#hud{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:6;display:flex;gap:6px;opacity:.0;transition:opacity .3s}
+/* ---------- interface de lecture ---------- */
+#ui{position:fixed;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.08);z-index:5}
+#bar{height:100%;width:0;background:var(--brand);transition:width .4s}
+#hud{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:6;display:flex;gap:6px;opacity:0;transition:opacity .3s}
 body:hover #hud,#hud:focus-within{opacity:1}
-#hud button{font:600 13px/1 var(--mono);letter-spacing:.1em;background:rgba(16,20,22,.9);color:var(--white);border:1px solid #333B3F;padding:9px 12px;cursor:pointer}
-#hud button:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
-#count{font:600 13px/1 var(--mono);color:var(--chrome);background:rgba(16,20,22,.9);border:1px solid #333B3F;padding:9px 12px}
+#hud button{font:600 13px/1 var(--font);letter-spacing:.06em;background:rgba(10,15,28,.9);color:var(--ink);border:1px solid var(--line-2);border-radius:999px;padding:10px 14px;cursor:pointer}
+#hud button:focus-visible{outline:2px solid var(--brand-2);outline-offset:2px}
+#count{font:600 13px/1 var(--font);color:var(--ink-2);background:rgba(10,15,28,.9);border:1px solid var(--line-2);border-radius:999px;padding:10px 14px}
 body.overview #stage{display:none}
-#grid{display:none;position:fixed;inset:0;overflow:auto;padding:40px max(16px,env(safe-area-inset-left,0px));background:#050607;z-index:4}
+#grid{display:none;position:fixed;inset:0;overflow:auto;padding:40px max(16px,env(safe-area-inset-left,0px));background:#02040A;z-index:4}
 body.overview #grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;align-content:start}
-#grid button{all:unset;display:block;cursor:pointer;position:relative;width:100%;height:0;padding-top:56.25%;align-self:start;max-width:100%;overflow:hidden;outline:1px solid #222}
-#grid button:focus-visible{outline:3px solid var(--lime)}
+#grid button{all:unset;display:block;cursor:pointer;position:relative;width:100%;height:0;padding-top:56.25%;align-self:start;max-width:100%;overflow:hidden;border-radius:14px;outline:1px solid #1A2235}
+#grid button:focus-visible{outline:3px solid var(--brand-2)}
 #grid .mini{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;pointer-events:none}
 #grid .mini .slide{visibility:visible;opacity:1}
-#grid span{position:absolute;left:8px;bottom:8px;font:700 12px var(--mono);background:var(--lime);color:var(--ink);padding:3px 6px}
+#grid span{position:absolute;left:8px;bottom:8px;font:600 12px var(--font);background:var(--brand);color:#fff;padding:4px 8px;border-radius:999px}
 
-/* export modes (used by the PDF / PPTX build) */
-body.print{overflow:visible;background:var(--ink)}
+/* modes d'export (PDF / PPTX) */
+body.print{overflow:visible;background:var(--bg)}
 body.print #viewport{position:static;display:block}
 body.print #stage{transform:none!important;height:auto}
 body.print .slide{position:relative;visibility:visible;opacity:1;transition:none;page-break-after:always;break-after:page}
 body.print #ui,body.print #hud{display:none}
 body.print *{animation:none!important}
-body.notext .slide *{color:transparent!important;text-shadow:none!important}
-body.notext .slide img{color:initial}
+body.notext .slide *{color:transparent!important;text-shadow:none!important;-webkit-text-fill-color:transparent!important}
+body.notext .slide .hl{background:none!important}
 @page{size:1920px 1080px;margin:0}
 </style>
 
@@ -341,31 +326,31 @@ body.notext .slide img{color:initial}
 
 <!-- ============ 1 · COUVERTURE ============ -->
 <section class="slide s1 grain" data-name="Couverture">
-  <img class="bg" src="assets/img/stade_lumiere.jpg" alt="">
+  <img class="bg duo" src="assets/img/stade_lumiere.jpg" alt="">
   <div class="shade"></div>
   <div class="hexgrid"></div>
   <img class="logo rise" src="assets/img/logo.png" alt="Hexagoal TV">
   <div class="live rise d1"><i></i><p class="eyebrow">SOUTENANCE</p></div>
-  <h1 class="rise d2">Le foot professionnel<br>français enfin réuni</h1>
-  <div class="strap wipe"><p>Ligue 1 · Ligue 2 · Ligue 3 — une seule offre</p></div>
+  <h1 class="rise d2">Le foot professionnel<br><span class="hl">français enfin réuni</span></h1>
+  <div class="strap pill-cta wipe"><p>Ligue 1 · Ligue 2 · Ligue 3 — une seule offre</p></div>
   <p class="jury">Présentation au jury</p>
 </section>
 
 <!-- ============ 2 · NOTRE HISTOIRE ============ -->
 <section class="slide s2" data-name="Notre histoire">
-  <img class="bg" src="assets/img/tifo_om_2006.jpg" alt="">
+  <img class="bg duo" src="assets/img/tifo_om_2006.jpg" alt="">
   <div class="shade"></div>
   <svg class="hex" viewBox="0 0 1920 1080" aria-hidden="true">
     <g fill="none">
-      <polygon points="1250,315 1484,450 1484,720 1250,855 1016,720 1016,450" stroke="#C3CACD" stroke-width="2" opacity=".9"/>
-      <polygon points="1250,405 1406,495 1406,675 1250,765 1094,675 1094,495" stroke="#2C3438" stroke-width="1.5"/>
-      <g stroke="#2C3438" stroke-width="1.5">
+      <polygon points="1250,315 1484,450 1484,720 1250,855 1016,720 1016,450" stroke="#F4F7FC" stroke-width="2" opacity=".9"/>
+      <polygon points="1250,405 1406,495 1406,675 1250,765 1094,675 1094,495" stroke="rgba(255,255,255,.12)" stroke-width="1.5"/>
+      <g stroke="rgba(255,255,255,.12)" stroke-width="1.5">
         <line x1="1250" y1="585" x2="1250" y2="315"/><line x1="1250" y1="585" x2="1484" y2="450"/>
         <line x1="1250" y1="585" x2="1484" y2="720"/><line x1="1250" y1="585" x2="1250" y2="855"/>
         <line x1="1250" y1="585" x2="1016" y2="720"/><line x1="1250" y1="585" x2="1016" y2="450"/>
       </g>
     </g>
-    <g fill="#DBF71E">
+    <g fill="#4D8BFF">
       <circle cx="1250" cy="315" r="9"/><circle cx="1484" cy="450" r="9"/><circle cx="1484" cy="720" r="9"/>
       <circle cx="1250" cy="855" r="9"/><circle cx="1016" cy="720" r="9"/><circle cx="1016" cy="450" r="9"/>
     </g>
@@ -386,7 +371,7 @@ body.notext .slide img{color:initial}
 
 <!-- ============ 3 · CONTEXTE ============ -->
 <section class="slide s3" data-name="Contexte">
-  <img class="photo" src="assets/img/camera_tv.jpg" alt="">
+  <img class="photo duo" src="assets/img/camera_tv.jpg" alt="">
   <div class="shade"></div>
   <div class="bug"><div class="mark"><img src="assets/img/logo_mark.png" alt=""></div><p class="lab">CONTEXTE</p></div>
   <h2 class="title rise">L’histoire tumultueuse de la Ligue 1</h2>
@@ -402,14 +387,14 @@ body.notext .slide img{color:initial}
 
 <!-- ============ 4 · DIAGNOSTIC — trois divisions ============ -->
 <section class="slide s4" data-name="Les trois divisions">
-  <svg class="pitch" viewBox="0 0 1920 1080" aria-hidden="true"><g fill="none" stroke="#C3CACD" stroke-width="2"><rect x="60" y="40" width="1800" height="1000"/><line x1="960" y1="40" x2="960" y2="1040"/><circle cx="960" cy="540" r="150"/><rect x="60" y="300" width="250" height="480"/><rect x="1610" y="300" width="250" height="480"/></g></svg>
+  <svg class="pitch" viewBox="0 0 1920 1080" aria-hidden="true"><g fill="none" stroke="#F4F7FC" stroke-width="2"><rect x="60" y="40" width="1800" height="1000"/><line x1="960" y1="40" x2="960" y2="1040"/><circle cx="960" cy="540" r="150"/><rect x="60" y="300" width="250" height="480"/><rect x="1610" y="300" width="250" height="480"/></g></svg>
   <div class="bug"><div class="mark"><img src="assets/img/logo_mark.png" alt=""></div><p class="lab">DIAGNOSTIC</p></div>
   <h2 class="title rise">Les trois divisions du football français</h2>
-  <div class="col rise d1" style="left:128px"><div class="rule"></div><h3 class="h-col">Ligue 1</h3>
+  <div class="col glass l1 rise d1" style="left:128px"><div class="rule"></div><h3 class="h-col"><i class="dot"></i>Ligue 1</h3>
     <ul class="list"><li>Inégalités financières entre les clubs</li><li>Départs des meilleurs joueurs à l’étranger</li><li>Manque de compétitivité face aux grands championnats européens</li><li>Difficultés financières de certains clubs</li><li>Dépendance importante aux droits TV</li></ul></div>
-  <div class="col rise d2" style="left:700px"><div class="rule"></div><h3 class="h-col">Ligue 2</h3>
+  <div class="col glass l2 rise d2" style="left:700px"><div class="rule"></div><h3 class="h-col"><i class="dot"></i>Ligue 2</h3>
     <ul class="list"><li>Faible médiatisation et visibilité</li><li>Difficultés à attirer sponsors et supporters</li><li>Départs fréquents des meilleurs joueurs</li><li>Forte concurrence pour accéder à la Ligue 1</li><li>Budgets limités</li></ul></div>
-  <div class="col rise d3" style="left:1272px"><div class="rule"></div><h3 class="h-col">Ligue 3</h3>
+  <div class="col glass l3 rise d3" style="left:1272px"><div class="rule"></div><h3 class="h-col"><i class="dot"></i>Ligue 3</h3>
     <ul class="list"><li>Manque de professionnalisation</li><li>Faible couverture médiatique</li><li>Infrastructures et déplacements coûteux</li><li>Moyens financiers insuffisants</li><li>Difficultés à attirer des partenaires</li></ul></div>
   <div class="band rise d4"><p class="eyebrow">PROBLÈMES COMMUNS</p>
     <p class="cell" style="left:40px">Manque d’attractivité</p><p class="cell" style="left:450px">Inégalités économiques</p><p class="cell" style="left:860px">Difficultés à fidéliser les supporters</p><p class="cell" style="left:1270px">Manque de visibilité et de revenus commerciaux</p></div>
@@ -419,35 +404,35 @@ body.notext .slide img{color:initial}
 
 <!-- ============ 5 · MARCHÉ ============ -->
 <section class="slide s5" data-name="Marché">
-  <img class="bg" src="assets/img/psg_ultras_2019.jpg" alt="">
+  <img class="bg duo" src="assets/img/psg_ultras_2019.jpg" alt="">
   <div class="shade"></div>
   <div class="bug"><div class="mark"><img src="assets/img/logo_mark.png" alt=""></div><p class="lab">MARCHÉ</p></div>
   <h2 class="title rise" style="width:1200px">Analyse de marché potentiel</h2>
-  <p class="big rise d1" style="top:300px">3,5</p>
+  <p class="big hl rise d1">3,5</p>
   <p class="unit rise d2">MILLIONS</p>
   <p class="unit-2 rise d2">de passionnés</p>
   <div class="dash"></div>
   <p class="para rise d3">Notre marché potentiel en France : les personnes susceptibles d’être intéressées par un abonnement au football français.</p>
   <div class="vr"></div><div class="hr"></div>
-  <div class="stat rise d3" style="top:282px"><p class="num">20 €</p><p class="lbl eyebrow">PRIX DE RÉFÉRENCE</p><p class="hd">un frein important</p><p class="tx">Selon une étude OpinionWay de juin 2025, seuls 6 % des passionnés prêts à s’abonner accepteraient de payer plus de 10 € par mois.</p></div>
-  <div class="stat rise d4" style="top:656px"><p class="num">1 million+</p><p class="lbl eyebrow">LIGUE 1+</p><p class="hd">un intérêt réel</p><p class="tx">La plateforme a dépassé le million d’abonnés en septembre 2025, preuve d’un intérêt réel pour le football français, même si son offre était moins chère que 20 €.</p></div>
+  <div class="stat glass rise d3" style="top:262px"><p class="num">20 €</p><p class="lbl eyebrow">PRIX DE RÉFÉRENCE</p><p class="hd">un frein important</p><p class="tx">Selon une étude OpinionWay de juin 2025, seuls 6 % des passionnés prêts à s’abonner accepteraient de payer plus de 10 € par mois.</p></div>
+  <div class="stat glass rise d4" style="top:608px"><p class="num">1 million+</p><p class="lbl eyebrow">LIGUE 1+</p><p class="hd">un intérêt réel</p><p class="tx">La plateforme a dépassé le million d’abonnés en septembre 2025, preuve d’un intérêt réel pour le football français, même si son offre était moins chère que 20 €.</p></div>
   <div class="foot"><p>HEXAGOAL TV</p><p>05</p></div>
 </section>
 
 <!-- ============ 6 · POURQUOI ============ -->
 <section class="slide s6" data-name="Quatre obstacles">
-  <img class="photo" src="assets/img/stadium_lights.jpg" alt="">
+  <img class="photo duo lit" src="assets/img/stadium_lights.jpg" alt="">
   <div class="ph-shade"></div>
   <div class="bug"><div class="mark"><img src="assets/img/logo_mark.png" alt=""></div><p class="lab">DIAGNOSTIC</p></div>
   <h2 class="title rise">Pourquoi le football français peine-t-il à se valoriser ?</h2>
   <p class="sub rise d1">Quatre obstacles majeurs freinent son attractivité.</p>
-  <div class="cell rise d2" style="left:680px;top:440px"><div class="hd"><p class="k">1</p><h3 class="h">Sportives</h3></div>
+  <div class="cell glass rise d2" style="left:680px;top:400px"><div class="hd"><p class="k">1</p><h3 class="h">Sportives</h3></div>
     <ul class="list"><li>Concurrence européenne</li><li>Départ des jeunes talents</li><li>Clubs moins exposés</li></ul></div>
-  <div class="cell rise d3" style="left:1272px;top:440px"><div class="hd"><p class="k">2</p><h3 class="h">Économiques</h3></div>
+  <div class="cell glass rise d3" style="left:1256px;top:400px"><div class="hd"><p class="k">2</p><h3 class="h">Économiques</h3></div>
     <ul class="list"><li>Coût élevé des droits TV</li><li>Dépenses de production</li><li>Rentabilité difficile</li></ul></div>
-  <div class="cell rise d4" style="left:680px;top:712px"><div class="hd"><p class="k">3</p><h3 class="h">Éditoriales</h3></div>
+  <div class="cell glass rise d4" style="left:680px;top:676px"><div class="hd"><p class="k">3</p><h3 class="h">Éditoriales</h3></div>
     <ul class="list"><li>Trop de débats et polémiques</li><li>Peu d’analyses tactiques</li><li>Histoires des clubs sous-exploitées</li></ul></div>
-  <div class="cell rise d5" style="left:1272px;top:712px"><div class="hd"><p class="k">4</p><h3 class="h">Marketing</h3></div>
+  <div class="cell glass rise d5" style="left:1256px;top:676px"><div class="hd"><p class="k">4</p><h3 class="h">Marketing</h3></div>
     <ul class="list"><li>Difficulté à attirer de nouveaux fans</li><li>Conversion en abonnés</li><li>Fidélisation sur la saison</li></ul></div>
   <div class="foot" style="left:680px"><p>HEXAGOAL TV</p><p>06</p></div>
 </section>
@@ -456,55 +441,55 @@ body.notext .slide img{color:initial}
 <section class="slide s7" data-name="Enseignements">
   <div class="hexgrid"></div>
   <div class="bug"><div class="mark"><img src="assets/img/logo_mark.png" alt=""></div><p class="lab">ENSEIGNEMENTS</p></div>
-  <h2 class="title rise" style="font-size:84px">Ce que les meilleures ligues nous apprennent</h2>
-  <div class="card rise d1" style="left:128px"><div class="tile"><img src="assets/img/logo_pl.png" alt="Premier League"></div>
+  <h2 class="title rise">Ce que les meilleures ligues nous apprennent</h2>
+  <div class="card glass rise d1" style="left:128px"><div class="tile"><img src="assets/img/logo_pl.png" alt="Premier League"></div>
     <div class="in"><p class="eyebrow">SPECTACLE</p><h3 class="nm">Premier League</h3><p class="ds">Une diffusion soignée, des analyses et une identité forte.</p></div>
     <p class="rp">Hexagoal TV reprend : forte présence digitale, engagements des supporters.</p></div>
-  <div class="card rise d2" style="left:701px"><div class="tile"><img src="assets/img/logo_nba.png" alt="NBA"></div>
+  <div class="card glass rise d2" style="left:701px"><div class="tile"><img src="assets/img/logo_nba.png" alt="NBA"></div>
     <div class="in"><p class="eyebrow">JOUEURS</p><h3 class="nm">NBA</h3><p class="ds">Les joueurs deviennent des personnalités grâce aux vidéos courtes et aux créateurs de contenu.</p></div>
     <p class="rp">Hexagoal TV reprend : contenus courts, joueurs mis en avant.</p></div>
-  <div class="card rise d3" style="left:1274px"><div class="tile"><img src="assets/img/logo_f1.png" alt="Formule 1"></div>
+  <div class="card glass rise d3" style="left:1274px"><div class="tile"><img src="assets/img/logo_f1.png" alt="Formule 1"></div>
     <div class="in"><p class="eyebrow">STORYTELLING</p><h3 class="nm">Formule 1</h3><p class="ds">Drive to Survive attire un public qui connaît peu le sport grâce aux coulisses et aux émotions.</p></div>
     <p class="rp">Hexagoal TV reprend : documentaire de saison, inside des clubs, séries par club.</p></div>
-  <div class="banner wipe"><p>Le foot français peut réunir ces trois leviers dans une seule offre.</p></div>
+  <div class="banner pill-cta wipe"><p>Le foot français peut réunir ces trois leviers dans une seule offre.</p></div>
   <div class="foot"><p>HEXAGOAL TV</p><p>07</p></div>
 </section>
 
 <!-- ============ 8 · CONCEPT ============ -->
 <section class="slide s8" data-name="Concept">
-  <img class="bg" src="assets/img/ball_grass.jpg" alt="">
+  <img class="bg duo" src="assets/img/ball_grass.jpg" alt="">
   <div class="shade"></div>
   <div class="bug"><div class="mark"><img src="assets/img/logo_mark.png" alt=""></div><p class="lab">NOTRE CONCEPT</p></div>
-  <h2 class="title rise" style="font-size:84px">Une seule offre pour les trois championnats</h2>
+  <h2 class="title rise">Une seule offre pour les trois championnats</h2>
   <p class="sub rise d1">Diffusion des 3 championnats professionnels français et de contenus exclusifs.</p>
-  <div class="lg rise d1" style="left:128px"><p class="n">01</p><p class="t">Ligue 1</p><p class="s">Championnat professionnel</p></div>
-  <div class="lg rise d2" style="left:700px"><p class="n">02</p><p class="t">Ligue 2</p><p class="s">Championnat professionnel</p></div>
-  <div class="lg rise d3" style="left:1272px"><p class="n">03</p><p class="t">Ligue 3</p><p class="s">Championnat professionnel</p></div>
-  <svg class="brace" viewBox="0 0 1920 1080" aria-hidden="true"><g fill="none" stroke="#DBF71E" stroke-width="3">
+  <div class="lg glass l1 rise d1" style="left:128px"><p class="n">01</p><p class="t"><i class="dot"></i>Ligue 1</p><p class="s">Championnat professionnel</p></div>
+  <div class="lg glass l2 rise d2" style="left:700px"><p class="n">02</p><p class="t"><i class="dot"></i>Ligue 2</p><p class="s">Championnat professionnel</p></div>
+  <div class="lg glass l3 rise d3" style="left:1272px"><p class="n">03</p><p class="t"><i class="dot"></i>Ligue 3</p><p class="s">Championnat professionnel</p></div>
+  <svg class="brace" viewBox="0 0 1920 1080" aria-hidden="true"><g fill="none" stroke="#4D8BFF" stroke-width="3">
     <path d="M388 622 V682 H1532 V622"/><path d="M960 622 V742"/></g>
-    <g fill="#DBF71E"><circle cx="388" cy="682" r="6"/><circle cx="960" cy="682" r="6"/><circle cx="1532" cy="682" r="6"/></g></svg>
-  <div class="excl wipe"><p>contenus exclusifs</p></div>
+    <g fill="#4D8BFF"><circle cx="388" cy="682" r="6"/><circle cx="960" cy="682" r="6"/><circle cx="1532" cy="682" r="6"/></g></svg>
+  <div class="excl pill-cta wipe"><p>contenus exclusifs</p></div>
   <div class="foot"><p>HEXAGOAL TV</p><p>08</p></div>
 </section>
 
 <!-- ============ 9 · CIBLES ============ -->
 <section class="slide s9" data-name="Cibles">
-  <img class="bg" src="assets/img/ol_nantes_2019.jpg" alt="">
+  <img class="bg duo" src="assets/img/ol_nantes_2019.jpg" alt="">
   <div class="shade"></div>
   <div class="bug"><div class="mark"><img src="assets/img/logo_mark.png" alt=""></div><p class="lab">NOS CIBLES</p></div>
   <h2 class="title rise">Deux publics, une même attente</h2>
-  <div class="card prio rise d1" style="left:128px"><p class="eyebrow">CIBLE PRIORITAIRE</p><h3 class="who">Supporters de foot français</h3><p class="age">20 à 35 ans</p>
+  <div class="card glass prio rise d1" style="left:128px"><p class="eyebrow">CIBLE PRIORITAIRE</p><h3 class="who">Supporters de foot français</h3><p class="age">20 à 35 ans</p>
     <p class="tx">Ils suivent régulièrement les championnats et consomment des contenus sportifs sur Internet et les réseaux sociaux.</p>
     <p class="tx">À la recherche d’un abonnement abordable pour suivre le championnat français malgré un budget limité.</p></div>
-  <div class="card rise d2" style="left:980px"><p class="eyebrow">CIBLE COMPLÉMENTAIRE</p><h3 class="who">Étudiants</h3><p class="age">18 à 25 ans</p>
+  <div class="card glass rise d2" style="left:980px"><p class="eyebrow">CIBLE COMPLÉMENTAIRE</p><h3 class="who">Étudiants</h3><p class="age">18 à 25 ans</p>
     <p class="tx">Ils suivent régulièrement les championnats et consomment des contenus sportifs sur Internet et les réseaux sociaux.</p>
     <p class="tx">À la recherche d’un abonnement abordable pour suivre le championnat français malgré un budget limité.</p></div>
-  <div class="strap wipe"><p>Un seul abonnement pour les trois championnats à un prix accessible.</p></div>
+  <div class="strap pill-cta wipe"><p>Un seul abonnement pour les trois championnats à un prix accessible.</p></div>
   <div class="foot"><p>HEXAGOAL TV</p><p>09</p></div>
 </section>
 
 <!-- ============ 10 · OFFRES ============ -->
-<section class="slide s10 light" data-name="Nos offres">
+<section class="slide s10" data-name="Nos offres">
   <div class="bug"><div class="mark"><img src="assets/img/logo_mark.png" alt=""></div><p class="lab">NOS OFFRES</p></div>
   <h2 class="title rise">Nos offres</h2>
   <div class="tb rise d1" style="top:262px">
@@ -528,46 +513,46 @@ body.notext .slide img{color:initial}
 
 <!-- ============ 11 · CONTENUS ============ -->
 <section class="slide s11" data-name="Nos contenus">
-  <img class="photo" src="assets/img/fumi_boulogne.jpg" alt="">
+  <img class="photo duo" src="assets/img/fumi_boulogne.jpg" alt="">
   <div class="ph-shade"></div>
   <div class="bug"><div class="mark"><img src="assets/img/logo_mark.png" alt=""></div><p class="lab">NOS CONTENUS</p></div>
   <h2 class="title rise">Nos contenus</h2>
-  <div class="col rise d1" style="left:128px"><div class="rule"></div><h3 class="h-col">Contenu nouveau</h3>
+  <div class="col glass rise d1" style="left:128px"><div class="rule"></div><h3 class="h-col">Contenu nouveau</h3>
     <ul class="list chrome"><li>Intégration de la Ligue 2</li><li>Inside des clubs : avant match, vie de l’équipe, vestiaires, entraînement, vie de groupe</li><li>Émissions exclusives : Terre de foot, La Tribune (les supporters et leur vie)</li><li>Contenus YouTube, TikTok, Instagram</li></ul></div>
-  <div class="col rise d2" style="left:700px"><div class="rule"></div><h3 class="h-col">Contenu nouveau (suite)</h3>
+  <div class="col glass rise d2" style="left:700px"><div class="rule"></div><h3 class="h-col">Contenu nouveau (suite)</h3>
     <ul class="list chrome"><li>Documentaire sur la saison, exclusif à Hexagoal TV (comme Drive to Survive)</li><li>Matchs légendaires de Ligue 1</li><li>Une série par club en fin de saison</li><li>Micro sur un membre du staff</li><li>Paris sportifs</li></ul></div>
-  <div class="col dj rise d3" style="left:1272px"><div class="rule"></div><h3 class="h-col">Déjà dans notre offre</h3>
+  <div class="col glass dj rise d3" style="left:1272px"><div class="rule"></div><h3 class="h-col">Déjà dans notre offre</h3>
     <ul class="list"><li>Intégralité des matchs de Ligue 1 et de Ligue 3</li><li>Résumé de tous les matchs</li><li>Replay</li><li>Micro à l’échauffement</li><li>Compilations et tops : buts, dribbles, passes, arrêts</li></ul></div>
   <div class="sched rise d4"><p class="eyebrow">ÉMISSION D’AVANT-MATCH</p>
     <div class="slots">
-      <div class="slot"><svg width="22" height="26" viewBox="0 0 22 26" aria-hidden="true"><path d="M0 0L22 13 0 26z" fill="#DBF71E"/></svg><p>Dimanche soir en prime time</p></div>
-      <div class="slot"><svg width="22" height="26" viewBox="0 0 22 26" aria-hidden="true"><path d="M0 0L22 13 0 26z" fill="#DBF71E"/></svg><p>Samedi soir</p></div>
-      <div class="slot"><svg width="22" height="26" viewBox="0 0 22 26" aria-hidden="true"><path d="M0 0L22 13 0 26z" fill="#DBF71E"/></svg><p>Avant les multi-Ligue 1</p></div>
-      <div class="slot"><svg width="22" height="26" viewBox="0 0 22 26" aria-hidden="true"><path d="M0 0L22 13 0 26z" fill="#DBF71E"/></svg><p>Avant les multi-Ligue 3</p></div>
+      <div class="slot"><svg width="22" height="26" viewBox="0 0 22 26" aria-hidden="true"><path d="M0 0L22 13 0 26z" fill="#4D8BFF"/></svg><p>Dimanche soir en prime time</p></div>
+      <div class="slot"><svg width="22" height="26" viewBox="0 0 22 26" aria-hidden="true"><path d="M0 0L22 13 0 26z" fill="#4D8BFF"/></svg><p>Samedi soir</p></div>
+      <div class="slot"><svg width="22" height="26" viewBox="0 0 22 26" aria-hidden="true"><path d="M0 0L22 13 0 26z" fill="#4D8BFF"/></svg><p>Avant les multi-Ligue 1</p></div>
+      <div class="slot"><svg width="22" height="26" viewBox="0 0 22 26" aria-hidden="true"><path d="M0 0L22 13 0 26z" fill="#4D8BFF"/></svg><p>Avant les multi-Ligue 3</p></div>
     </div></div>
   <div class="foot"><p>HEXAGOAL TV</p><p>11</p></div>
 </section>
 
 <!-- ============ 12 · FINANCE ============ -->
-<section class="slide s12 light" data-name="Finance">
+<section class="slide s12" data-name="Finance">
   <div class="bug"><div class="mark"><img src="assets/img/logo_mark.png" alt=""></div><p class="lab">FINANCE</p></div>
   <h2 class="title rise">Où va l’argent, dʼoù il vient</h2>
-  <div class="col rise d1" style="left:128px"><div class="hd"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 20h22M22 10l10 10-10 10" fill="none" stroke="#08090B" stroke-width="5"/></svg><h3>Nos investissements</h3></div>
+  <div class="col rise d1" style="left:128px"><div class="hd"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 20h22M22 10l10 10-10 10" fill="none" stroke="#F4F7FC" stroke-width="5"/></svg><h3>Nos investissements</h3></div>
     <div class="it"><i></i><p>Droits TV (Ligue 1, Ligue 2, Ligue 3)</p></div>
     <div class="it"><i></i><p>Production (matériel audiovisuel, équipes techniques)</p></div>
     <div class="it"><i></i><p>Technologie (plateforme de streaming, application)</p></div>
     <div class="it"><i></i><p>Communication (publicité, recrutement d’abonnés)</p></div>
     <div class="it"><i></i><p>Personnel (journalistes, techniciens, commerciaux)</p></div></div>
-  <div class="col rev rise d2" style="left:992px"><div class="hd"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M32 20H10M18 10L8 20l10 10" fill="none" stroke="#4F5C00" stroke-width="5"/></svg><h3>Nos revenus</h3></div>
+  <div class="col rev rise d2" style="left:992px"><div class="hd"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M32 20H10M18 10L8 20l10 10" fill="none" stroke="#085FFF" stroke-width="5"/></svg><h3>Nos revenus</h3></div>
     <div class="it"><i></i><p>Abonnements mensuels</p></div>
     <div class="it"><i></i><p>Publicité et sponsoring</p></div>
     <div class="it"><i></i><p>Partenariats avec des opérateurs et des marques</p></div></div>
-  <div class="scen rise d3"><p class="eyebrow">SCÉNARIOS D’ABONNÉS</p><p class="sb">À 18 € par abonné et par mois, chiffre d’affaires théorique avant coûts</p>
+  <div class="scen glass rise d3"><p class="eyebrow">SCÉNARIOS D’ABONNÉS</p><p class="sb">À 18 € par abonné et par mois, chiffre d’affaires théorique avant coûts</p>
     <div class="grp" style="left:44px"><div class="v"><p class="n">100 000</p><p class="l">Abonnés</p></div>
-      <svg width="60" height="40" viewBox="0 0 60 40" aria-hidden="true"><path d="M4 20h44M38 8l12 12-12 12" fill="none" stroke="#DBF71E" stroke-width="4"/></svg>
+      <svg width="60" height="40" viewBox="0 0 60 40" aria-hidden="true"><path d="M4 20h44M38 8l12 12-12 12" fill="none" stroke="#4D8BFF" stroke-width="4"/></svg>
       <div class="v m"><p class="n">21,6 m€</p><p class="l">Par mois</p></div></div>
     <div class="grp" style="left:860px"><div class="v"><p class="n">1 000 000</p><p class="l">Abonnés</p></div>
-      <svg width="60" height="40" viewBox="0 0 60 40" aria-hidden="true"><path d="M4 20h44M38 8l12 12-12 12" fill="none" stroke="#DBF71E" stroke-width="4"/></svg>
+      <svg width="60" height="40" viewBox="0 0 60 40" aria-hidden="true"><path d="M4 20h44M38 8l12 12-12 12" fill="none" stroke="#4D8BFF" stroke-width="4"/></svg>
       <div class="v m"><p class="n">216 m€</p><p class="l">Par an</p></div></div>
   </div>
   <p class="note">À vérifier : les unités de ces scénarios (par mois / par an) sont à confirmer avant la soutenance.</p>
@@ -579,7 +564,7 @@ body.notext .slide img{color:initial}
   <div class="halo"></div>
   <div class="hexgrid"></div>
   <h2 class="rise">Hexagoal tv <span>X</span> Canal +</h2>
-  <p class="txt rise d2">-portail hexagonal tv directement dans canal +<br>partenariat pour regrouper le football europée et francais</p>
+  <p class="txt glass rise d2">-portail hexagonal tv directement dans canal +<br>partenariat pour regrouper le football europée et francais</p>
   <img class="poster rise d1" src="assets/img/poster_canal.jpg" alt="Affiche Hexagoal TV × Canal+">
   <div class="foot"><p>HEXAGOAL TV</p><p>13</p></div>
 </section>
