@@ -1,0 +1,125 @@
+{
+ "stadium": "psg",
+ "views": [
+  {
+   "file": "vues/vue_01.jpg",
+   "thumb": "vues/vue_01_mini.jpg",
+   "seat": "BOR/B7/E/13",
+   "eye": [
+    6.938,
+    3.7399999999999998,
+    52.14
+   ]
+  },
+  {
+   "file": "vues/vue_02.jpg",
+   "thumb": "vues/vue_02_mini.jpg",
+   "seat": "BOR/B10/D/13",
+   "eye": [
+    48.563,
+    3.505,
+    51.34
+   ]
+  },
+  {
+   "file": "vues/vue_03.jpg",
+   "thumb": "vues/vue_03_mini.jpg",
+   "seat": "BOR/BH20/7/13",
+   "eye": [
+    6.938,
+    14.08,
+    68.94
+   ]
+  },
+  {
+   "file": "vues/vue_04.jpg",
+   "thumb": "vues/vue_04_mini.jpg",
+   "seat": "PAR/P7/E/13",
+   "eye": [
+    -6.937,
+    3.725,
+    -52.64
+   ]
+  },
+  {
+   "file": "vues/vue_05.jpg",
+   "thumb": "vues/vue_05_mini.jpg",
+   "seat": "PAR/P10/D/13",
+   "eye": [
+    -48.562,
+    3.495,
+    -51.84
+   ]
+  },
+  {
+   "file": "vues/vue_06.jpg",
+   "thumb": "vues/vue_06_mini.jpg",
+   "seat": "PAR/PH20/7/13",
+   "eye": [
+    -6.937,
+    13.93,
+    -69.44
+   ]
+  },
+  {
+   "file": "vues/vue_07.jpg",
+   "thumb": "vues/vue_07_mini.jpg",
+   "seat": "AUT/A5/E/12",
+   "eye": [
+    -83.14,
+    3.37,
+    6.188
+   ]
+  },
+  {
+   "file": "vues/vue_08.jpg",
+   "thumb": "vues/vue_08_mini.jpg",
+   "seat": "AUT/A6/D/12",
+   "eye": [
+    -82.34,
+    3.205,
+    18.563
+   ]
+  },
+  {
+   "file": "vues/vue_09.jpg",
+   "thumb": "vues/vue_09_mini.jpg",
+   "seat": "AUT/AH14/7/12",
+   "eye": [
+    -99.94,
+    11.79,
+    6.188
+   ]
+  },
+  {
+   "file": "vues/vue_10.jpg",
+   "thumb": "vues/vue_10_mini.jpg",
+   "seat": "BOU/K5/E/12",
+   "eye": [
+    83.14,
+    3.37,
+    -6.687
+   ]
+  },
+  {
+   "file": "vues/vue_11.jpg",
+   "thumb": "vues/vue_11_mini.jpg",
+   "seat": "BOU/K6/D/12",
+   "eye": [
+    82.34,
+    3.205,
+    -19.062
+   ]
+  },
+  {
+   "file": "vues/vue_12.jpg",
+   "thumb": "vues/vue_12_mini.jpg",
+   "seat": "BOU/KH14/7/12",
+   "eye": [
+    99.94,
+    11.79,
+    -6.687
+   ]
+  }
+ ]
+}
