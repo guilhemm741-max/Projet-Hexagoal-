@@ -1,0 +1,85 @@
+{
+ "stadium": "troyes",
+ "views": [
+  {
+   "file": "vues/vue_01.jpg",
+   "thumb": "vues/vue_01_mini.jpg",
+   "seat": "HON/H6/5/16",
+   "eye": [
+    7.833,
+    5.0600000000000005,
+    40.64
+   ]
+  },
+  {
+   "file": "vues/vue_02.jpg",
+   "thumb": "vues/vue_02_mini.jpg",
+   "seat": "HON/H8/4/16",
+   "eye": [
+    40.167,
+    4.5,
+    39.84
+   ]
+  },
+  {
+   "file": "vues/vue_03.jpg",
+   "thumb": "vues/vue_03_mini.jpg",
+   "seat": "HON/HH14/6/16",
+   "eye": [
+    7.833,
+    19.5,
+    56.04
+   ]
+  },
+  {
+   "file": "vues/vue_04.jpg",
+   "thumb": "vues/vue_04_mini.jpg",
+   "seat": "CHA/C5/6/15",
+   "eye": [
+    -9.437,
+    4.74,
+    -44.44
+   ]
+  },
+  {
+   "file": "vues/vue_05.jpg",
+   "thumb": "vues/vue_05_mini.jpg",
+   "seat": "CHA/C8/5/15",
+   "eye": [
+    -55.562,
+    4.32,
+    -43.64
+   ]
+  },
+  {
+   "file": "vues/vue_06.jpg",
+   "thumb": "vues/vue_06_mini.jpg",
+   "seat": "SEI/S3/6/14",
+   "eye": [
+    -62.44,
+    4.715,
+    -0.5
+   ]
+  },
+  {
+   "file": "vues/vue_07.jpg",
+   "thumb": "vues/vue_07_mini.jpg",
+   "seat": "SEI/S5/5/14",
+   "eye": [
+    -61.64,
+    4.279999999999999,
+    29.5
+   ]
+  },
+  {
+   "file": "vues/vue_08.jpg",
+   "thumb": "vues/vue_08_mini.jpg",
+   "seat": "SUD/U3/6/14",
+   "eye": [
+    61.44,
+    5.04,
+    -5.875
+   ]
+  }
+ ]
+}

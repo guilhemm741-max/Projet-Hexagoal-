@@ -1,0 +1,85 @@
+{
+ "stadium": "lemans",
+ "views": [
+  {
+   "file": "vues/vue_01.jpg",
+   "thumb": "vues/vue_01_mini.jpg",
+   "seat": "EST/E5/6/15",
+   "eye": [
+    -7.833,
+    4.785,
+    -44.94
+   ]
+  },
+  {
+   "file": "vues/vue_02.jpg",
+   "thumb": "vues/vue_02_mini.jpg",
+   "seat": "EST/E7/5/15",
+   "eye": [
+    -38.167,
+    4.375,
+    -44.14
+   ]
+  },
+  {
+   "file": "vues/vue_03.jpg",
+   "thumb": "vues/vue_03_mini.jpg",
+   "seat": "OUE/O5/6/15",
+   "eye": [
+    7.833,
+    4.785,
+    44.94
+   ]
+  },
+  {
+   "file": "vues/vue_04.jpg",
+   "thumb": "vues/vue_04_mini.jpg",
+   "seat": "OUE/O7/5/15",
+   "eye": [
+    38.167,
+    4.375,
+    44.14
+   ]
+  },
+  {
+   "file": "vues/vue_05.jpg",
+   "thumb": "vues/vue_05_mini.jpg",
+   "seat": "SUD/S3/6/16",
+   "eye": [
+    -64.94,
+    4.525,
+    0
+   ]
+  },
+  {
+   "file": "vues/vue_06.jpg",
+   "thumb": "vues/vue_06_mini.jpg",
+   "seat": "SUD/S4/5/16",
+   "eye": [
+    -64.14,
+    4.17,
+    17
+   ]
+  },
+  {
+   "file": "vues/vue_07.jpg",
+   "thumb": "vues/vue_07_mini.jpg",
+   "seat": "SUD/SH7/5/16",
+   "eye": [
+    -82.74,
+    17.840000000000003,
+    0
+   ]
+  },
+  {
+   "file": "vues/vue_08.jpg",
+   "thumb": "vues/vue_08_mini.jpg",
+   "seat": "NOR/N3/6/16",
+   "eye": [
+    64.94,
+    4.525,
+    0
+   ]
+  }
+ ]
+}

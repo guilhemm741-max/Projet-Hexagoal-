@@ -1,0 +1,85 @@
+{
+ "stadium": "parisfc",
+ "views": [
+  {
+   "file": "vues/vue_01.jpg",
+   "thumb": "vues/vue_01_mini.jpg",
+   "seat": "NOR/N5/5/15",
+   "eye": [
+    0,
+    4.29,
+    -48.64
+   ]
+  },
+  {
+   "file": "vues/vue_02.jpg",
+   "thumb": "vues/vue_02_mini.jpg",
+   "seat": "NOR/N8/4/15",
+   "eye": [
+    -47.571,
+    3.9899999999999998,
+    -47.84
+   ]
+  },
+  {
+   "file": "vues/vue_03.jpg",
+   "thumb": "vues/vue_03_mini.jpg",
+   "seat": "SUD/S5/5/15",
+   "eye": [
+    0,
+    4.29,
+    48.64
+   ]
+  },
+  {
+   "file": "vues/vue_04.jpg",
+   "thumb": "vues/vue_04_mini.jpg",
+   "seat": "SUD/S8/4/15",
+   "eye": [
+    47.571,
+    3.9899999999999998,
+    47.84
+   ]
+  },
+  {
+   "file": "vues/vue_05.jpg",
+   "thumb": "vues/vue_05_mini.jpg",
+   "seat": "OUE/O4/5/14",
+   "eye": [
+    -74.14,
+    3.985,
+    7.5
+   ]
+  },
+  {
+   "file": "vues/vue_06.jpg",
+   "thumb": "vues/vue_06_mini.jpg",
+   "seat": "OUE/O5/4/14",
+   "eye": [
+    -73.34,
+    3.765,
+    22.5
+   ]
+  },
+  {
+   "file": "vues/vue_07.jpg",
+   "thumb": "vues/vue_07_mini.jpg",
+   "seat": "EST/E4/5/14",
+   "eye": [
+    74.14,
+    3.985,
+    -7.5
+   ]
+  },
+  {
+   "file": "vues/vue_08.jpg",
+   "thumb": "vues/vue_08_mini.jpg",
+   "seat": "EST/E5/4/14",
+   "eye": [
+    73.34,
+    3.765,
+    -22.5
+   ]
+  }
+ ]
+}
