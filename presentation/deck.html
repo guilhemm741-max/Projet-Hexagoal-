@@ -1,0 +1,691 @@
+<title>Hexagoal TV</title>
+<style>
+/* Layout: 1920×1080 broadcast canvas, scaled to fit. Night-match world taken from the logo
+   (chrome hexagon + lime H), broadcast grammar: scorebug, lower-third straps, schedule slots. */
+@font-face{font-family:"Barlow";font-weight:400;src:url(assets/fonts/Barlow-400.ttf)}
+@font-face{font-family:"Barlow";font-weight:500;src:url(assets/fonts/Barlow-500.ttf)}
+@font-face{font-family:"Barlow";font-weight:600;src:url(assets/fonts/Barlow-600.ttf)}
+@font-face{font-family:"Barlow Condensed";font-weight:500;src:url(assets/fonts/BarlowCondensed-500.ttf)}
+@font-face{font-family:"Barlow Condensed";font-weight:600;src:url(assets/fonts/BarlowCondensed-600.ttf)}
+@font-face{font-family:"Barlow Condensed";font-weight:700;src:url(assets/fonts/BarlowCondensed-700.ttf)}
+@font-face{font-family:"Barlow Condensed";font-weight:800;src:url(assets/fonts/BarlowCondensed-800.ttf)}
+@font-face{font-family:"Barlow Condensed";font-weight:700;font-style:italic;src:url(assets/fonts/BarlowCondensed-700Italic.ttf)}
+@font-face{font-family:"Barlow Condensed";font-weight:800;font-style:italic;src:url(assets/fonts/BarlowCondensed-800Italic.ttf)}
+@font-face{font-family:"Barlow Condensed";font-weight:900;font-style:italic;src:url(assets/fonts/BarlowCondensed-900Italic.ttf)}
+@font-face{font-family:"JetBrains Mono";font-weight:500;src:url(assets/fonts/JetBrainsMono-500.ttf)}
+@font-face{font-family:"JetBrains Mono";font-weight:700;src:url(assets/fonts/JetBrainsMono-700.ttf)}
+
+:root{
+  color-scheme:dark;
+  --ink:#08090B;        /* nuit de match */
+  --carbon:#101416;
+  --steel:#1A2023;
+  --line:#2C3438;
+  --chrome:#C3CACD;     /* hexagone chromé du logo */
+  --mute:#8B9599;
+  --white:#F3F5F2;
+  --paper:#E8EBE7;      /* fond clair des diapositives chiffrées */
+  --paper-2:#F6F7F4;
+  --lime:#DBF71E;       /* le H du logo */
+  --lime-ink:#4F5C00;
+  --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --body:"Barlow","Helvetica Neue",Arial,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+html,body{height:100%}
+body{margin:0;background:#000;color:var(--white);font-family:var(--body);overflow:hidden;
+}
+#viewport{position:fixed;inset:0;display:grid;place-items:center;overflow:hidden}
+#stage{position:relative;width:1920px;height:1080px;transform-origin:center center;flex:none}
+
+.slide{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;background:var(--ink);
+  visibility:hidden;opacity:0;transition:opacity .45s ease}
+.slide.active{visibility:visible;opacity:1}
+.slide *{box-sizing:border-box}
+.slide p,.slide h1,.slide h2,.slide h3,.slide ul{margin:0;padding:0}
+.abs{position:absolute}
+
+/* ---------- photo treatment ---------- */
+.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shade{position:absolute;inset:0}
+.hexgrid{position:absolute;inset:0;opacity:.07;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 0l28 16v32L28 64 0 48V16zM28 64v33M0 16L-28 0M56 16L84 0' fill='none' stroke='%23C3CACD' stroke-width='1'/%3E%3C/svg%3E");}
+.grain::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.18;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ---------- broadcast chrome: scorebug + footer ---------- */
+.bug{position:absolute;left:128px;top:62px;height:44px;display:flex;align-items:stretch;
+  clip-path:polygon(0 0,100% 0,calc(100% - 14px) 100%,0 100%)}
+.bug .mark{width:58px;background:var(--white);display:grid;place-items:center}
+.bug .mark img{width:34px;height:auto}
+.bug .lab{background:var(--lime);color:var(--ink);font:700 18px/44px var(--mono);letter-spacing:.2em;padding:0 32px 0 18px;text-transform:uppercase}
+.foot{position:absolute;left:128px;right:128px;bottom:40px;display:flex;justify-content:space-between;
+  font:500 16px/1 var(--mono);letter-spacing:.24em;color:var(--mute)}
+.foot::before{content:"";position:absolute;left:0;right:0;top:-18px;height:1px;background:var(--line)}
+
+/* ---------- type ---------- */
+.title{position:absolute;left:128px;top:140px;width:1664px;font:800 italic 96px/.92 var(--display);
+  text-transform:uppercase;letter-spacing:-.005em;color:var(--white);text-wrap:balance}
+.sub{position:absolute;left:128px;font:400 30px/1.35 var(--body);color:var(--chrome);width:1300px}
+.eyebrow{font:700 18px/1.2 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--lime)}
+.h-col{font:800 italic 60px/.95 var(--display);text-transform:uppercase;color:var(--white)}
+.list{list-style:none;display:flex;flex-direction:column;gap:14px}
+.list li{position:relative;padding-left:30px;font:400 26px/1.32 var(--body);color:var(--chrome)}
+.list li::before{content:"";position:absolute;left:0;top:15px;width:16px;height:5px;background:var(--lime);transform:skewX(-20deg)}
+.list.chrome li::before{background:var(--chrome)}
+
+/* ---------- light (data) slides ---------- */
+.light{background:var(--paper)}
+.light .title{color:var(--ink)}
+.light .foot{color:#6B7478}
+.light .foot::before{background:#C9CFCB}
+.light .bug .mark{background:var(--ink)}
+
+/* ================= S1 COVER ================= */
+.s1 .bg{filter:grayscale(.25) brightness(.62) contrast(1.15) saturate(1.1);object-position:60% 50%}
+.s1 .shade{background:linear-gradient(90deg,rgba(8,9,11,.97) 0%,rgba(8,9,11,.88) 34%,rgba(8,9,11,.25) 72%,rgba(8,9,11,.55) 100%),
+  linear-gradient(0deg,rgba(8,9,11,.95) 0%,rgba(8,9,11,0) 40%)}
+.s1 .logo{position:absolute;left:120px;top:92px;width:700px;filter:drop-shadow(0 10px 30px rgba(0,0,0,.6))}
+.s1 .live{position:absolute;left:128px;top:404px;display:flex;align-items:center;gap:16px}
+.s1 .live i{width:14px;height:14px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 6px rgba(219,247,30,.18)}
+.s1 h1{position:absolute;left:122px;top:450px;width:1500px;font:900 italic 150px/.86 var(--display);
+  text-transform:uppercase;letter-spacing:-.01em;color:var(--white)}
+.s1 .strap{position:absolute;left:128px;top:782px;height:78px;padding:0 44px 0 34px;background:var(--lime);
+  display:flex;align-items:center;clip-path:polygon(0 0,100% 0,calc(100% - 26px) 100%,0 100%)}
+.s1 .strap p{font:700 42px/1 var(--display);color:var(--ink);letter-spacing:.01em}
+.s1 .strap-tail{position:absolute;top:782px;height:78px;width:120px;background:var(--white);
+  clip-path:polygon(26px 0,100% 0,calc(100% - 26px) 100%,0 100%)}
+.s1 .jury{position:absolute;left:128px;bottom:72px;font:500 20px/1 var(--mono);letter-spacing:.3em;color:var(--chrome);text-transform:uppercase}
+.s1 .tc{position:absolute;right:128px;bottom:72px;font:500 20px/1 var(--mono);letter-spacing:.2em;color:var(--mute)}
+
+/* ================= S2 HISTOIRE ================= */
+.s2 .bg{filter:grayscale(1) brightness(.22) contrast(1.2);object-position:50% 40%}
+.s2 .shade{background:linear-gradient(90deg,var(--ink) 0%,rgba(8,9,11,.92) 42%,rgba(8,9,11,.7) 100%)}
+.s2 .title{width:520px;font-size:90px;top:150px}
+.s2 .sub{top:470px;width:470px;font-size:28px}
+.s2 .six{position:absolute;left:128px;top:660px;width:470px}
+.s2 .hex{position:absolute;left:0;top:0;width:1920px;height:1080px}
+.s2 .core{position:absolute;left:1160px;top:510px;width:180px}
+.s2 .p{position:absolute;width:340px}
+.s2 .p .n{font:700 18px/1 var(--mono);letter-spacing:.2em;color:var(--lime)}
+.s2 .p .nm{font:700 italic 42px/1 var(--display);text-transform:uppercase;color:var(--white);margin-top:8px}
+.s2 .p .q{font:400 24px/1.3 var(--body);color:var(--chrome);margin-top:8px}
+.s2 .p.r{text-align:right}
+.s2 .p.c{text-align:center}
+
+/* ================= S3 CONTEXTE ================= */
+.s3 .photo{position:absolute;right:0;top:0;width:900px;height:1080px;object-fit:cover;object-position:30% 50%;
+  filter:grayscale(.5) brightness(.55) contrast(1.15)}
+.s3 .shade{background:linear-gradient(90deg,var(--ink) 0%,var(--ink) 52%,rgba(8,9,11,.55) 75%,rgba(8,9,11,.35) 100%)}
+.s3 .sub{top:252px}
+.s3 .thead{position:absolute;top:350px;left:128px;width:1300px;height:40px;border-bottom:1px solid var(--line)}
+.s3 .thead p{position:absolute;top:8px}
+.s3 .row{position:absolute;left:128px;width:1300px;height:106px;border-bottom:1px solid var(--line)}
+.s3 .row.fr{background:linear-gradient(90deg,rgba(219,247,30,.13),rgba(219,247,30,0) 80%)}
+.s3 .row.fr::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--lime)}
+.s3 .row .c{position:absolute;left:32px;top:30px;width:300px;font:700 38px/1.1 var(--body);color:var(--white)}
+.s3 .row .d{position:absolute;left:340px;top:0;height:106px;width:620px;display:flex;align-items:center}
+.s3 .row .d p{font:400 24px/1.3 var(--body);color:var(--chrome)}
+.s3 .row .k{position:absolute;left:980px;top:14px;width:80px;text-align:right;font:900 italic 80px/1 var(--display);color:var(--white)}
+.s3 .row.fr .k{color:var(--lime)}
+.s3 .bars{position:absolute;left:1092px;top:30px;display:flex;gap:8px}
+.s3 .bars i{width:20px;height:46px;background:var(--chrome);opacity:.85;transform:skewX(-14deg)}
+.s3 .bars i.o{background:transparent;border:1px solid var(--line);opacity:1}
+.s3 .row.fr .bars i{background:var(--lime);opacity:1}
+
+/* ================= S4 DIVISIONS ================= */
+.s4{background:var(--carbon)}
+.s4 .pitch{position:absolute;inset:0;opacity:.09}
+.s4 .col{position:absolute;top:290px;width:520px}
+.s4 .col .rule{height:4px;background:var(--chrome);width:100%;margin-bottom:26px}
+.s4 .col .h-col{margin-bottom:26px;font-size:72px}
+.s4 .band{position:absolute;left:128px;top:742px;width:1664px;height:122px;background:var(--steel);border-left:6px solid var(--lime)}
+.s4 .band .eyebrow{position:absolute;left:40px;top:22px}
+.s4 .band .cell{position:absolute;top:56px;width:380px;font:600 26px/1.2 var(--body);color:var(--white)}
+.s4 .concl{position:absolute;left:128px;top:892px;width:1664px;font:700 30px/1.3 var(--body);color:var(--lime)}
+
+/* ================= S5 MARCHE ================= */
+.s5 .bg{width:1120px;object-position:50% 50%;filter:grayscale(.4) brightness(.5) contrast(1.15)}
+.s5 .shade{background:linear-gradient(90deg,rgba(8,9,11,.82) 0%,rgba(8,9,11,.55) 35%,rgba(8,9,11,.92) 56%,var(--ink) 62%)}
+.s5 .big{position:absolute;left:112px;top:212px;font:900 italic 400px/.8 var(--display);color:var(--lime);letter-spacing:-.02em}
+.s5 .unit{position:absolute;left:128px;top:676px;font:700 30px/1 var(--mono);letter-spacing:.3em;color:var(--white)}
+.s5 .unit-2{position:absolute;left:128px;top:716px;font:800 italic 76px/1 var(--display);text-transform:uppercase;color:var(--white)}
+.s5 .dash{position:absolute;left:128px;top:812px;width:64px;height:6px;background:var(--lime);transform:skewX(-20deg)}
+.s5 .para{position:absolute;left:128px;top:846px;width:760px;font:400 28px/1.4 var(--body);color:var(--chrome)}
+.s5 .stat{position:absolute;left:1240px;width:552px}
+.s5 .stat .num{font:900 italic 128px/.85 var(--display);color:var(--white)}
+.s5 .stat .lbl{margin-top:16px}
+.s5 .stat .hd{font:800 italic 44px/1 var(--display);text-transform:uppercase;color:var(--white);margin-top:10px}
+.s5 .stat .tx{font:400 23px/1.4 var(--body);color:var(--chrome);margin-top:14px}
+.s5 .vr{position:absolute;left:1180px;top:290px;width:1px;height:690px;background:var(--line)}
+.s5 .hr{position:absolute;left:1240px;top:624px;width:552px;height:1px;background:var(--line)}
+
+/* ================= S6 POURQUOI ================= */
+.s6 .photo{position:absolute;left:0;top:0;width:600px;height:1080px;object-fit:cover;object-position:78% 38%;filter:brightness(1.05) contrast(1.15) saturate(.55)}
+.s6 .ph-shade{position:absolute;left:0;top:0;width:600px;height:1080px;background:linear-gradient(90deg,rgba(8,9,11,0) 60%,var(--ink) 100%)}
+.s6 .bug{left:128px}
+.s6 .title{left:680px;width:1112px;font-size:88px;top:150px}
+.s6 .sub{left:680px;top:346px;width:1112px}
+.s6 .cell{position:absolute;width:520px}
+.s6 .cell .hd{display:flex;align-items:baseline;gap:18px;margin-bottom:18px;border-top:2px solid var(--line);padding-top:16px}
+.s6 .cell .k{font:900 italic 64px/.8 var(--display);color:var(--lime)}
+.s6 .cell .h{font:800 italic 50px/.9 var(--display);text-transform:uppercase;color:var(--white)}
+.s6 .list li{font-size:25px}
+
+/* ================= S7 ENSEIGNEMENTS ================= */
+.s7 .card{position:absolute;top:282px;width:518px;height:584px;background:var(--steel)}
+.s7 .tile{height:150px;background:var(--paper);display:grid;place-items:center}
+.s7 .tile img{max-height:92px;max-width:300px}
+.s7 .in{position:absolute;left:36px;right:36px;top:186px}
+.s7 .nm{font:800 italic 58px/1 var(--display);text-transform:uppercase;color:var(--white);margin-top:10px}
+.s7 .ds{font:400 25px/1.38 var(--body);color:var(--chrome);margin-top:16px}
+.s7 .rp{position:absolute;left:36px;right:36px;bottom:34px;font:600 25px/1.36 var(--body);color:var(--lime);border-top:1px solid var(--line);padding-top:20px}
+.s7 .banner{position:absolute;left:128px;top:900px;width:1664px;height:92px;background:var(--lime);display:flex;align-items:center;padding-left:40px;
+  clip-path:polygon(0 0,100% 0,calc(100% - 30px) 100%,0 100%)}
+.s7 .banner p{font:800 italic 44px/1 var(--display);text-transform:uppercase;color:var(--ink)}
+
+/* ================= S8 CONCEPT ================= */
+.s8 .bg{filter:brightness(.42) contrast(1.15) saturate(.7);object-position:30% 70%}
+.s8 .shade{background:linear-gradient(180deg,rgba(8,9,11,.95) 0%,rgba(8,9,11,.6) 45%,rgba(8,9,11,.8) 100%)}
+.s8 .sub{top:252px}
+.s8 .lg{position:absolute;top:372px;width:520px;height:250px;background:rgba(16,20,22,.82);border-top:4px solid var(--chrome);padding:30px 36px}
+.s8 .lg .n{font:700 18px/1 var(--mono);letter-spacing:.2em;color:var(--lime)}
+.s8 .lg .t{font:900 italic 112px/.9 var(--display);text-transform:uppercase;color:var(--white);margin-top:16px}
+.s8 .lg .s{font:400 26px/1.2 var(--body);color:var(--chrome);margin-top:14px}
+.s8 .brace{position:absolute;left:0;top:0;width:1920px;height:1080px}
+.s8 .excl{position:absolute;left:128px;top:742px;width:1664px;height:150px;background:var(--lime);display:flex;align-items:center;justify-content:center;
+  clip-path:polygon(0 0,100% 0,calc(100% - 40px) 100%,40px 100%)}
+.s8 .excl p{font:900 italic 104px/1 var(--display);text-transform:uppercase;color:var(--ink);letter-spacing:-.005em}
+
+/* ================= S9 CIBLES ================= */
+.s9 .bg{filter:grayscale(.35) brightness(.38) contrast(1.15);object-position:50% 40%}
+.s9 .shade{background:linear-gradient(180deg,rgba(8,9,11,.92) 0%,rgba(8,9,11,.55) 40%,rgba(8,9,11,.9) 100%)}
+.s9 .card{position:absolute;top:282px;width:812px;height:530px;background:rgba(10,12,14,.86);border-top:6px solid var(--chrome);padding:40px 48px}
+.s9 .card.prio{border-top-color:var(--lime)}
+.s9 .card .who{font:800 italic 64px/1 var(--display);text-transform:uppercase;color:var(--white);margin-top:16px}
+.s9 .card .age{font:900 italic 88px/1 var(--display);color:var(--chrome);margin-top:18px}
+.s9 .card.prio .age{color:var(--lime)}
+.s9 .card .eyebrow{color:var(--chrome)}
+.s9 .card.prio .eyebrow{color:var(--lime)}
+.s9 .card .tx{font:400 26px/1.4 var(--body);color:var(--chrome);margin-top:22px}
+.s9 .card .tx+.tx{margin-top:16px}
+.s9 .strap{position:absolute;left:128px;top:858px;width:1664px;height:92px;background:var(--lime);display:flex;align-items:center;padding-left:40px;
+  clip-path:polygon(0 0,100% 0,calc(100% - 30px) 100%,0 100%)}
+.s9 .strap p{font:800 italic 44px/1 var(--display);text-transform:uppercase;color:var(--ink)}
+
+/* ================= S10 OFFRES (light) ================= */
+.s10 .title{top:140px}
+.s10 .tb{position:absolute;left:128px;width:1664px}
+.s10 .tr{display:grid;grid-template-columns:330px 220px 1fr 380px;align-items:center}
+.s10 .th{height:46px;background:var(--ink)}
+.s10 .th p{font:700 16px/1 var(--mono);letter-spacing:.2em;color:var(--lime);padding-left:24px}
+.s10 .td{height:64px;background:#fff;border-bottom:2px solid var(--paper)}
+.s10 .td p{padding-left:24px}
+.s10 .f{font:700 28px/1.1 var(--body);color:var(--ink)}
+.s10 .e{font:400 25px/1.1 var(--body);color:#3D4548}
+.s10 .de{font:400 22px/1.25 var(--body);color:#3D4548;padding-right:20px}
+.s10 .pr{height:100%;background:var(--lime);display:flex;align-items:center}
+.s10 .pr p{font:800 italic 38px/1 var(--display);color:var(--ink)}
+.s10 .lbl2{position:absolute;left:128px;top:610px;display:flex;align-items:center;gap:14px}
+.s10 .lbl2 i{width:8px;height:28px;background:var(--ink)}
+.s10 .lbl2 p{font:700 20px/1 var(--mono);letter-spacing:.3em;color:var(--ink)}
+.s10 .mk .th{background:#3B4346}
+.s10 .mk .th p{color:#C7CDD0}
+.s10 .mk .td{height:54px;background:var(--paper-2)}
+.s10 .mk .f{font-size:25px}
+.s10 .mk .e{font-size:23px;color:#5A6367}
+.s10 .mk .de{color:#8A9396}
+.s10 .mk .pm{font:700 27px/1 var(--body);color:#3D4548;padding-left:24px}
+
+/* ================= S11 CONTENUS ================= */
+.s11 .photo{position:absolute;right:0;top:0;width:1000px;height:640px;object-fit:cover;object-position:50% 35%;filter:brightness(.55) saturate(.85)}
+.s11 .ph-shade{position:absolute;right:0;top:0;width:1000px;height:640px;background:linear-gradient(90deg,var(--ink) 0%,rgba(8,9,11,.6) 40%,rgba(8,9,11,.7) 100%),linear-gradient(0deg,var(--ink) 0%,rgba(8,9,11,0) 60%)}
+.s11 .col{position:absolute;top:282px;width:520px}
+.s11 .col .rule{height:4px;background:var(--chrome);margin-bottom:22px}
+.s11 .col.dj .rule{background:var(--lime)}
+.s11 .col .h-col{font-size:50px;margin-bottom:22px}
+.s11 .list{gap:12px}
+.s11 .list li{font-size:24px}
+.s11 .sched{position:absolute;left:128px;top:800px;width:1664px}
+.s11 .slots{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:18px}
+.s11 .slot{height:104px;background:var(--steel);display:flex;align-items:center;gap:20px;padding:0 26px;border-left:5px solid var(--lime)}
+.s11 .slot svg{flex:none}
+.s11 .slot p{font:700 30px/1.1 var(--display);color:var(--white);text-transform:uppercase}
+
+/* ================= S12 FINANCE (light) ================= */
+.s12 .col{position:absolute;top:282px;width:800px}
+.s12 .col .hd{display:flex;align-items:center;gap:18px;padding-bottom:18px;border-bottom:4px solid var(--ink)}
+.s12 .col.rev .hd{border-bottom-color:var(--lime-ink)}
+.s12 .col .hd h3{font:800 italic 58px/1 var(--display);text-transform:uppercase;color:var(--ink)}
+.s12 .it{display:flex;align-items:center;gap:18px;height:54px;border-bottom:1px solid #C9CFCB}
+.s12 .it i{width:16px;height:5px;background:var(--ink);transform:skewX(-20deg);flex:none}
+.s12 .rev .it i{background:var(--lime-ink)}
+.s12 .it p{font:400 26px/1 var(--body);color:#283033}
+.s12 .scen{position:absolute;left:128px;top:654px;width:1664px;height:280px;background:var(--ink);padding:30px 44px}
+.s12 .scen .sb{font:400 26px/1.2 var(--body);color:var(--chrome);margin-top:12px}
+.s12 .grp{position:absolute;top:142px;display:flex;align-items:flex-start;gap:34px}
+.s12 .v p.n{font:900 italic 100px/.9 var(--display);color:var(--white)}
+.s12 .v.m p.n{color:var(--lime)}
+.s12 .v p.l{font:500 20px/1 var(--mono);letter-spacing:.14em;color:var(--mute);margin-top:10px;text-transform:uppercase}
+.s12 .grp svg{margin-top:28px}
+.s12 .note{position:absolute;left:128px;top:946px;width:1664px;font:italic 400 21px/1.3 var(--body);color:#4F585C}
+
+/* ================= S13 CANAL+ ================= */
+.s13{background:radial-gradient(ellipse 900px 700px at 1530px 0px,#2A3D63 0%,#121B2E 45%,var(--ink) 80%)}
+.s13 h2{position:absolute;left:128px;top:250px;width:1100px;font:900 italic 168px/.86 var(--display);text-transform:uppercase;color:var(--white);letter-spacing:-.01em}
+.s13 h2 span{color:var(--lime)}
+.s13 .txt{position:absolute;left:128px;top:640px;width:1000px;font:400 40px/1.4 var(--body);color:var(--chrome);padding-left:36px;border-left:6px solid var(--lime)}
+.s13 .poster{position:absolute;left:1300px;top:120px;height:840px;width:auto;box-shadow:0 40px 90px rgba(0,0,0,.65),0 0 0 1px rgba(195,202,205,.25)}
+.s13 .halo{position:absolute;left:1160px;top:20px;width:760px;height:1060px;background:radial-gradient(ellipse at 50% 30%,rgba(219,247,30,.10),rgba(219,247,30,0) 60%)}
+
+/* ================= S14 / S15 AFFICHES ================= */
+.wall{background:radial-gradient(ellipse 1400px 700px at 60% 110%,#1C2427 0%,var(--ink) 70%)}
+.wall .floor{position:absolute;left:0;right:0;top:1010px;bottom:0;background:linear-gradient(180deg,#0E1214,#08090B)}
+.poster-f{position:absolute;box-shadow:0 30px 70px rgba(0,0,0,.7),0 0 0 1px rgba(195,202,205,.18);background:#000}
+.poster-f img{display:block;width:100%;height:100%;object-fit:cover}
+.s14 .labs{position:absolute;left:128px;top:300px;width:330px;display:flex;flex-direction:column;gap:22px}
+.s14 .labs p{font:700 20px/1.5 var(--mono);letter-spacing:.2em;color:var(--lime)}
+.s14 .labs p+p{color:var(--chrome)}
+.s14 .labs i{display:block;width:48px;height:5px;background:var(--lime);transform:skewX(-20deg)}
+
+/* ================= S16 CREDITS ================= */
+.s16 .cr{position:absolute;left:128px;top:300px;width:1664px;display:grid;grid-template-columns:1fr 1fr;gap:18px 64px}
+.s16 .cr div{border-top:1px solid var(--line);padding-top:14px}
+.s16 .cr .a{font:600 24px/1.25 var(--body);color:var(--white)}
+.s16 .cr .b{font:500 17px/1.4 var(--mono);color:var(--mute);margin-top:6px;letter-spacing:.04em}
+.s16 .sub{top:228px;font-size:24px;color:var(--mute)}
+
+/* ---------- entrance motion (resting state = visible) ---------- */
+@media (prefers-reduced-motion:no-preference){
+  .slide.active .rise{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+  .slide.active .rise.d1{animation-delay:.08s}.slide.active .rise.d2{animation-delay:.16s}
+  .slide.active .rise.d3{animation-delay:.24s}.slide.active .rise.d4{animation-delay:.32s}
+  .slide.active .rise.d5{animation-delay:.4s}.slide.active .rise.d6{animation-delay:.48s}
+  .slide.active .wipe{animation:wipe .9s cubic-bezier(.7,0,.2,1) .2s both}
+  .slide.active .bg{animation:push 9s ease-out both}
+}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}}
+@keyframes wipe{from{clip-path:polygon(0 0,0 0,0 100%,0 100%)}}
+@keyframes push{from{transform:scale(1.06)}}
+
+/* ---------- viewer UI ---------- */
+#ui{position:fixed;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.08);z-index:5}
+#bar{height:100%;width:0;background:var(--lime);transition:width .4s}
+#hud{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:6;display:flex;gap:6px;opacity:.0;transition:opacity .3s}
+body:hover #hud,#hud:focus-within{opacity:1}
+#hud button{font:600 13px/1 var(--mono);letter-spacing:.1em;background:rgba(16,20,22,.9);color:var(--white);border:1px solid #333B3F;padding:9px 12px;cursor:pointer}
+#hud button:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+#count{font:600 13px/1 var(--mono);color:var(--chrome);background:rgba(16,20,22,.9);border:1px solid #333B3F;padding:9px 12px}
+body.overview #stage{display:none}
+#grid{display:none;position:fixed;inset:0;overflow:auto;padding:40px max(16px,env(safe-area-inset-left,0px));background:#050607;z-index:4}
+body.overview #grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;align-content:start}
+#grid button{all:unset;display:block;cursor:pointer;position:relative;width:100%;height:0;padding-top:56.25%;align-self:start;max-width:100%;overflow:hidden;outline:1px solid #222}
+#grid button:focus-visible{outline:3px solid var(--lime)}
+#grid .mini{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;pointer-events:none}
+#grid .mini .slide{visibility:visible;opacity:1}
+#grid span{position:absolute;left:8px;bottom:8px;font:700 12px var(--mono);background:var(--lime);color:var(--ink);padding:3px 6px}
+
+/* export modes (used by the PDF / PPTX build) */
+body.print{overflow:visible;background:var(--ink)}
+body.print #viewport{position:static;display:block}
+body.print #stage{transform:none!important;height:auto}
+body.print .slide{position:relative;visibility:visible;opacity:1;transition:none;page-break-after:always;break-after:page}
+body.print #ui,body.print #hud{display:none}
+body.print *{animation:none!important}
+body.notext .slide *{color:transparent!important;text-shadow:none!important}
+body.notext .slide img{color:initial}
+@page{size:1920px 1080px;margin:0}
+</style>
+
+<div id="viewport"><div id="stage">
+
+<!-- ============ 1 · COUVERTURE ============ -->
+<section class="slide s1 grain" data-name="Couverture">
+  <img class="bg" src="assets/img/stade_lumiere.jpg" alt="">
+  <div class="shade"></div>
+  <div class="hexgrid"></div>
+  <img class="logo rise" src="assets/img/logo.png" alt="Hexagoal TV">
+  <div class="live rise d1"><i></i><p class="eyebrow">SOUTENANCE</p></div>
+  <h1 class="rise d2">Le foot professionnel<br>français enfin réuni</h1>
+  <div class="strap wipe"><p>Ligue 1 · Ligue 2 · Ligue 3 — une seule offre</p></div>
+  <p class="jury">Présentation au jury</p>
+</section>
+
+<!-- ============ 2 · NOTRE HISTOIRE ============ -->
+<section class="slide s2" data-name="Notre histoire">
+  <img class="bg" src="assets/img/tifo_om_2006.jpg" alt="">
+  <div class="shade"></div>
+  <svg class="hex" viewBox="0 0 1920 1080" aria-hidden="true">
+    <g fill="none">
+      <polygon points="1250,315 1484,450 1484,720 1250,855 1016,720 1016,450" stroke="#C3CACD" stroke-width="2" opacity=".9"/>
+      <polygon points="1250,405 1406,495 1406,675 1250,765 1094,675 1094,495" stroke="#2C3438" stroke-width="1.5"/>
+      <g stroke="#2C3438" stroke-width="1.5">
+        <line x1="1250" y1="585" x2="1250" y2="315"/><line x1="1250" y1="585" x2="1484" y2="450"/>
+        <line x1="1250" y1="585" x2="1484" y2="720"/><line x1="1250" y1="585" x2="1250" y2="855"/>
+        <line x1="1250" y1="585" x2="1016" y2="720"/><line x1="1250" y1="585" x2="1016" y2="450"/>
+      </g>
+    </g>
+    <g fill="#DBF71E">
+      <circle cx="1250" cy="315" r="9"/><circle cx="1484" cy="450" r="9"/><circle cx="1484" cy="720" r="9"/>
+      <circle cx="1250" cy="855" r="9"/><circle cx="1016" cy="720" r="9"/><circle cx="1016" cy="450" r="9"/>
+    </g>
+  </svg>
+  <img class="core" src="assets/img/logo_mark.png" alt="">
+  <div class="bug"><div class="mark"><img src="assets/img/logo_mark.png" alt=""></div><p class="lab">NOTRE HISTOIRE</p></div>
+  <h2 class="title rise">Six amis, une passion, une idée</h2>
+  <p class="sub rise d1">Une idée devenue la chaîne de référence du foot français : Ligue 1, Ligue 2 et au-delà.</p>
+  <p class="six eyebrow rise d2">SIX PROFILS COMPLÉMENTAIRES</p>
+  <div class="p c rise d1" style="left:1080px;top:188px"><p class="n">01</p><p class="nm">Antonin Lefevre</p><p class="q">Des collaborations réussies</p></div>
+  <div class="p rise d2" style="left:1520px;top:392px"><p class="n">02</p><p class="nm">Guilhem Michel</p><p class="q">Une confiance mutuelle</p></div>
+  <div class="p rise d3" style="left:1520px;top:662px"><p class="n">03</p><p class="nm">Nathan Reinhalter</p><p class="q">Des expériences communes</p></div>
+  <div class="p c rise d4" style="left:1080px;top:878px"><p class="n">04</p><p class="nm">Paolo Skora</p><p class="q">Une vision commune</p></div>
+  <div class="p r rise d5" style="left:640px;top:662px"><p class="n">05</p><p class="nm">Thibault Wolowiec</p><p class="q">Des collaborations réussies</p></div>
+  <div class="p r rise d6" style="left:640px;top:392px"><p class="n">06</p><p class="nm">Tom Poulain</p><p class="q">Une vision commune</p></div>
+  <div class="foot"><p>HEXAGOAL TV</p><p>02</p></div>
+</section>
+
+<!-- ============ 3 · CONTEXTE ============ -->
+<section class="slide s3" data-name="Contexte">
+  <img class="photo" src="assets/img/camera_tv.jpg" alt="">
+  <div class="shade"></div>
+  <div class="bug"><div class="mark"><img src="assets/img/logo_mark.png" alt=""></div><p class="lab">CONTEXTE</p></div>
+  <h2 class="title rise">L’histoire tumultueuse de la Ligue 1</h2>
+  <p class="sub rise d1">Un nombre record de diffuseurs successifs en France, contre une offre stable ailleurs.</p>
+  <div class="thead"><p class="eyebrow" style="left:32px">PAYS</p><p class="eyebrow" style="left:340px">DIFFUSEURS</p><p class="eyebrow" style="left:960px">NOMBRE</p></div>
+  <div class="row fr rise d1" style="top:392px"><p class="c">France</p><div class="d"><p>Mediapro, beIN, Canal+, Amazon, DAZN, Ligue 1+</p></div><p class="k">6</p><div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+  <div class="row rise d2" style="top:498px"><p class="c">Royaume-Uni</p><div class="d"><p>Sky, BT/TNT Sports, Amazon, BBC (ponctuel)</p></div><p class="k">4</p><div class="bars"><i></i><i></i><i></i><i></i><i class="o"></i><i class="o"></i></div></div>
+  <div class="row rise d3" style="top:604px"><p class="c">Allemagne</p><div class="d"><p>Sky, DAZN, Sat.1/ProSiebenSat.1, Eurosport, Amazon (ponctuel)</p></div><p class="k">5</p><div class="bars"><i></i><i></i><i></i><i></i><i></i><i class="o"></i></div></div>
+  <div class="row rise d4" style="top:710px"><p class="c">Espagne</p><div class="d"><p>Movistar+, DAZN</p></div><p class="k">2</p><div class="bars"><i></i><i></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i></div></div>
+  <div class="row rise d5" style="top:816px"><p class="c">Italie</p><div class="d"><p>Sky, DAZN</p></div><p class="k">2</p><div class="bars"><i></i><i></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i></div></div>
+  <div class="foot"><p>HEXAGOAL TV</p><p>03</p></div>
+</section>
+
+<!-- ============ 4 · DIAGNOSTIC — trois divisions ============ -->
+<section class="slide s4" data-name="Les trois divisions">
+  <svg class="pitch" viewBox="0 0 1920 1080" aria-hidden="true"><g fill="none" stroke="#C3CACD" stroke-width="2"><rect x="60" y="40" width="1800" height="1000"/><line x1="960" y1="40" x2="960" y2="1040"/><circle cx="960" cy="540" r="150"/><rect x="60" y="300" width="250" height="480"/><rect x="1610" y="300" width="250" height="480"/></g></svg>
+  <div class="bug"><div class="mark"><img src="assets/img/logo_mark.png" alt=""></div><p class="lab">DIAGNOSTIC</p></div>
+  <h2 class="title rise">Les trois divisions du football français</h2>
+  <div class="col rise d1" style="left:128px"><div class="rule"></div><h3 class="h-col">Ligue 1</h3>
+    <ul class="list"><li>Inégalités financières entre les clubs</li><li>Départs des meilleurs joueurs à l’étranger</li><li>Manque de compétitivité face aux grands championnats européens</li><li>Difficultés financières de certains clubs</li><li>Dépendance importante aux droits TV</li></ul></div>
+  <div class="col rise d2" style="left:700px"><div class="rule"></div><h3 class="h-col">Ligue 2</h3>
+    <ul class="list"><li>Faible médiatisation et visibilité</li><li>Difficultés à attirer sponsors et supporters</li><li>Départs fréquents des meilleurs joueurs</li><li>Forte concurrence pour accéder à la Ligue 1</li><li>Budgets limités</li></ul></div>
+  <div class="col rise d3" style="left:1272px"><div class="rule"></div><h3 class="h-col">Ligue 3</h3>
+    <ul class="list"><li>Manque de professionnalisation</li><li>Faible couverture médiatique</li><li>Infrastructures et déplacements coûteux</li><li>Moyens financiers insuffisants</li><li>Difficultés à attirer des partenaires</li></ul></div>
+  <div class="band rise d4"><p class="eyebrow">PROBLÈMES COMMUNS</p>
+    <p class="cell" style="left:40px">Manque d’attractivité</p><p class="cell" style="left:450px">Inégalités économiques</p><p class="cell" style="left:860px">Difficultés à fidéliser les supporters</p><p class="cell" style="left:1270px">Manque de visibilité et de revenus commerciaux</p></div>
+  <p class="concl rise d5">Trois championnats complémentaires et essentiels, mais confrontés à des défis communs : financiers, médiatiques et d’attractivité.</p>
+  <div class="foot"><p>HEXAGOAL TV</p><p>04</p></div>
+</section>
+
+<!-- ============ 5 · MARCHÉ ============ -->
+<section class="slide s5" data-name="Marché">
+  <img class="bg" src="assets/img/psg_ultras_2019.jpg" alt="">
+  <div class="shade"></div>
+  <div class="bug"><div class="mark"><img src="assets/img/logo_mark.png" alt=""></div><p class="lab">MARCHÉ</p></div>
+  <h2 class="title rise" style="width:1200px">Analyse de marché potentiel</h2>
+  <p class="big rise d1" style="top:300px">3,5</p>
+  <p class="unit rise d2">MILLIONS</p>
+  <p class="unit-2 rise d2">de passionnés</p>
+  <div class="dash"></div>
+  <p class="para rise d3">Notre marché potentiel en France : les personnes susceptibles d’être intéressées par un abonnement au football français.</p>
+  <div class="vr"></div><div class="hr"></div>
+  <div class="stat rise d3" style="top:282px"><p class="num">20 €</p><p class="lbl eyebrow">PRIX DE RÉFÉRENCE</p><p class="hd">un frein important</p><p class="tx">Selon une étude OpinionWay de juin 2025, seuls 6 % des passionnés prêts à s’abonner accepteraient de payer plus de 10 € par mois.</p></div>
+  <div class="stat rise d4" style="top:656px"><p class="num">1 million+</p><p class="lbl eyebrow">LIGUE 1+</p><p class="hd">un intérêt réel</p><p class="tx">La plateforme a dépassé le million d’abonnés en septembre 2025, preuve d’un intérêt réel pour le football français, même si son offre était moins chère que 20 €.</p></div>
+  <div class="foot"><p>HEXAGOAL TV</p><p>05</p></div>
+</section>
+
+<!-- ============ 6 · POURQUOI ============ -->
+<section class="slide s6" data-name="Quatre obstacles">
+  <img class="photo" src="assets/img/stadium_lights.jpg" alt="">
+  <div class="ph-shade"></div>
+  <div class="bug"><div class="mark"><img src="assets/img/logo_mark.png" alt=""></div><p class="lab">DIAGNOSTIC</p></div>
+  <h2 class="title rise">Pourquoi le football français peine-t-il à se valoriser ?</h2>
+  <p class="sub rise d1">Quatre obstacles majeurs freinent son attractivité.</p>
+  <div class="cell rise d2" style="left:680px;top:440px"><div class="hd"><p class="k">1</p><h3 class="h">Sportives</h3></div>
+    <ul class="list"><li>Concurrence européenne</li><li>Départ des jeunes talents</li><li>Clubs moins exposés</li></ul></div>
+  <div class="cell rise d3" style="left:1272px;top:440px"><div class="hd"><p class="k">2</p><h3 class="h">Économiques</h3></div>
+    <ul class="list"><li>Coût élevé des droits TV</li><li>Dépenses de production</li><li>Rentabilité difficile</li></ul></div>
+  <div class="cell rise d4" style="left:680px;top:712px"><div class="hd"><p class="k">3</p><h3 class="h">Éditoriales</h3></div>
+    <ul class="list"><li>Trop de débats et polémiques</li><li>Peu d’analyses tactiques</li><li>Histoires des clubs sous-exploitées</li></ul></div>
+  <div class="cell rise d5" style="left:1272px;top:712px"><div class="hd"><p class="k">4</p><h3 class="h">Marketing</h3></div>
+    <ul class="list"><li>Difficulté à attirer de nouveaux fans</li><li>Conversion en abonnés</li><li>Fidélisation sur la saison</li></ul></div>
+  <div class="foot" style="left:680px"><p>HEXAGOAL TV</p><p>06</p></div>
+</section>
+
+<!-- ============ 7 · ENSEIGNEMENTS ============ -->
+<section class="slide s7" data-name="Enseignements">
+  <div class="hexgrid"></div>
+  <div class="bug"><div class="mark"><img src="assets/img/logo_mark.png" alt=""></div><p class="lab">ENSEIGNEMENTS</p></div>
+  <h2 class="title rise" style="font-size:84px">Ce que les meilleures ligues nous apprennent</h2>
+  <div class="card rise d1" style="left:128px"><div class="tile"><img src="assets/img/logo_pl.png" alt="Premier League"></div>
+    <div class="in"><p class="eyebrow">SPECTACLE</p><h3 class="nm">Premier League</h3><p class="ds">Une diffusion soignée, des analyses et une identité forte.</p></div>
+    <p class="rp">Hexagoal TV reprend : forte présence digitale, engagements des supporters.</p></div>
+  <div class="card rise d2" style="left:701px"><div class="tile"><img src="assets/img/logo_nba.png" alt="NBA"></div>
+    <div class="in"><p class="eyebrow">JOUEURS</p><h3 class="nm">NBA</h3><p class="ds">Les joueurs deviennent des personnalités grâce aux vidéos courtes et aux créateurs de contenu.</p></div>
+    <p class="rp">Hexagoal TV reprend : contenus courts, joueurs mis en avant.</p></div>
+  <div class="card rise d3" style="left:1274px"><div class="tile"><img src="assets/img/logo_f1.png" alt="Formule 1"></div>
+    <div class="in"><p class="eyebrow">STORYTELLING</p><h3 class="nm">Formule 1</h3><p class="ds">Drive to Survive attire un public qui connaît peu le sport grâce aux coulisses et aux émotions.</p></div>
+    <p class="rp">Hexagoal TV reprend : documentaire de saison, inside des clubs, séries par club.</p></div>
+  <div class="banner wipe"><p>Le foot français peut réunir ces trois leviers dans une seule offre.</p></div>
+  <div class="foot"><p>HEXAGOAL TV</p><p>07</p></div>
+</section>
+
+<!-- ============ 8 · CONCEPT ============ -->
+<section class="slide s8" data-name="Concept">
+  <img class="bg" src="assets/img/ball_grass.jpg" alt="">
+  <div class="shade"></div>
+  <div class="bug"><div class="mark"><img src="assets/img/logo_mark.png" alt=""></div><p class="lab">NOTRE CONCEPT</p></div>
+  <h2 class="title rise" style="font-size:84px">Une seule offre pour les trois championnats</h2>
+  <p class="sub rise d1">Diffusion des 3 championnats professionnels français et de contenus exclusifs.</p>
+  <div class="lg rise d1" style="left:128px"><p class="n">01</p><p class="t">Ligue 1</p><p class="s">Championnat professionnel</p></div>
+  <div class="lg rise d2" style="left:700px"><p class="n">02</p><p class="t">Ligue 2</p><p class="s">Championnat professionnel</p></div>
+  <div class="lg rise d3" style="left:1272px"><p class="n">03</p><p class="t">Ligue 3</p><p class="s">Championnat professionnel</p></div>
+  <svg class="brace" viewBox="0 0 1920 1080" aria-hidden="true"><g fill="none" stroke="#DBF71E" stroke-width="3">
+    <path d="M388 622 V682 H1532 V622"/><path d="M960 622 V742"/></g>
+    <g fill="#DBF71E"><circle cx="388" cy="682" r="6"/><circle cx="960" cy="682" r="6"/><circle cx="1532" cy="682" r="6"/></g></svg>
+  <div class="excl wipe"><p>contenus exclusifs</p></div>
+  <div class="foot"><p>HEXAGOAL TV</p><p>08</p></div>
+</section>
+
+<!-- ============ 9 · CIBLES ============ -->
+<section class="slide s9" data-name="Cibles">
+  <img class="bg" src="assets/img/ol_nantes_2019.jpg" alt="">
+  <div class="shade"></div>
+  <div class="bug"><div class="mark"><img src="assets/img/logo_mark.png" alt=""></div><p class="lab">NOS CIBLES</p></div>
+  <h2 class="title rise">Deux publics, une même attente</h2>
+  <div class="card prio rise d1" style="left:128px"><p class="eyebrow">CIBLE PRIORITAIRE</p><h3 class="who">Supporters de foot français</h3><p class="age">20 à 35 ans</p>
+    <p class="tx">Ils suivent régulièrement les championnats et consomment des contenus sportifs sur Internet et les réseaux sociaux.</p>
+    <p class="tx">À la recherche d’un abonnement abordable pour suivre le championnat français malgré un budget limité.</p></div>
+  <div class="card rise d2" style="left:980px"><p class="eyebrow">CIBLE COMPLÉMENTAIRE</p><h3 class="who">Étudiants</h3><p class="age">18 à 25 ans</p>
+    <p class="tx">Ils suivent régulièrement les championnats et consomment des contenus sportifs sur Internet et les réseaux sociaux.</p>
+    <p class="tx">À la recherche d’un abonnement abordable pour suivre le championnat français malgré un budget limité.</p></div>
+  <div class="strap wipe"><p>Un seul abonnement pour les trois championnats à un prix accessible.</p></div>
+  <div class="foot"><p>HEXAGOAL TV</p><p>09</p></div>
+</section>
+
+<!-- ============ 10 · OFFRES ============ -->
+<section class="slide s10 light" data-name="Nos offres">
+  <div class="bug"><div class="mark"><img src="assets/img/logo_mark.png" alt=""></div><p class="lab">NOS OFFRES</p></div>
+  <h2 class="title rise">Nos offres</h2>
+  <div class="tb rise d1" style="top:262px">
+    <div class="tr th"><p>FORMULE</p><p>ENGAGEMENT</p><p>DESCRIPTION</p><p>PRIX MENSUEL</p></div>
+    <div class="tr td"><p class="f">Avec engagement</p><p class="e">12 mois</p><p class="de">Accès aux trois championnats avec engagement de 12 mois</p><div class="pr"><p>19,99 € · 3 écrans</p></div></div>
+    <div class="tr td"><p class="f">Sans engagement</p><p class="e">Aucun</p><p class="de">Accès aux trois championnats, résiliation libre</p><div class="pr"><p>24,99 € · 3 écrans</p></div></div>
+    <div class="tr td"><p class="f">Offre Étudiante</p><p class="e">Aucun</p><p class="de">Accès aux trois championnats pour les étudiants</p><div class="pr"><p>12,99 € · 2 écrans</p></div></div>
+    <div class="tr td"><p class="f">Offre Fidélité</p><p class="e">1 an payé</p><p class="de">Tarif réduit pour les abonnés qui renouvellent après une première année payée</p><div class="pr"><p>16,99 € · 3 écrans</p></div></div>
+  </div>
+  <div class="lbl2 rise d2"><i></i><p>COMPARATIF DU MARCHÉ</p></div>
+  <div class="tb mk rise d3" style="top:656px">
+    <div class="tr th"><p>FORMULE</p><p>ENGAGEMENT</p><p>DESCRIPTION</p><p>PRIX MENSUEL</p></div>
+    <div class="tr td"><p class="f">Pass Ligue 1</p><p class="e">12 mois</p><p class="de">—</p><p class="pm">19,99 € · 2 écrans</p></div>
+    <div class="tr td"><p class="f">Pass mensuel</p><p class="e">Aucun</p><p class="de">—</p><p class="pm">24,99 € · 2 écrans</p></div>
+    <div class="tr td"><p class="f">Pass moins de 26 ans</p><p class="e">Aucun</p><p class="de">—</p><p class="pm">11,99 € · 1 écran</p></div>
+    <div class="tr td"><p class="f">Pass Mobile</p><p class="e">Aucun</p><p class="de">—</p><p class="pm">19,99 € · 1 écran</p></div>
+    <div class="tr td"><p class="f">Pass Direct 1 an</p><p class="e">12 mois</p><p class="de">—</p><p class="pm">199 € · 2 écrans</p></div>
+  </div>
+  <div class="foot"><p>HEXAGOAL TV</p><p>10</p></div>
+</section>
+
+<!-- ============ 11 · CONTENUS ============ -->
+<section class="slide s11" data-name="Nos contenus">
+  <img class="photo" src="assets/img/fumi_boulogne.jpg" alt="">
+  <div class="ph-shade"></div>
+  <div class="bug"><div class="mark"><img src="assets/img/logo_mark.png" alt=""></div><p class="lab">NOS CONTENUS</p></div>
+  <h2 class="title rise">Nos contenus</h2>
+  <div class="col rise d1" style="left:128px"><div class="rule"></div><h3 class="h-col">Contenu nouveau</h3>
+    <ul class="list chrome"><li>Intégration de la Ligue 2</li><li>Inside des clubs : avant match, vie de l’équipe, vestiaires, entraînement, vie de groupe</li><li>Émissions exclusives : Terre de foot, La Tribune (les supporters et leur vie)</li><li>Contenus YouTube, TikTok, Instagram</li></ul></div>
+  <div class="col rise d2" style="left:700px"><div class="rule"></div><h3 class="h-col">Contenu nouveau (suite)</h3>
+    <ul class="list chrome"><li>Documentaire sur la saison, exclusif à Hexagoal TV (comme Drive to Survive)</li><li>Matchs légendaires de Ligue 1</li><li>Une série par club en fin de saison</li><li>Micro sur un membre du staff</li><li>Paris sportifs</li></ul></div>
+  <div class="col dj rise d3" style="left:1272px"><div class="rule"></div><h3 class="h-col">Déjà dans notre offre</h3>
+    <ul class="list"><li>Intégralité des matchs de Ligue 1 et de Ligue 3</li><li>Résumé de tous les matchs</li><li>Replay</li><li>Micro à l’échauffement</li><li>Compilations et tops : buts, dribbles, passes, arrêts</li></ul></div>
+  <div class="sched rise d4"><p class="eyebrow">ÉMISSION D’AVANT-MATCH</p>
+    <div class="slots">
+      <div class="slot"><svg width="22" height="26" viewBox="0 0 22 26" aria-hidden="true"><path d="M0 0L22 13 0 26z" fill="#DBF71E"/></svg><p>Dimanche soir en prime time</p></div>
+      <div class="slot"><svg width="22" height="26" viewBox="0 0 22 26" aria-hidden="true"><path d="M0 0L22 13 0 26z" fill="#DBF71E"/></svg><p>Samedi soir</p></div>
+      <div class="slot"><svg width="22" height="26" viewBox="0 0 22 26" aria-hidden="true"><path d="M0 0L22 13 0 26z" fill="#DBF71E"/></svg><p>Avant les multi-Ligue 1</p></div>
+      <div class="slot"><svg width="22" height="26" viewBox="0 0 22 26" aria-hidden="true"><path d="M0 0L22 13 0 26z" fill="#DBF71E"/></svg><p>Avant les multi-Ligue 3</p></div>
+    </div></div>
+  <div class="foot"><p>HEXAGOAL TV</p><p>11</p></div>
+</section>
+
+<!-- ============ 12 · FINANCE ============ -->
+<section class="slide s12 light" data-name="Finance">
+  <div class="bug"><div class="mark"><img src="assets/img/logo_mark.png" alt=""></div><p class="lab">FINANCE</p></div>
+  <h2 class="title rise">Où va l’argent, dʼoù il vient</h2>
+  <div class="col rise d1" style="left:128px"><div class="hd"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 20h22M22 10l10 10-10 10" fill="none" stroke="#08090B" stroke-width="5"/></svg><h3>Nos investissements</h3></div>
+    <div class="it"><i></i><p>Droits TV (Ligue 1, Ligue 2, Ligue 3)</p></div>
+    <div class="it"><i></i><p>Production (matériel audiovisuel, équipes techniques)</p></div>
+    <div class="it"><i></i><p>Technologie (plateforme de streaming, application)</p></div>
+    <div class="it"><i></i><p>Communication (publicité, recrutement d’abonnés)</p></div>
+    <div class="it"><i></i><p>Personnel (journalistes, techniciens, commerciaux)</p></div></div>
+  <div class="col rev rise d2" style="left:992px"><div class="hd"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M32 20H10M18 10L8 20l10 10" fill="none" stroke="#4F5C00" stroke-width="5"/></svg><h3>Nos revenus</h3></div>
+    <div class="it"><i></i><p>Abonnements mensuels</p></div>
+    <div class="it"><i></i><p>Publicité et sponsoring</p></div>
+    <div class="it"><i></i><p>Partenariats avec des opérateurs et des marques</p></div></div>
+  <div class="scen rise d3"><p class="eyebrow">SCÉNARIOS D’ABONNÉS</p><p class="sb">À 18 € par abonné et par mois, chiffre d’affaires théorique avant coûts</p>
+    <div class="grp" style="left:44px"><div class="v"><p class="n">100 000</p><p class="l">Abonnés</p></div>
+      <svg width="60" height="40" viewBox="0 0 60 40" aria-hidden="true"><path d="M4 20h44M38 8l12 12-12 12" fill="none" stroke="#DBF71E" stroke-width="4"/></svg>
+      <div class="v m"><p class="n">21,6 m€</p><p class="l">Par mois</p></div></div>
+    <div class="grp" style="left:860px"><div class="v"><p class="n">1 000 000</p><p class="l">Abonnés</p></div>
+      <svg width="60" height="40" viewBox="0 0 60 40" aria-hidden="true"><path d="M4 20h44M38 8l12 12-12 12" fill="none" stroke="#DBF71E" stroke-width="4"/></svg>
+      <div class="v m"><p class="n">216 m€</p><p class="l">Par an</p></div></div>
+  </div>
+  <p class="note">À vérifier : les unités de ces scénarios (par mois / par an) sont à confirmer avant la soutenance.</p>
+  <div class="foot"><p>HEXAGOAL TV</p><p>12</p></div>
+</section>
+
+<!-- ============ 13 · CANAL+ ============ -->
+<section class="slide s13" data-name="Hexagoal tv X Canal +">
+  <div class="halo"></div>
+  <div class="hexgrid"></div>
+  <h2 class="rise">Hexagoal tv <span>X</span> Canal +</h2>
+  <p class="txt rise d2">-portail hexagonal tv directement dans canal +<br>partenariat pour regrouper le football europée et francais</p>
+  <img class="poster rise d1" src="assets/img/poster_canal.jpg" alt="Affiche Hexagoal TV × Canal+">
+  <div class="foot"><p>HEXAGOAL TV</p><p>13</p></div>
+</section>
+
+<!-- ============ 14 · COMMUNICATION ============ -->
+<section class="slide s14 wall" data-name="Notre communication">
+  <div class="floor"></div>
+  <div class="bug"><div class="mark"><img src="assets/img/logo_mark.png" alt=""></div><p class="lab">COMMUNICATION</p></div>
+  <h2 class="title rise">Notre communication</h2>
+  <div class="labs rise d1"><i></i><p>NOS AFFICHES PUBLICITAIRES: Types ligue 1</p><p>SITE INTERNET</p></div>
+  <div class="poster-f rise d1" style="left:512px;top:280px;width:398px;height:708px"><img src="assets/img/poster_l1.jpg" alt="Affiche « L’ensemble du football français sur une seule chaîne »"></div>
+  <div class="poster-f rise d2" style="left:953px;top:280px;width:398px;height:708px"><img src="assets/img/poster_trophee.jpg" alt="Affiche « Opération : Trophée »"></div>
+  <div class="poster-f rise d3" style="left:1394px;top:280px;width:398px;height:708px"><img src="assets/img/poster_saison.jpg" alt="Affiche « Le temps d’une saison. »"></div>
+  <div class="foot"><p>HEXAGOAL TV</p><p>14</p></div>
+</section>
+
+<!-- ============ 15 · AFFICHES DES RENCONTRES ============ -->
+<section class="slide s15 wall" data-name="Affiches des rencontres">
+  <div class="floor"></div>
+  <div class="bug"><div class="mark"><img src="assets/img/logo_mark.png" alt=""></div><p class="lab">COMMUNICATION</p></div>
+  <h2 class="title rise">Nos affiches types des rencontres</h2>
+  <div class="poster-f rise d1" style="left:318px;top:300px;width:388px;height:690px"><img src="assets/img/poster_ol.jpg" alt="Affiche OL – Noël à l’Olympico"></div>
+  <div class="poster-f rise d2" style="left:766px;top:262px;width:388px;height:690px"><img src="assets/img/poster_derby.jpg" alt="Affiche Derby lorrain Metz – Nancy"></div>
+  <div class="poster-f rise d3" style="left:1214px;top:300px;width:388px;height:690px"><img src="assets/img/poster_console.jpg" alt="Affiche Monaco – PSG, univers console"></div>
+  <div class="foot"><p>HEXAGOAL TV</p><p>15</p></div>
+</section>
+
+<!-- ============ 16 · CRÉDITS (annexe) ============ -->
+<section class="slide s16" data-name="Crédits photographiques">
+  <div class="bug"><div class="mark"><img src="assets/img/logo_mark.png" alt=""></div><p class="lab">ANNEXE</p></div>
+  <h2 class="title" style="font-size:80px">Crédits photographiques</h2>
+  <p class="sub">Photographies issues de Wikimedia Commons, utilisées selon leurs licences libres.</p>
+  <div class="cr">
+    <div><p class="a">Stade des Lumières, OL – PSG (2016) · couverture</p><p class="b">AsGunReview · CC BY-SA 4.0</p></div>
+    <div><p class="a">Tifo du Virage Nord, OM – Le Mans (2006) · p. 2</p><p class="b">fredglls (Flickr) · CC BY-SA 2.0</p></div>
+    <div><p class="a">Caméra de télévision en bord de terrain · p. 3</p><p class="b">Jdmunacr (Jose David Murillo) · CC BY-SA 4.0</p></div>
+    <div><p class="a">Ultras du PSG au Parc des Princes (2019) · p. 5</p><p class="b">Vincenzo.togni · CC BY-SA 4.0</p></div>
+    <div><p class="a">Projecteur de stade · p. 6</p><p class="b">Leon Brooks · domaine public</p></div>
+    <div><p class="a">Ballon sur la pelouse · p. 8</p><p class="b">Peter Glaser (Unsplash) · CC0</p></div>
+    <div><p class="a">OL – FC Nantes, Groupama Stadium (2019) · p. 9</p><p class="b">Chabe01 · CC BY-SA 4.0</p></div>
+    <div><p class="a">Fumigènes à Boulogne, PSG – Nice · p. 11</p><p class="b">psgmag (Flickr) · CC BY 1.0</p></div>
+  </div>
+  <div class="foot"><p>HEXAGOAL TV</p><p>16</p></div>
+</section>
+
+</div></div>
+
+<div id="grid" aria-label="Vue d’ensemble des diapositives"></div>
+<div id="ui"><div id="bar"></div></div>
+<div id="hud">
+  <button id="prev" type="button" aria-label="Diapositive précédente">←</button>
+  <span id="count">1 / 16</span>
+  <button id="next" type="button" aria-label="Diapositive suivante">→</button>
+  <button id="ov" type="button">GRILLE</button>
+  <button id="fs" type="button">PLEIN ÉCRAN</button>
+</div>
+
+<script>
+(function(){
+  const q=new URLSearchParams(location.search);
+  const mode=q.get('mode');
+  const slides=[...document.querySelectorAll('#stage > .slide')];
+  const N=slides.length;
+  if(mode){document.body.classList.add('print'); if(mode==='bg')document.body.classList.add('notext'); return;}
+  const stage=document.getElementById('stage');
+  let cur=0;
+  function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform='scale('+s+')';}
+  addEventListener('resize',fit);fit();
+  function go(i,push){
+    i=Math.max(0,Math.min(N-1,i));
+    slides[cur].classList.remove('active');cur=i;
+    const el=slides[cur];el.classList.remove('active');void el.offsetWidth;el.classList.add('active');
+    document.getElementById('bar').style.width=((cur+1)/N*100)+'%';
+    document.getElementById('count').textContent=(cur+1)+' / '+N;
+    if(push!==false){try{history.replaceState(null,'','#slide-'+(cur+1));}catch(e){location.hash='slide-'+(cur+1);}}
+  }
+  function fromHash(){const m=/slide-(\d+)/.exec(location.hash);return m?parseInt(m[1],10)-1:0;}
+  addEventListener('hashchange',()=>go(fromHash(),false));
+  addEventListener('keydown',e=>{
+    if(e.target.closest&&e.target.closest('button')&&(e.key===' '||e.key==='Enter'))return;
+    if(['ArrowRight','PageDown',' ','ArrowDown'].includes(e.key)){e.preventDefault();go(cur+1);}
+    else if(['ArrowLeft','PageUp','ArrowUp'].includes(e.key)){e.preventDefault();go(cur-1);}
+    else if(e.key==='Home')go(0);else if(e.key==='End')go(N-1);
+    else if(e.key==='g'||e.key==='G')toggleGrid();
+    else if(e.key==='f'||e.key==='F')full();
+    else if(e.key==='Escape'&&document.body.classList.contains('overview'))toggleGrid();
+  });
+  document.getElementById('viewport').addEventListener('click',e=>{go(e.clientX>innerWidth/3?cur+1:cur-1);});
+  let tx=null;
+  addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+  addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>40)go(cur+(d<0?1:-1));tx=null;});
+  document.getElementById('prev').onclick=()=>go(cur-1);
+  document.getElementById('next').onclick=()=>go(cur+1);
+  document.getElementById('ov').onclick=toggleGrid;
+  document.getElementById('fs').onclick=full;
+  function full(){const d=document.documentElement;try{if(document.fullscreenElement)document.exitFullscreen();else if(d.requestFullscreen)d.requestFullscreen().catch(()=>{});}catch(e){}}
+  const grid=document.getElementById('grid');let built=false;
+  function toggleGrid(){
+    if(!built){built=true;slides.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Aller à la diapositive '+(i+1));
+      const m=document.createElement('div');m.className='mini';const c=s.cloneNode(true);c.classList.remove('active');m.appendChild(c);b.appendChild(m);
+      const t=document.createElement('span');t.textContent=String(i+1).padStart(2,'0')+' · '+(s.dataset.name||'');b.appendChild(t);
+      b.onclick=()=>{toggleGrid();go(i);};grid.appendChild(b);});
+      new ResizeObserver(()=>grid.querySelectorAll('.mini').forEach(m=>{m.style.transform='scale('+(m.parentElement.clientWidth/1920)+')';})).observe(grid);}
+    document.body.classList.toggle('overview');
+    if(document.body.classList.contains('overview'))grid.querySelectorAll('.mini').forEach(m=>{m.style.transform='scale('+(m.parentElement.clientWidth/1920)+')';});
+  }
+  go(fromHash(),false);
+})();
+</script>
