@@ -352,7 +352,7 @@ def build_ribbons(layout, M, col):
                     h0, h1 = f["floor"] - tier["fasciaDepth"] + 0.15, f["floor"] - 0.12
                     c = [rs.P(p, a, v, h0), rs.P(p, b, v, h0), rs.P(p, b, v, h1), rs.P(p, a, v, h1)]
                     vs = [mb.bm.verts.new(x) for x in c]
-                    u0, u1 = (acc + a * L) / 30, (acc + b * L) / 30
+                    u0, u1 = -(acc + a * L) / 30, -(acc + b * L) / 30  # lisible depuis le terrain et la tribune opposée
                     mb.face(vs, mat, [(u0, 0), (u1, 0), (u1, 1), (u0, 1)])
                 acc += L
             mb.build(f"Ruban_{t['id']}_{tier['index']}", col)

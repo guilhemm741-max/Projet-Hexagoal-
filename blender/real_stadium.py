@@ -744,9 +744,11 @@ def build_field(layout, M, col, root, render):
         sgn = 1 if zs > 0 else -1
         x = tn.get("x", 0)
         zf = zs
-        ln = tn.get("length", 4.0)
-        tb.box(wb(x, 1.05, zf - sgn * ln / 2), (tn.get("width", 3.2), 2.1, ln), M.color("Tunnel", tn.get("color", "#d0d0d0"), 0.4, 0.2))
-        tb.box(wb(x, 0.95, zf - sgn * (ln + 0.01)), (tn.get("width", 3.2) - 0.5, 1.9, 0.05), M.vom)
+        # tunnel télescopique bas et sombre, accolé au pied de la tribune
+        ln = tn.get("length", 3.0)
+        tcol = M.color("Tunnel", (layout.get("clubColors") or ["#20242a"])[0], 0.5, 0.1)
+        tb.box(wb(x, 1.0, zf - sgn * ln / 2), (tn.get("width", 3.0), 2.0, ln), tcol)
+        tb.box(wb(x, 0.95, zf - sgn * (ln + 0.01)), (tn.get("width", 3.0) - 0.5, 1.8, 0.05), M.vom)
         tb.build("Tunnel", col, root, {"kind": "tunnel"})
     # Panneaux LED périphériques
     if layout.get("boards", True):

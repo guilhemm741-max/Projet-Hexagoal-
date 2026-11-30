@@ -5,3 +5,5 @@ build/
 .DS_Store
 renders/*.png
 __pycache__/
+renders/**/*.png
+renders/**/*.json
