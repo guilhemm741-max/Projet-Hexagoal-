@@ -1,0 +1,19 @@
+{
+  "id": "gabarit-b",
+  "name": "Gabarit B — stade compact",
+  "pitch": { "length": 100, "width": 64, "runoff": { "ends": 6, "sides": 5 } },
+  "defaults": {
+    "tier": { "tread": 0.8, "cValue": 0.1, "aisleWidth": 1.1, "seatWidth": 0.48, "rowLabels": "numbers" }
+  },
+  "boards": true,
+  "tribunes": [
+    { "id": "P", "name": "Tribune Principale", "side": "south", "length": 80, "color": "#0a7a3d",
+      "tiers": [ { "rows": 16, "blocks": 5, "blockPrefix": "P", "firstRowHeight": 1.4, "boxes": true } ],
+      "roof": { "frontV": -1.0, "rise": 1.5, "clearance": 3.2, "columnSpacing": 16 } },
+    { "id": "L", "name": "Tribune Latérale", "side": "north", "length": 80, "color": "#0a7a3d",
+      "tiers": [ { "rows": 12, "blocks": 5, "blockPrefix": "L", "firstRowHeight": 1.2 } ],
+      "roof": { "frontV": 1.0, "rise": 1.0, "clearance": 3.0, "columnSpacing": 13.3, "frontColumns": true } },
+    { "id": "V", "name": "Tribune Visiteurs", "side": "west", "length": 44, "color": "#e0b100",
+      "tiers": [ { "rows": 10, "blocks": 3, "blockPrefix": "V", "firstRowHeight": 1.0 } ] }
+  ]
+}

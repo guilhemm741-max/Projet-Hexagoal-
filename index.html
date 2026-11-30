@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hexagoal — Vue depuis ma place</title>
+  </head>
+  <body>
+    <div id="app">
+      <div id="viewport" aria-label="Stade en 3D"></div>
+      <div id="loading" role="status">Chargement…</div>
+
+      <aside class="panel" aria-label="Choix de la place">
+        <header>
+          <h1>Vue depuis ma place</h1>
+          <p id="stadium-count" class="muted"></p>
+        </header>
+
+        <label>Stade
+          <select id="sel-stadium"></select>
+        </label>
+        <div class="grid2">
+          <label>Tribune <select id="sel-tribune" disabled></select></label>
+          <label>Bloc <select id="sel-block" disabled></select></label>
+          <label>Rang <select id="sel-row" disabled></select></label>
+          <label>Place <select id="sel-seat" disabled></select></label>
+        </div>
+
+        <section id="seat-info" aria-live="polite"></section>
+        <section id="seat-analysis" aria-live="polite"></section>
+
+        <div id="seat-tools" hidden>
+          <div class="nav-pad" role="group" aria-label="Changer de place">
+            <button data-nav="front" title="Rang de devant (↑)">▲ Rang devant</button>
+            <button data-nav="left" title="Place à gauche (←)">◀ Gauche</button>
+            <button data-nav="right" title="Place à droite (→)">Droite ▶</button>
+            <button data-nav="back" title="Rang de derrière (↓)">▼ Rang derrière</button>
+          </div>
+          <label class="range">Zoom (champ de vision) <span id="fov-value">60°</span>
+            <input id="rng-fov" type="range" min="15" max="85" value="60" />
+          </label>
+          <div class="row-buttons">
+            <button id="btn-view" class="primary">Revoir depuis la place</button>
+            <button id="btn-reset-look">Recentrer le regard</button>
+          </div>
+        </div>
+
+        <label class="check"><input id="chk-crowd" type="checkbox" /> Simuler le public (gêne visuelle)</label>
+        <button id="btn-overview" class="wide">Vue générale du stade (Échap)</button>
+
+        <p class="help muted">
+          Vue générale : glisser pour tourner, molette pour zoomer, clic droit pour se déplacer.
+          Cliquez une tribune puis un siège.<br />
+          Depuis une place : glisser pour tourner la tête, molette pour les jumelles, flèches pour changer de place.
+        </p>
+      </aside>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

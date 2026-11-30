@@ -1,0 +1,61 @@
+{
+  "id": "gabarit-a",
+  "name": "Gabarit A — stade 2 niveaux",
+  "pitch": { "length": 105, "width": 68, "runoff": { "ends": 8, "sides": 7 } },
+  "defaults": {
+    "tier": { "tread": 0.8, "cValue": 0.09, "aisleWidth": 1.2, "seatWidth": 0.5, "rowLabels": "letters" }
+  },
+  "tribunes": [
+    {
+      "id": "S",
+      "name": "Tribune Sud (Présidentielle)",
+      "side": "south",
+      "length": 100,
+      "color": "#1d4ea8",
+      "tiers": [
+        { "name": "Niveau bas", "rows": 20, "blocks": 6, "blockPrefix": "S", "firstRowHeight": 1.1, "boxes": true,
+          "vomitory": { "fromRow": 9, "rows": 3, "width": 2.4, "everyBlocks": 1 } },
+        { "name": "Niveau haut", "rows": 16, "blocks": 6, "blockPrefix": "S", "blockOffset": 10, "tread": 0.85,
+          "overhang": 5.5, "clearance": 4.2, "rowLabels": "numbers", "maxRakeDeg": 34 }
+      ],
+      "roof": { "frontV": -1.5, "rise": 2.0, "clearance": 4.0, "columnSpacing": 16.6 }
+    },
+    {
+      "id": "N",
+      "name": "Tribune Nord",
+      "side": "north",
+      "length": 100,
+      "color": "#c8102e",
+      "tiers": [
+        { "name": "Niveau bas", "rows": 20, "blocks": 6, "blockPrefix": "N", "firstRowHeight": 1.1,
+          "vomitory": { "fromRow": 9, "rows": 3, "width": 2.4, "everyBlocks": 2 } },
+        { "name": "Niveau haut", "rows": 14, "blocks": 6, "blockPrefix": "N", "blockOffset": 10, "tread": 0.85,
+          "overhang": 4, "clearance": 4.2, "rowLabels": "numbers" }
+      ],
+      "roof": { "frontV": 2.0, "rise": 1.5, "clearance": 3.5, "columnSpacing": 20, "frontColumns": true }
+    },
+    {
+      "id": "E",
+      "name": "Tribune Est (Virage)",
+      "side": "east",
+      "length": 64,
+      "color": "#f2f2f2",
+      "tiers": [
+        { "name": "Virage", "rows": 24, "blocks": 4, "blockPrefix": "E", "firstRowHeight": 1.0,
+          "vomitory": { "fromRow": 10, "rows": 3, "width": 2.4, "everyBlocks": 1 } }
+      ],
+      "roof": { "frontV": 3.0, "rise": 1.0, "clearance": 3.5, "columnSpacing": 16 }
+    },
+    {
+      "id": "O",
+      "name": "Tribune Ouest (Virage)",
+      "side": "west",
+      "length": 64,
+      "color": "#f2f2f2",
+      "tiers": [
+        { "name": "Virage", "rows": 24, "blocks": 4, "blockPrefix": "O", "firstRowHeight": 1.0,
+          "vomitory": { "fromRow": 10, "rows": 3, "width": 2.4, "everyBlocks": 1 } }
+      ]
+    }
+  ]
+}

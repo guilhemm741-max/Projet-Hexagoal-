@@ -1,0 +1,21 @@
+{
+  "name": "hexagoal-stadium-3d",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Visualisation 3D interactive des stades : vue réelle depuis chaque place.",
+  "scripts": {
+    "dev": "vite",
+    "build:data": "node scripts/build-layout.mjs",
+    "build": "npm run build:data && vite build",
+    "preview": "vite preview",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "vite": "8.4.0",
+    "vitest": "5.1.2"
+  }
+}

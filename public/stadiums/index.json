@@ -1,0 +1,18 @@
+{
+  "stadiums": [
+    {
+      "id": "gabarit-a",
+      "name": "Gabarit A — stade 2 niveaux (modèle de remplacement)",
+      "config": "stadiums/gabarit-a/stadium.config.json",
+      "layout": "stadiums/gabarit-a/layout.json",
+      "model": "stadiums/gabarit-a/model.glb"
+    },
+    {
+      "id": "gabarit-b",
+      "name": "Gabarit B — stade compact (modèle de remplacement)",
+      "config": "stadiums/gabarit-b/stadium.config.json",
+      "layout": "stadiums/gabarit-b/layout.json",
+      "model": "stadiums/gabarit-b/model.glb"
+    }
+  ]
+}
