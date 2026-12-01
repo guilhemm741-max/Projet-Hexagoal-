@@ -60,7 +60,36 @@ def piece_steps(p):
     return [i / n for i in range(n + 1)]
 
 
+ROOF_WARP = None  # (roof, bv) : pendant la construction d'un toit à ouverture ovale, v est recalé sur l'ellipse
+
+
+def opening_v(op, p, t):
+    """Distance v (le long de la normale du contour) jusqu'à l'ouverture super-elliptique du toit."""
+    (x0, z0), _ = piece_at(p, t, 0.0)
+    (x1, z1), _ = piece_at(p, t, 1.0)
+    nx, nz = x1 - x0, z1 - z0
+    a, b = op["semi"]
+    e = op.get("exp", 2.0)
+    f = lambda s_: (abs(x0 + s_ * nx) / a) ** e + (abs(z0 + s_ * nz) / b) ** e - 1
+    lo, hi = -60.0, 60.0
+    if f(lo) > 0:
+        return lo
+    for _ in range(40):
+        m = (lo + hi) / 2
+        if f(m) < 0:
+            lo = m
+        else:
+            hi = m
+    return (lo + hi) / 2
+
+
 def P(p, t, v, h):
+    if ROOF_WARP is not None:
+        roof, bv = ROOF_WARP
+        fv0 = roof["frontV"]
+        if v < bv:
+            ve = opening_v(roof["opening"], p, t)
+            v = ve + (v - fv0) * (bv - ve) / ((bv - fv0) or 1) if v >= fv0 else ve + (v - fv0)
     (x, z), _ = piece_at(p, t, v)
     return wb(x, h, z)
 
@@ -802,6 +831,9 @@ def build_stand(t, M, col, root):
     roof = t.get("roof")
     fac = t.get("facade", {})
     if roof:
+        global ROOF_WARP
+        if roof.get("opening"):
+            ROOF_WARP = (roof, roof["backV"])
         rb = MB()
         und = roof.get("undulation") or roof.get("ring")
         hfun = roof_hfun(roof)
@@ -841,6 +873,7 @@ def build_stand(t, M, col, root):
                         h = (Hr(pi_, ta, v) + Hr(pi_, tb_, v)) / 2
                         rb.box_local(p, ta, tb_, v - 0.12, v + 0.12, h - 0.35, h, rib_m)
         rb.build(f"Toit_{t['id']}", tc, trib, {**props, "kind": "roof"})
+        ROOF_WARP = None
         cb = MB()
         for c in roof["columns"]:
             p = pieces[c["piece"]]
