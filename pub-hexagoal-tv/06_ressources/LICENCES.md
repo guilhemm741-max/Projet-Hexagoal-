@@ -13,6 +13,8 @@
 | three.js | `node_modules/three` | npm | MIT |
 | Musique (v2), clameur de stade, voix | `audio_genere/` | Générées avec ElevenLabs (text-to-sound et synthèse vocale `eleven_v3`, voix prédéfinies « Charlie » et « Brian »), compte du client en **offre gratuite** | Usage **non commercial uniquement**, avec mention d'ElevenLabs. Convient au projet fictif ; une diffusion réelle exige une offre payante (ou un comédien et une musique sous licence). Aucune voix réelle n'est imitée. |
 | Son du film B | `musique/film_B_son_tiktok.wav` (non versionné) | Extrait du TikTok indiqué par le client (@dk.xyz) ; morceau : « GONE, GONE / THANK YOU », Tyler, The Creator | **Titre commercial** : utilisable pour un projet fictif, licence nécessaire pour toute publication |
+| Logos Ligue 1, Ligue 2 BKT, Ligue 3 | `logos_ligues/`, `verre/sdf_logos.png` | Fichiers fournis par le client ; tracé repris tel quel pour le moulage en verre (`verre/generer_sdf_logos.py`) | **Marques de la LFP et de la FFF** : accord nécessaire pour toute publication. Fichiers basse définition (environ 170 px pour la Ligue 1 et la Ligue 2) : des versions vectorielles donneraient des bords plus nets. |
+| Appareils 3D du film B (téléphone, ordinateur, téléviseur) | `07_production/moteur/filmB.js` | **Dessins originaux**, sans marque ni modèle existant | Propriété du projet |
 | Mots en verre du film B | `verre/sdf_mots.png`, `verre/generer_sdf.py` | Générés à partir de la police Archivo (OFL) | Propriété du projet |
 | Bruitages synchronisés, signature sonore | `07_production/audio/synth.py`, `mix.py` | **Création originale**, synthèse procédurale (numpy/scipy), aucun échantillon | Propriété du projet |
 

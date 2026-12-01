@@ -1,7 +1,7 @@
 
-== HEXAGOAL_TV_B_Verre-liquide_35s_WEB.mp4
-  conteneur mov · 60.4 Mo · 34.640 s · 14.0 Mb/s
-  vidéo h264 High · 1920x1080 · 25/1 i/s · yuv420p · 866 images · progressive · primaires bt709
+== HEXAGOAL_TV_B_Verre-liquide_41s_WEB.mp4
+  conteneur mov · 74.5 Mo · 40.920 s · 14.6 Mb/s
+  vidéo h264 High · 1920x1080 · 25/1 i/s · yuv420p · 1023 images · progressive · primaires bt709
   audio aac · 48000 Hz · 2 canaux
-  loudness intégré -16.0 LUFS · LRA 4.2 LU · pic vrai -6.9 dBTP
-  noirs ≥ 0,2 s : aucun · gels ≥ 1 s : aucun · luma max 248
+  loudness intégré -16.0 LUFS · LRA 4.1 LU · pic vrai -7.1 dBTP
+  noirs ≥ 0,2 s : aucun · gels ≥ 1 s : aucun · luma max 243

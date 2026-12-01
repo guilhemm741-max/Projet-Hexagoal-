@@ -96,8 +96,8 @@ def film_A_long():
 
 def film_B():
     """Film B « Verre liquide » : le son fourni par le client (TikTok, « GONE, GONE / THANK YOU »), pris depuis le début,
-    sans rien ajouter. Un seul tempo : 152,66 BPM, premier temps à 0,05 s ; le film dure 88 temps."""
-    D = round((0.05 + 88 * 60 / 152.66) * 25) / 25; mu, fx, vo = Bus(D), Bus(D), Bus(D)
+    sans rien ajouter. Un seul tempo : 152,66 BPM, premier temps à 0,05 s ; le film dure 104 temps."""
+    D = round((0.05 + 104 * 60 / 152.66) * 25) / 25; mu, fx, vo = Bus(D), Bus(D), Bus(D)
     raw = subprocess.run(['ffmpeg', '-v', 'error', '-t', f'{D + 0.2:.3f}', '-i', os.path.join(G, '../musique/film_B_son_tiktok.wav'), '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True).stdout
     m = np.frombuffer(raw, np.float32).reshape(-1, 2).astype(np.float64)[: n_(D)]; m /= np.abs(m).max()
     g = np.interp(np.arange(len(m)) / SR, [0, 0.03, D - 1.6, D], [0, 1, 1, 0]) ** 1.5; mu.add(m * g[:, None], 0, 0.9)
