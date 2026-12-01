@@ -53,10 +53,13 @@ def piece_len(p, v=0.0):
     return abs(math.radians(p["to"] - p["from"])) * max(0.0, p["r"] + v)
 
 
-def piece_steps(p):
+def piece_steps(p, fine=False):
     if p["type"] == "line":
-        return [0.0, 1.0]
-    n = max(2, int(abs(p["to"] - p["from"]) / 4) + 1)
+        if not fine:
+            return [0.0, 1.0]
+        n = max(2, int(piece_len(p) / 2.0))
+        return [i / n for i in range(n + 1)]
+    n = max(2, int(abs(p["to"] - p["from"]) / (1.0 if fine else 4)) + 1)
     return [i / n for i in range(n + 1)]
 
 
@@ -162,7 +165,7 @@ class MB:
         acc = 0.0
         for p in pieces:
             secs = []
-            for t in piece_steps(p):
+            for t in piece_steps(p, fine=hfun is not None or ROOF_WARP is not None):
                 s = (acc + piece_len(p) * t) / total
                 secs.append([self.bm.verts.new(P(p, t, v, h + (hfun(s, v, p, t) if hfun else 0))) for v, h in profile])
             acc += piece_len(p)
@@ -564,8 +567,13 @@ def ring_delta(roof, p, t, v):
     rg = roof.get("ring")
     if not rg:
         return 0.0
-    (x, z), _ = piece_at(p, t, 0.0)
     a, b = rg.get("semi", [65.5, 43.0])
+    if roof.get("opening"):
+        # angle pris sur le point réel de la rive (ellipse d'ouverture) : variation de hauteur régulière, sans cassure
+        (x, z), _ = piece_at(p, t, opening_v(roof["opening"], p, t))
+        a, b = roof["opening"]["semi"]
+    else:
+        (x, z), _ = piece_at(p, t, 0.0)
     phi = math.atan2(z / b, x / a)
     ws = abs(math.sin(phi)) ** rg.get("pow", 1.5)
 

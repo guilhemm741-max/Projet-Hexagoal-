@@ -145,12 +145,12 @@
         "thickness": 1.5,
         "fascia": 0.25,
         "color": "#f7f7f5",
-        "underside": "#c3c4bf",
+        "underside": "#b4b5b0",
         "translucent": false,
         "structure": {
-          "module": 6.5,
-          "depth": 2.2,
-          "color": "#8b8f93",
+          "module": 7.0,
+          "depth": 2.4,
+          "color": "#a2a5a8",
           "spotRows": [
             0,
             0.45
@@ -168,7 +168,7 @@
             0.5,
             0.8
           ],
-          "bar": 2.4,
+          "bar": 3.0,
           "spotSize": 1.3,
           "spotStrength": 80,
           "pattern": "diagrid",
@@ -178,7 +178,7 @@
           "edgeSpotDensity": 0.8,
           "primary": {
             "every": 3,
-            "radius": 0.32,
+            "radius": 0.38,
             "drop": 0.4
           }
         },
@@ -187,18 +187,18 @@
             65.5,
             43.0
           ],
-          "pow": 2.0,
+          "pow": 1.2,
           "front": {
             "side": [
-              58,
-              56
+              66,
+              63
             ],
-            "end": 42
+            "end": 36
           },
           "back": {
             "side": [
-              45,
-              43
+              47,
+              45
             ],
             "end": 40
           }
@@ -322,12 +322,12 @@
         "thickness": 1.5,
         "fascia": 0.25,
         "color": "#f7f7f5",
-        "underside": "#c3c4bf",
+        "underside": "#b4b5b0",
         "translucent": false,
         "structure": {
-          "module": 6.5,
-          "depth": 2.2,
-          "color": "#8b8f93",
+          "module": 7.0,
+          "depth": 2.4,
+          "color": "#a2a5a8",
           "spotRows": [
             0,
             0.45
@@ -345,7 +345,7 @@
             0.5,
             0.8
           ],
-          "bar": 2.4,
+          "bar": 3.0,
           "spotSize": 1.3,
           "spotStrength": 80,
           "pattern": "diagrid",
@@ -355,7 +355,7 @@
           "edgeSpotDensity": 0.8,
           "primary": {
             "every": 3,
-            "radius": 0.32,
+            "radius": 0.38,
             "drop": 0.4
           }
         },
@@ -364,18 +364,18 @@
             65.5,
             43.0
           ],
-          "pow": 2.0,
+          "pow": 1.2,
           "front": {
             "side": [
-              58,
-              56
+              66,
+              63
             ],
-            "end": 42
+            "end": 36
           },
           "back": {
             "side": [
-              45,
-              43
+              47,
+              45
             ],
             "end": 40
           }
@@ -499,12 +499,12 @@
         "thickness": 1.5,
         "fascia": 0.25,
         "color": "#f7f7f5",
-        "underside": "#c3c4bf",
+        "underside": "#b4b5b0",
         "translucent": false,
         "structure": {
-          "module": 6.5,
-          "depth": 2.2,
-          "color": "#8b8f93",
+          "module": 7.0,
+          "depth": 2.4,
+          "color": "#a2a5a8",
           "spotRows": [
             0,
             0.45
@@ -522,7 +522,7 @@
             0.5,
             0.8
           ],
-          "bar": 2.4,
+          "bar": 3.0,
           "spotSize": 1.3,
           "spotStrength": 80,
           "pattern": "diagrid",
@@ -532,7 +532,7 @@
           "edgeSpotDensity": 0.8,
           "primary": {
             "every": 3,
-            "radius": 0.32,
+            "radius": 0.38,
             "drop": 0.4
           }
         },
@@ -541,18 +541,18 @@
             65.5,
             43.0
           ],
-          "pow": 2.0,
+          "pow": 1.2,
           "front": {
             "side": [
-              58,
-              56
+              66,
+              63
             ],
-            "end": 42
+            "end": 36
           },
           "back": {
             "side": [
-              45,
-              43
+              47,
+              45
             ],
             "end": 40
           }
@@ -677,12 +677,12 @@
         "thickness": 1.5,
         "fascia": 0.25,
         "color": "#f7f7f5",
-        "underside": "#c3c4bf",
+        "underside": "#b4b5b0",
         "translucent": false,
         "structure": {
-          "module": 6.5,
-          "depth": 2.2,
-          "color": "#8b8f93",
+          "module": 7.0,
+          "depth": 2.4,
+          "color": "#a2a5a8",
           "spotRows": [
             0,
             0.45
@@ -700,7 +700,7 @@
             0.5,
             0.8
           ],
-          "bar": 2.4,
+          "bar": 3.0,
           "spotSize": 1.3,
           "spotStrength": 80,
           "pattern": "diagrid",
@@ -710,7 +710,7 @@
           "edgeSpotDensity": 0.8,
           "primary": {
             "every": 3,
-            "radius": 0.32,
+            "radius": 0.38,
             "drop": 0.4
           }
         },
@@ -719,18 +719,18 @@
             65.5,
             43.0
           ],
-          "pow": 2.0,
+          "pow": 1.2,
           "front": {
             "side": [
-              58,
-              56
+              66,
+              63
             ],
-            "end": 42
+            "end": 36
           },
           "back": {
             "side": [
-              45,
-              43
+              47,
+              45
             ],
             "end": 40
           }
