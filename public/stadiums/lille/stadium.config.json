@@ -106,7 +106,7 @@
     "type": "cantilever",
     "frontV": -3,
     "frontH": 35,
-    "backV": 46,
+    "backV": 50,
     "backH": 38,
     "thickness": 1.6,
     "fascia": 0.3,
@@ -142,10 +142,10 @@
     },
     "opening": {
      "semi": [
-      60,
-      40
+      56,
+      37.5
      ],
-     "exp": 8
+     "exp": 14
     },
     "skirt": true
    },
@@ -214,7 +214,7 @@
     "type": "cantilever",
     "frontV": -3,
     "frontH": 35,
-    "backV": 46,
+    "backV": 50,
     "backH": 38,
     "thickness": 1.6,
     "fascia": 0.3,
@@ -250,10 +250,10 @@
     },
     "opening": {
      "semi": [
-      60,
-      40
+      56,
+      37.5
      ],
-     "exp": 8
+     "exp": 14
     },
     "skirt": true
    },
@@ -319,7 +319,7 @@
     "type": "cantilever",
     "frontV": -3,
     "frontH": 35,
-    "backV": 46,
+    "backV": 50,
     "backH": 38,
     "thickness": 1.6,
     "fascia": 0.3,
@@ -355,10 +355,10 @@
     },
     "opening": {
      "semi": [
-      60,
-      40
+      56,
+      37.5
      ],
-     "exp": 8
+     "exp": 14
     },
     "skirt": true
    },
@@ -424,7 +424,7 @@
     "type": "cantilever",
     "frontV": -3,
     "frontH": 35,
-    "backV": 46,
+    "backV": 50,
     "backH": 38,
     "thickness": 1.6,
     "fascia": 0.3,
@@ -460,10 +460,10 @@
     },
     "opening": {
      "semi": [
-      60,
-      40
+      56,
+      37.5
      ],
-     "exp": 8
+     "exp": 14
     },
     "skirt": true
    },
