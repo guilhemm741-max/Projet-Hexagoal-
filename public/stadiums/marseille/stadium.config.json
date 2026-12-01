@@ -572,7 +572,7 @@
       "color": "#0e2a47"
     },
     "boardText": "OLYMPIQUE DE MARSEILLE",
-    "mowing": "check",
+    "mowing": "stripes",
     "boardTexts": [
       "OLYMPIQUE DE MARSEILLE",
       "DROIT AU BUT",
@@ -587,55 +587,13 @@
     ],
     "banners": false
   },
-  "screens": [
-    {
-      "x": 62,
-      "y": 21,
-      "z": 40,
-      "w": 5.0,
-      "h": 4.0,
-      "yaw": -122.8,
-      "text": "OM",
-      "color": "#f4f6f8",
-      "hang": 9
-    },
-    {
-      "x": -62,
-      "y": 21,
-      "z": 40,
-      "w": 5.0,
-      "h": 4.0,
-      "yaw": 122.8,
-      "text": "OM",
-      "color": "#f4f6f8",
-      "hang": 9
-    },
-    {
-      "x": 62,
-      "y": 21,
-      "z": -40,
-      "w": 5.0,
-      "h": 4.0,
-      "yaw": -57.2,
-      "text": "OM",
-      "color": "#f4f6f8",
-      "hang": 9
-    },
-    {
-      "x": -62,
-      "y": 21,
-      "z": -40,
-      "w": 5.0,
-      "h": 4.0,
-      "yaw": 57.2,
-      "text": "OM",
-      "color": "#f4f6f8",
-      "hang": 9
-    }
-  ],
+  "screens": [],
   "kit": {
     "home": "#f4f6f8",
     "alt": "#5bb4e5"
   },
-  "crowd": {}
+  "crowd": {
+    "jerseys": 0.8,
+    "flags": 0.07
+  }
 }

@@ -385,6 +385,7 @@ export function computeBowlLayout(cfg) {
     palette,
     clubColors: cfg.clubColors ?? null,
     kit: cfg.kit ?? null,
+    crowd: cfg.crowd ?? null,
     boards: cfg.boards ?? true,
     floodlights: cfg.floodlights ?? false,
     field: cfg.field ?? {},

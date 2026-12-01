@@ -250,11 +250,11 @@ def build_realistic_crowd(layout, col, lib_path, cam_seat=None, fill=0.95, seed=
                     if f"{t['id']}/{b['id']}/{r['label']}/{s['n']}" in keys:
                         cams.append((s["p"], s.get("y", 0)))
     pts, rots, var, scales = [], [], [], []
-    jersey_share = layout.get("crowd", {}).get("jerseys", 0.6)
+    jersey_share = (layout.get("crowd") or {}).get("jerseys", 0.6)
     flags = []
     for t in layout["tribunes"]:
         st_share = t.get("standing", 0.12)
-        flag_share = layout.get("crowd", {}).get("flags", 0.02 + 0.10 * st_share)
+        flag_share = (layout.get("crowd") or {}).get("flags", 0.02 + 0.10 * st_share)
         for b in t["blocks"]:
             for r in b["rows"]:
                 for s in r["seats"]:
