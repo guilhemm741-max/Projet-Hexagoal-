@@ -54,13 +54,23 @@
       "pieces": [
         {
           "piece": "corner:ne",
-          "from": 0.5
+          "from": 0.5,
+          "to": 0.55
+        },
+        {
+          "piece": "corner:ne",
+          "from": 0.55
         },
         {
           "piece": "north"
         },
         {
           "piece": "corner:nw",
+          "to": 0.45
+        },
+        {
+          "piece": "corner:nw",
+          "from": 0.45,
           "to": 0.5
         }
       ],
@@ -78,7 +88,12 @@
           },
           "boxes": {
             "height": 3.6
-          }
+          },
+          "pieces": [
+            1,
+            2,
+            3
+          ]
         },
         {
           "name": "Ganay milieu",
@@ -89,7 +104,12 @@
           "fasciaColor": "#eef0f2",
           "boxes": {
             "height": 3.4
-          }
+          },
+          "pieces": [
+            1,
+            2,
+            3
+          ]
         },
         {
           "name": "Ganay haut",
@@ -97,7 +117,12 @@
           "blockPrefix": "GH",
           "overhang": 5,
           "clearance": 5.5,
-          "fasciaColor": "#eef0f2"
+          "fasciaColor": "#eef0f2",
+          "pieces": [
+            1,
+            2,
+            3
+          ]
         }
       ],
       "seats": {
@@ -190,13 +215,23 @@
       "pieces": [
         {
           "piece": "corner:sw",
-          "from": 0.5
+          "from": 0.5,
+          "to": 0.55
+        },
+        {
+          "piece": "corner:sw",
+          "from": 0.55
         },
         {
           "piece": "south"
         },
         {
           "piece": "corner:se",
+          "to": 0.45
+        },
+        {
+          "piece": "corner:se",
+          "from": 0.45,
           "to": 0.5
         }
       ],
@@ -214,7 +249,12 @@
           },
           "boxes": {
             "height": 3.6
-          }
+          },
+          "pieces": [
+            1,
+            2,
+            3
+          ]
         },
         {
           "name": "Jean-Bouin milieu",
@@ -225,7 +265,12 @@
           "fasciaColor": "#eef0f2",
           "boxes": {
             "height": 3.4
-          }
+          },
+          "pieces": [
+            1,
+            2,
+            3
+          ]
         },
         {
           "name": "Jean-Bouin haut",
@@ -233,7 +278,12 @@
           "blockPrefix": "JH",
           "overhang": 5,
           "clearance": 5.5,
-          "fasciaColor": "#eef0f2"
+          "fasciaColor": "#eef0f2",
+          "pieces": [
+            1,
+            2,
+            3
+          ]
         }
       ],
       "seats": {
@@ -326,13 +376,23 @@
       "pieces": [
         {
           "piece": "corner:nw",
-          "from": 0.5
+          "from": 0.5,
+          "to": 0.55
+        },
+        {
+          "piece": "corner:nw",
+          "from": 0.55
         },
         {
           "piece": "west"
         },
         {
           "piece": "corner:sw",
+          "to": 0.45
+        },
+        {
+          "piece": "corner:sw",
+          "from": 0.45,
           "to": 0.5
         }
       ],
@@ -350,7 +410,12 @@
           },
           "boxes": {
             "height": 3.6
-          }
+          },
+          "pieces": [
+            1,
+            2,
+            3
+          ]
         },
         {
           "name": "Virage milieu",
@@ -361,7 +426,12 @@
           "fasciaColor": "#eef0f2",
           "boxes": {
             "height": 3.4
-          }
+          },
+          "pieces": [
+            1,
+            2,
+            3
+          ]
         },
         {
           "name": "Virage haut",
@@ -369,7 +439,12 @@
           "blockPrefix": "VNH",
           "overhang": 5,
           "clearance": 5.5,
-          "fasciaColor": "#eef0f2"
+          "fasciaColor": "#eef0f2",
+          "pieces": [
+            1,
+            2,
+            3
+          ]
         }
       ],
       "seats": {
@@ -463,13 +538,23 @@
       "pieces": [
         {
           "piece": "corner:se",
-          "from": 0.5
+          "from": 0.5,
+          "to": 0.55
+        },
+        {
+          "piece": "corner:se",
+          "from": 0.55
         },
         {
           "piece": "east"
         },
         {
           "piece": "corner:ne",
+          "to": 0.45
+        },
+        {
+          "piece": "corner:ne",
+          "from": 0.45,
           "to": 0.5
         }
       ],
@@ -487,7 +572,12 @@
           },
           "boxes": {
             "height": 3.6
-          }
+          },
+          "pieces": [
+            1,
+            2,
+            3
+          ]
         },
         {
           "name": "Virage milieu",
@@ -498,7 +588,12 @@
           "fasciaColor": "#eef0f2",
           "boxes": {
             "height": 3.4
-          }
+          },
+          "pieces": [
+            1,
+            2,
+            3
+          ]
         },
         {
           "name": "Virage haut",
@@ -506,7 +601,12 @@
           "blockPrefix": "VSH",
           "overhang": 5,
           "clearance": 5.5,
-          "fasciaColor": "#eef0f2"
+          "fasciaColor": "#eef0f2",
+          "pieces": [
+            1,
+            2,
+            3
+          ]
         }
       ],
       "seats": {

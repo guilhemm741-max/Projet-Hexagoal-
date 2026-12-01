@@ -822,6 +822,11 @@ def build_stand(t, M, col, root):
             top_h = max(top_h, h1 + 0.4)
             max_back = max(max_back, v + 6.3)
     props = {"tribune": t["id"]}
+    # Angles ouverts entre tribunes séparées : pile en béton (cage d'escalier) au fond de la coupure
+    used = {i for tier in t["tiers"] for i in tier["pieces"]}
+    for i, p in enumerate(pieces):
+        if i not in used:
+            stand.box_local(p, 0.0, 1.0, max_back - 4.0, max_back, 0.0, top_h + 1.0, M.concrete)
     stand.build(f"Gradins_{t['id']}", tc, trib, {**props, "kind": "stand"})
     stairs.build(f"Escaliers_{t['id']}", tc, trib, {**props, "kind": "stand"})
     vom.build(f"Vomitoires_{t['id']}", tc, trib, {**props, "kind": "stand"})
