@@ -14,12 +14,14 @@
   "#151515",
   "#f2f2f2"
  ],
- "notes": "Quatre tribunes rectangulaires au ras du terrain. Saint-Léonard (2021-2022) : sièges noirs avec inscription blanche visibles sur l'imagerie ; Jean-Bouin : toiture en voûtes translucides violacées ; Coubertin (2010). La tribune Colombier apparaît en chantier sur l'imagerie : géométrie de la tribune reconstruite supposée. Capacités : Jean-Bouin ~5 000, Saint-Léonard ~5 200, Colombier 4 582, Coubertin ~5 000.",
+ "notes": "Quatre tribunes rectangulaires séparées, au ras du terrain. Nord : Saint-Léonard, reconstruite 2020-2022 (Bruno Huet), tribune d'honneur depuis août 2022, ~5 270 places, salons de réception (niveau de loges entre deux gradins), éclairage LED en toiture (plus de pylônes). Sud : Jean-Bouin, ancienne tribune d'honneur, toiture en voûtes translucides violacées, loges rénovées en 2015, ~5 000 places. Est : Colombier, reconstruite 2017-2018, 4 582 places, sigle SCO en sièges blancs en bas de tribune (visible sur l'imagerie). Ouest : Coubertin (2010), ~5 000 places, sigle SCO. Sièges noirs. Deux écrans de 38 m² aux angles Coubertin/Saint-Léonard et Colombier/Jean-Bouin. L'imagerie satellite (antérieure à 2022) montre la tribune Saint-Léonard en chantier : sa géométrie est estimée.",
  "sources": [
   "Imagerie Esri World Imagery (zoom 18, image redressée et mesurée)",
-  "franco.wiki — Stade Raymond-Kopa (capacités par tribune)",
-  "StadiumDB — Stade Raymond Kopa",
-  "OpenStreetMap way/302691255"
+  "Wikipédia FR — Stade Raymond-Kopa (historique, capacités par tribune, écrans)",
+  "Wikipédia EN — Stade Raymond Kopa (capacité 19 800)",
+  "Le Journal des entreprises — nouvelle tribune Saint-Léonard (Bruno Huet, >5 000 places)",
+  "Football Ground Guide — Angers SCO (Saint-Léonard 2020-2022)",
+  "OpenStreetMap (rue du Colombier au sud-est, bd Pierre-de-Coubertin à l'ouest)"
  ],
  "pitch": {
   "length": 105,
@@ -61,7 +63,7 @@
    "tiers": [
     {
      "name": "Tribune",
-     "rows": 27,
+     "rows": 25,
      "blockPrefix": "J",
      "firstRowHeight": 1.1,
      "vomitory": {
@@ -93,7 +95,11 @@
     "clearance": 3.2,
     "color": "#c9a3d6",
     "underside": "#6d7278",
-    "translucent": true
+    "translucent": true,
+    "undulation": {
+     "amp": 0.8,
+     "waves": 14
+    }
    },
    "facade": {
     "material": "metal",
@@ -101,8 +107,8 @@
    }
   },
   {
-   "id": "COL",
-   "name": "Tribune Colombier (reconstruite)",
+   "id": "STL",
+   "name": "Tribune Saint-Léonard (honneur, 2022)",
    "pieces": [
     {
      "piece": "north",
@@ -112,16 +118,27 @@
    ],
    "tiers": [
     {
-     "name": "Tribune",
-     "rows": 26,
-     "blockPrefix": "C",
+     "name": "Saint-Léonard bas",
+     "rows": 17,
+     "blockPrefix": "L",
      "firstRowHeight": 1.1,
      "vomitory": {
-      "fromRow": 12,
+      "fromRow": 8,
       "rows": 3,
       "width": 2.4,
       "everyBlocks": 2
+     },
+     "boxes": {
+      "height": 3.4
      }
+    },
+    {
+     "name": "Saint-Léonard haut",
+     "rows": 12,
+     "blockPrefix": "LH",
+     "overhang": 3,
+     "clearance": 4.5,
+     "fasciaColor": "#1b1b1b"
     }
    ],
    "seats": {
@@ -131,21 +148,21 @@
     ],
     "pattern": "mix",
     "weights": [
-     0.94,
-     0.06
+     0.96,
+     0.04
     ]
    },
    "roof": {
     "type": "cantilever",
     "frontV": -1,
     "rise": 0.4,
-    "clearance": 3.2,
+    "clearance": 3.5,
     "color": "#d5d8db",
     "underside": "#6d7278"
    },
    "facade": {
     "material": "metal",
-    "color": "#9aa0a6"
+    "color": "#2b2d30"
    }
   },
   {
@@ -154,14 +171,14 @@
    "pieces": [
     {
      "piece": "west",
-     "from": -44,
-     "to": 38
+     "from": 38,
+     "to": -44
     }
    ],
    "tiers": [
     {
-     "name": "Tribune",
-     "rows": 30,
+     "name": "Coubertin",
+     "rows": 32,
      "blockPrefix": "W",
      "firstRowHeight": 1.0,
      "vomitory": {
@@ -181,7 +198,14 @@
     "weights": [
      0.94,
      0.06
-    ]
+    ],
+    "lettering": {
+     "text": "SCO",
+     "color": 1,
+     "pixel": 2.0,
+     "rowsPerPixel": 1,
+     "fromTop": 23
+    }
    },
    "roof": {
     "type": "cantilever",
@@ -197,20 +221,20 @@
    }
   },
   {
-   "id": "STL",
-   "name": "Tribune Saint-Léonard",
+   "id": "COL",
+   "name": "Tribune Colombier",
    "pieces": [
     {
      "piece": "east",
-     "from": -44,
-     "to": 38
+     "from": 38,
+     "to": -44
     }
    ],
    "tiers": [
     {
-     "name": "Tribune",
+     "name": "Colombier",
      "rows": 31,
-     "blockPrefix": "L",
+     "blockPrefix": "C",
      "firstRowHeight": 1.0,
      "vomitory": {
       "fromRow": 14,
@@ -229,7 +253,14 @@
     "weights": [
      0.94,
      0.06
-    ]
+    ],
+    "lettering": {
+     "text": "SCO",
+     "color": 1,
+     "pixel": 2.0,
+     "rowsPerPixel": 1,
+     "fromTop": 22
+    }
    },
    "roof": {
     "type": "cantilever",
@@ -255,7 +286,28 @@
   },
   "boardText": "ANGERS SCO"
  },
- "screens": [],
+ "screens": [
+  {
+   "x": -57,
+   "y": 9,
+   "z": -43,
+   "w": 8.2,
+   "h": 4.66,
+   "yaw": 45,
+   "text": "ANGERS SCO",
+   "color": "#151515"
+  },
+  {
+   "x": 56.5,
+   "y": 9,
+   "z": 39.5,
+   "w": 8.2,
+   "h": 4.66,
+   "yaw": -135,
+   "text": "ANGERS SCO",
+   "color": "#151515"
+  }
+ ],
  "kit": {
   "home": "#151515",
   "band": "#f2f2f2",
