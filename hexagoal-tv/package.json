@@ -1,0 +1,25 @@
+{
+  "name": "hexagoal-tv",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Hexagoal TV — habillage et publicité vidéo (Remotion)",
+  "scripts": {
+    "studio": "remotion studio",
+    "render": "remotion render HexagoalTest out/test.mp4",
+    "still": "remotion still HexagoalTest out/test.png --frame=60",
+    "blender:test": "python3 blender/test_logo_metal.py out/logo-metal.png",
+    "check": "ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate:format=duration -of compact out/test.mp4"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.548",
+    "@remotion/google-fonts": "4.0.548",
+    "@remotion/transitions": "4.0.548",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "remotion": "4.0.548"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.2",
+    "typescript": "5.9.3"
+  }
+}
