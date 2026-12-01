@@ -14,11 +14,12 @@
   "#d1001f",
   "#141414"
  ],
- "notes": "Bol continu à deux niveaux et angles arrondis ; toiture à anneau intérieur translucide, bande photovoltaïque, et enveloppe extérieure en résille bois/acier recouverte d'ETFE (Wilmotte & Associés, 2013), hauteur ~40 m. Sièges rouges et noirs. +X vers le sud réel (Populaire Sud).",
+ "notes": "Bol continu en anneau (angles arrondis), trois niveaux sur tout le pourtour (niveau 1 ~13-14 000, niveau 2 ~13-14 000 avec loges en haut des côtés Est et Ouest, niveau 3 ~8 000). Tribunes : Ségurane (Ouest, présidentielle, presse, bancs), Garibaldi (Est), Ray (Nord), Populaire Sud ; parcage visiteurs dans l'angle nord-est. Toiture continue à charpente mixte bois lamellé-collé/acier (porte-à-faux 46 m, rive à ~30 m au-dessus de la pelouse), membrane blanche translucide, bande photovoltaïque, enveloppe ETFE transparente redescendant jusqu'au sol (Wilmotte & Associés, 2013), hauteur ~42 m. Ouverture mesurée sur l'imagerie ≈ 117 × 78 m. Sièges gris clair à fixations noires. +X vers le sud réel (Populaire Sud).",
  "sources": [
   "Imagerie Esri World Imagery (zoom 18, image redressée et mesurée)",
+  "Wikipédia FR — Allianz Riviera (niveaux, loges, charpente, sièges)",
+  "Vinci — inauguration de l'Allianz Riviera (charpente bois-métal, rive à 30 m)",
   "Wilmotte & Associés — Allianz Riviera",
-  "PSS-Archi — fiche Allianz Riviera",
   "Serge Ferrari — membrane et photovoltaïque",
   "OpenStreetMap way/202892016"
  ],
@@ -51,7 +52,7 @@
  "stands": [
   {
    "id": "OUE",
-   "name": "Tribune Ouest (honneur)",
+   "name": "Tribune Ségurane (Ouest, présidentielle)",
    "pieces": [
     {
      "piece": "corner:sw",
@@ -67,73 +68,129 @@
    ],
    "tiers": [
     {
-     "name": "Bas",
-     "rows": 23,
+     "name": "Niveau 1",
+     "rows": 19,
      "blockPrefix": "O",
      "firstRowHeight": 1.3,
      "vomitory": {
-      "fromRow": 12,
+      "fromRow": 10,
       "rows": 3,
       "width": 2.4,
       "everyBlocks": 2
-     },
+     }
+    },
+    {
+     "name": "Niveau 2",
+     "rows": 12,
+     "blockPrefix": "OM",
+     "overhang": 4,
+     "clearance": 5.5,
+     "fasciaColor": "#c8001c",
      "boxes": {
       "height": 3.4
      }
     },
     {
-     "name": "Haut",
-     "rows": 20,
+     "name": "Niveau 3",
+     "rows": 11,
      "blockPrefix": "OH",
-     "overhang": 5,
+     "overhang": 4,
      "clearance": 5.5,
-     "fasciaColor": "#d1001f"
+     "fasciaColor": "#2b2d30"
     }
    ],
    "seats": {
     "colors": [
-     "#d1001f",
-     "#141414"
+     "#babdc0",
+     "#8f9397"
     ],
     "pattern": "mix",
     "weights": [
-     0.94,
-     0.06
+     0.93,
+     0.07
     ]
    },
    "roof": {
     "type": "cantilever",
     "frontV": -5,
-    "frontH": 31,
-    "backV": 44,
-    "backH": 29,
-    "thickness": 1.2,
-    "fascia": 1.4,
-    "color": "#f4f4f2",
-    "underside": "#f1eee8",
+    "frontH": 30,
+    "backV": 48,
+    "backH": 39,
+    "thickness": 1.6,
+    "fascia": 0.5,
+    "color": "#f3f2ee",
+    "underside": "#ece5d6",
+    "translucent": false,
     "structure": {
-     "module": 4.2,
-     "depth": 1.8,
-     "color": "#dcc8a4",
-     "bar": 1.3,
+     "module": 6.0,
+     "depth": 2.2,
+     "color": "#b8834f",
+     "bar": 2.2,
+     "pattern": "diagrid",
+     "arches": false,
+     "edgeRail": true,
+     "primary": {
+      "every": 2,
+      "radius": 0.42,
+      "drop": 0.5
+     },
+     "chords": [
+      0.35,
+      0.7
+     ],
      "spotRows": [
       0,
       0.5
      ],
-     "spotDensity": 0.25,
-     "edgeSpots": 1,
-     "chords": []
-    }
+     "spotDensity": 0.2,
+     "spotSize": 1.2,
+     "spotStrength": 70,
+     "edgeSpots": 2,
+     "edgeSpotOffset": 5.0,
+     "edgeSpotDensity": 0.7
+    },
+    "ring": {
+     "semi": [
+      58.5,
+      39.0
+     ],
+     "pow": 2.0,
+     "front": {
+      "side": [
+       31,
+       31
+      ],
+      "end": 30
+     },
+     "back": {
+      "side": [
+       41,
+       41
+      ],
+      "end": 38
+     },
+     "flat": 18,
+     "crest": 70
+    },
+    "opening": {
+     "semi": [
+      58.5,
+      39.0
+     ],
+     "exp": 3.0
+    },
+    "skirt": true
    },
    "facade": {
     "material": "mesh",
-    "color": "#c7ccd0",
-    "height": 31
-   }
+    "color": "#d9dcdc",
+    "height": 30
+   },
+   "focal": 9
   },
   {
    "id": "EST",
-   "name": "Tribune Est",
+   "name": "Tribune Garibaldi (Est)",
    "pieces": [
     {
      "piece": "corner:ne",
@@ -149,70 +206,129 @@
    ],
    "tiers": [
     {
-     "name": "Bas",
-     "rows": 23,
+     "name": "Niveau 1",
+     "rows": 19,
      "blockPrefix": "E",
      "firstRowHeight": 1.3,
      "vomitory": {
-      "fromRow": 12,
+      "fromRow": 10,
       "rows": 3,
       "width": 2.4,
       "everyBlocks": 2
      }
     },
     {
-     "name": "Haut",
-     "rows": 20,
-     "blockPrefix": "EH",
-     "overhang": 5,
+     "name": "Niveau 2",
+     "rows": 12,
+     "blockPrefix": "EM",
+     "overhang": 4,
      "clearance": 5.5,
-     "fasciaColor": "#d1001f"
+     "fasciaColor": "#c8001c",
+     "boxes": {
+      "height": 3.4
+     }
+    },
+    {
+     "name": "Niveau 3",
+     "rows": 11,
+     "blockPrefix": "EH",
+     "overhang": 4,
+     "clearance": 5.5,
+     "fasciaColor": "#2b2d30"
     }
    ],
    "seats": {
     "colors": [
-     "#d1001f",
-     "#141414"
+     "#babdc0",
+     "#8f9397"
     ],
     "pattern": "mix",
     "weights": [
-     0.94,
-     0.06
+     0.93,
+     0.07
     ]
    },
    "roof": {
     "type": "cantilever",
     "frontV": -5,
-    "frontH": 31,
-    "backV": 44,
-    "backH": 29,
-    "thickness": 1.2,
-    "fascia": 1.4,
-    "color": "#f4f4f2",
-    "underside": "#f1eee8",
+    "frontH": 30,
+    "backV": 48,
+    "backH": 39,
+    "thickness": 1.6,
+    "fascia": 0.5,
+    "color": "#f3f2ee",
+    "underside": "#ece5d6",
+    "translucent": false,
     "structure": {
-     "module": 4.2,
-     "depth": 1.8,
-     "color": "#dcc8a4",
-     "bar": 1.3,
+     "module": 6.0,
+     "depth": 2.2,
+     "color": "#b8834f",
+     "bar": 2.2,
+     "pattern": "diagrid",
+     "arches": false,
+     "edgeRail": true,
+     "primary": {
+      "every": 2,
+      "radius": 0.42,
+      "drop": 0.5
+     },
+     "chords": [
+      0.35,
+      0.7
+     ],
      "spotRows": [
       0,
       0.5
      ],
-     "spotDensity": 0.25,
-     "edgeSpots": 1,
-     "chords": []
-    }
+     "spotDensity": 0.2,
+     "spotSize": 1.2,
+     "spotStrength": 70,
+     "edgeSpots": 2,
+     "edgeSpotOffset": 5.0,
+     "edgeSpotDensity": 0.7
+    },
+    "ring": {
+     "semi": [
+      58.5,
+      39.0
+     ],
+     "pow": 2.0,
+     "front": {
+      "side": [
+       31,
+       31
+      ],
+      "end": 30
+     },
+     "back": {
+      "side": [
+       41,
+       41
+      ],
+      "end": 38
+     },
+     "flat": 18,
+     "crest": 70
+    },
+    "opening": {
+     "semi": [
+      58.5,
+      39.0
+     ],
+     "exp": 3.0
+    },
+    "skirt": true
    },
    "facade": {
     "material": "mesh",
-    "color": "#c7ccd0",
-    "height": 31
-   }
+    "color": "#d9dcdc",
+    "height": 30
+   },
+   "focal": 9
   },
   {
    "id": "NOR",
-   "name": "Tribune Nord",
+   "name": "Tribune Ray (Nord)",
    "pieces": [
     {
      "piece": "corner:nw",
@@ -228,66 +344,122 @@
    ],
    "tiers": [
     {
-     "name": "Bas",
-     "rows": 22,
+     "name": "Niveau 1",
+     "rows": 19,
      "blockPrefix": "N",
      "firstRowHeight": 1.3,
      "vomitory": {
-      "fromRow": 12,
+      "fromRow": 10,
       "rows": 3,
       "width": 2.4,
       "everyBlocks": 2
      }
     },
     {
-     "name": "Haut",
-     "rows": 18,
-     "blockPrefix": "NH",
-     "overhang": 5,
+     "name": "Niveau 2",
+     "rows": 12,
+     "blockPrefix": "NM",
+     "overhang": 4,
      "clearance": 5.5,
-     "fasciaColor": "#d1001f"
+     "fasciaColor": "#c8001c"
+    },
+    {
+     "name": "Niveau 3",
+     "rows": 11,
+     "blockPrefix": "NH",
+     "overhang": 4,
+     "clearance": 5.5,
+     "fasciaColor": "#2b2d30"
     }
    ],
    "seats": {
     "colors": [
-     "#d1001f",
-     "#141414"
+     "#babdc0",
+     "#8f9397"
     ],
     "pattern": "mix",
     "weights": [
-     0.94,
-     0.06
+     0.93,
+     0.07
     ]
    },
    "roof": {
     "type": "cantilever",
     "frontV": -5,
-    "frontH": 31,
-    "backV": 44,
-    "backH": 29,
-    "thickness": 1.2,
-    "fascia": 1.4,
-    "color": "#f4f4f2",
-    "underside": "#f1eee8",
+    "frontH": 30,
+    "backV": 48,
+    "backH": 39,
+    "thickness": 1.6,
+    "fascia": 0.5,
+    "color": "#f3f2ee",
+    "underside": "#ece5d6",
+    "translucent": false,
     "structure": {
-     "module": 4.2,
-     "depth": 1.8,
-     "color": "#dcc8a4",
-     "bar": 1.3,
+     "module": 6.0,
+     "depth": 2.2,
+     "color": "#b8834f",
+     "bar": 2.2,
+     "pattern": "diagrid",
+     "arches": false,
+     "edgeRail": true,
+     "primary": {
+      "every": 2,
+      "radius": 0.42,
+      "drop": 0.5
+     },
+     "chords": [
+      0.35,
+      0.7
+     ],
      "spotRows": [
       0,
       0.5
      ],
-     "spotDensity": 0.25,
-     "edgeSpots": 1,
-     "chords": []
-    }
+     "spotDensity": 0.2,
+     "spotSize": 1.2,
+     "spotStrength": 70,
+     "edgeSpots": 2,
+     "edgeSpotOffset": 5.0,
+     "edgeSpotDensity": 0.7
+    },
+    "ring": {
+     "semi": [
+      58.5,
+      39.0
+     ],
+     "pow": 2.0,
+     "front": {
+      "side": [
+       31,
+       31
+      ],
+      "end": 30
+     },
+     "back": {
+      "side": [
+       41,
+       41
+      ],
+      "end": 38
+     },
+     "flat": 18,
+     "crest": 70
+    },
+    "opening": {
+     "semi": [
+      58.5,
+      39.0
+     ],
+     "exp": 3.0
+    },
+    "skirt": true
    },
    "facade": {
     "material": "mesh",
-    "color": "#c7ccd0",
-    "height": 31
-   }
+    "color": "#d9dcdc",
+    "height": 30
+   },
+   "focal": 9
   },
   {
    "id": "SUD",
@@ -307,66 +479,122 @@
    ],
    "tiers": [
     {
-     "name": "Bas",
-     "rows": 22,
+     "name": "Niveau 1",
+     "rows": 19,
      "blockPrefix": "S",
      "firstRowHeight": 1.3,
      "vomitory": {
-      "fromRow": 12,
+      "fromRow": 10,
       "rows": 3,
       "width": 2.4,
       "everyBlocks": 2
      }
     },
     {
-     "name": "Haut",
-     "rows": 18,
-     "blockPrefix": "SH",
-     "overhang": 5,
+     "name": "Niveau 2",
+     "rows": 12,
+     "blockPrefix": "SM",
+     "overhang": 4,
      "clearance": 5.5,
-     "fasciaColor": "#d1001f"
+     "fasciaColor": "#c8001c"
+    },
+    {
+     "name": "Niveau 3",
+     "rows": 11,
+     "blockPrefix": "SH",
+     "overhang": 4,
+     "clearance": 5.5,
+     "fasciaColor": "#2b2d30"
     }
    ],
    "seats": {
     "colors": [
-     "#d1001f",
-     "#141414"
+     "#babdc0",
+     "#8f9397"
     ],
     "pattern": "mix",
     "weights": [
-     0.94,
-     0.06
+     0.93,
+     0.07
     ]
    },
    "roof": {
     "type": "cantilever",
     "frontV": -5,
-    "frontH": 31,
-    "backV": 44,
-    "backH": 29,
-    "thickness": 1.2,
-    "fascia": 1.4,
-    "color": "#f4f4f2",
-    "underside": "#f1eee8",
+    "frontH": 30,
+    "backV": 48,
+    "backH": 39,
+    "thickness": 1.6,
+    "fascia": 0.5,
+    "color": "#f3f2ee",
+    "underside": "#ece5d6",
+    "translucent": false,
     "structure": {
-     "module": 4.2,
-     "depth": 1.8,
-     "color": "#dcc8a4",
-     "bar": 1.3,
+     "module": 6.0,
+     "depth": 2.2,
+     "color": "#b8834f",
+     "bar": 2.2,
+     "pattern": "diagrid",
+     "arches": false,
+     "edgeRail": true,
+     "primary": {
+      "every": 2,
+      "radius": 0.42,
+      "drop": 0.5
+     },
+     "chords": [
+      0.35,
+      0.7
+     ],
      "spotRows": [
       0,
       0.5
      ],
-     "spotDensity": 0.25,
-     "edgeSpots": 1,
-     "chords": []
-    }
+     "spotDensity": 0.2,
+     "spotSize": 1.2,
+     "spotStrength": 70,
+     "edgeSpots": 2,
+     "edgeSpotOffset": 5.0,
+     "edgeSpotDensity": 0.7
+    },
+    "ring": {
+     "semi": [
+      58.5,
+      39.0
+     ],
+     "pow": 2.0,
+     "front": {
+      "side": [
+       31,
+       31
+      ],
+      "end": 30
+     },
+     "back": {
+      "side": [
+       41,
+       41
+      ],
+      "end": 38
+     },
+     "flat": 18,
+     "crest": 70
+    },
+    "opening": {
+     "semi": [
+      58.5,
+      39.0
+     ],
+     "exp": 3.0
+    },
+    "skirt": true
    },
    "facade": {
     "material": "mesh",
-    "color": "#c7ccd0",
-    "height": 31
-   }
+    "color": "#d9dcdc",
+    "height": 30
+   },
+   "focal": 9
   }
  ],
  "field": {
@@ -377,12 +605,30 @@
    "distance": 4.5,
    "color": "#141414"
   },
-  "boardText": "OGC NICE"
+  "boardText": "OGC NICE",
+  "mowing": "stripes",
+  "boardTexts": [
+   "OGC NICE",
+   "ISSA NISSA",
+   "NICE",
+   "LIGUE 1"
+  ],
+  "boardColors": [
+   "#c8001c",
+   "#141414",
+   "#c8001c",
+   "#14161a"
+  ],
+  "banners": false
  },
  "screens": [],
  "kit": {
   "home": "#d1001f",
   "band": "#141414",
   "alt": "#141414"
+ },
+ "crowd": {
+  "jerseys": 0.6,
+  "flags": 0.05
  }
 }
