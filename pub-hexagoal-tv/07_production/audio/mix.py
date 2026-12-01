@@ -88,8 +88,8 @@ def film_A_long():
     # supporters : présents dès que la carte s'allume, pleins sur les matchs, clameurs sur le drop et sur les buts
     ch = load('supporters_chants'); ch /= np.abs(ch).max(); ro = load('supporters_roar'); ro /= np.abs(ro).max()
     t0, t1 = R0 + 12 * P, beat(47.5); L = t1 - t0; c = np.concatenate([cut(ch, 0.5, 21.0, 0.3), cut(ch, 1.0, 21.0, 0.3)])[: n_(L)]
-    e = np.interp(np.arange(len(c)) / SR + t0, [t0, TD - 1.5, TD, beat(39), t1], [0.0, 0.3, 1.0, 1.0, 0.0]); fx.add(c * e[:, None], t0, 0.62)
-    for b, g in ((0, 0.6), (12, 0.45), (25, 0.5), (38, 0.7)): fx.add(cut(ro, 0, 6.5, 0.1), beat(b) - 0.05, g)
+    e = np.interp(np.arange(len(c)) / SR + t0, [t0, TD - 1.5, TD, beat(36), t1], [0.0, 0.3, 1.0, 1.0, 0.0]); fx.add(c * e[:, None], t0, 0.62)
+    for b, g in ((0, 0.6), (12, 0.45), (24, 0.55), (36, 0.6)): fx.add(cut(ro, 0, 6.5, 0.1), beat(b) - 0.05, g)
     return finish(mu, fx, vo, D, duck=0.0)
 
 def film_B():

@@ -112,7 +112,7 @@ void main(){
   c=pow(c, vec3(1./2.2));
   // légère courbe de contraste + noirs teintés bleu nuit
   c=mix(c, c*c*(3.-2.*c), .22);
-  c+=vec3(.004,.007,.016)*(1.-c);
+  c+=vec3(.0015,.003,.007)*(1.-c);
   c*=uFade;
   float g=hash(gl_FragCoord.xy+uSeed*vec2(17.13,91.7))+hash(gl_FragCoord.xy*1.37+uSeed*vec2(47.3,13.9))-1.;
   c+=g*uGrain*(.55+.45*(1.-dot(c,vec3(.33))));
@@ -153,7 +153,7 @@ export class Stage {
       blending: THREE.AdditiveBlending, depthTest: false, depthWrite: false, transparent: true });
     this.finalMat = new THREE.ShaderMaterial({ vertexShader: FS_VERT, fragmentShader: FINAL_FRAG, depthTest: false, depthWrite: false,
       uniforms: { tDiffuse: { value: null }, uSeed: { value: 0 }, uFade: { value: 1 }, uFlash: { value: 0 }, uFlashCol: { value: new THREE.Vector3(1, 1, 1) },
-        uVig: { value: 1 }, uCA: { value: 0.012 }, uGrain: { value: 0.035 }, uExposure: { value: 1 }, uRes: { value: new THREE.Vector2(w, h) } } });
+        uVig: { value: 1 }, uCA: { value: 0.006 }, uGrain: { value: 0.02 }, uExposure: { value: 1 }, uRes: { value: new THREE.Vector2(w, h) } } });
     this.fsScene = new THREE.Scene(); this.fsMesh = new THREE.Mesh(this.fsGeo, this.accMat); this.fsScene.add(this.fsMesh);
     this.fx = this.finalMat.uniforms;
   }

@@ -8,7 +8,7 @@ import { buildEndcard } from './endcard.js';
 
 // Version longue (46,5 s) : index.html?film=A&long=1 — musique prise au début du morceau, 39 temps d'images de matchs.
 const LONG = new URLSearchParams(location.search).has('long');
-const EXT = LONG ? 12.5 : 0;                 // secondes de film ajoutées à la séquence d'images réelles
+const EXT = LONG ? 11 : 0;                 // secondes de film ajoutées à la séquence d'images réelles
 export const DURATION = LONG ? 46.52 : 30;    // durée réelle
 const SEQ = LONG ? 'sequence_A_longue' : 'sequence_A', SEQ_N = Math.round((7 + EXT) * 25);
 export const MUSIC_BPM = 137; // tempo de la musique retenue ; 120 = aucun recalage
@@ -105,23 +105,27 @@ export async function build(stage) {
         for(int i=0;i<19;i++){ float fi=float(i); float a=fi*2.39996; float rr=sqrt(fi/18.); vec2 o=vec2(cos(a),sin(a))*rr*uBlur*vec2(.5625,1.); c+=smp(vUv+o); w+=1.; }
         c/=w;
         float l=dot(c,vec3(.2126,.7152,.0722));
-        c=mix(vec3(l),c,.92);
-        c=pow(max(c,0.),vec3(1.12))*1.12;
-        c*=vec3(.94,.99,1.08);                              // légère dominante froide, pour raccorder avec le reste du film
+        vec2 px=vec2(1./1920.,1./1080.)/uZoom; vec3 nb=(smp(vUv+vec2(px.x,0.))+smp(vUv-vec2(px.x,0.))+smp(vUv+vec2(0.,px.y))+smp(vUv-vec2(0.,px.y)))*.25;
+        c=clamp(c+(c-nb)*.45*step(uBlur,.002),0.,1.);        // netteté douce, sans halo, coupée pendant la mise au point
+        l=dot(c,vec3(.2126,.7152,.0722));
+        c=mix(vec3(l),c,1.02);
+        c=pow(max(c,0.),vec3(1.1))*1.08;
+        c*=vec3(.975,1.,1.035);                             // couleurs naturelles, très légère fraîcheur pour raccorder avec le bleu du film
         vec2 p=vUv-.5; float v=smoothstep(.95,.25,length(p*vec2(1.,1.2)));
-        c*=mix(.6,1.,v);
-        c*=mix(.38,1.,smoothstep(.0,.42,vUv.y+(vUv.x-.5)*.12)); // assombrit le tiers bas, où se pose le titre
+        c*=mix(.68,1.,v);
+        c*=mix(.5,1.,smoothstep(.0,.3,vUv.y+(vUv.x-.35)*.1));   // léger dégradé en pied d'image, sous le titre
         gl_FragColor=vec4(c*uExpo,1.); }`, depthTest: false });
   const plateMesh = new THREE.Mesh(new THREE.PlaneGeometry(2 * W / H, 2), plateMat); s3.add(plateMesh);
   const bokehItems = []; for (let i = 0; i < 30; i++) bokehItems.push({ pos: [(R() - 0.5) * 3.9, (R() - 0.5) * 2.2, 1], size: 0.06 + R() * R() * 0.34, seed: R(), col: LEAGUE_RGB[i % 3].map((v, k) => lerp(v, [0.8, 0.9, 1][k], 0.45)) });
   const bokeh = makeSprites(bokehItems, 'plane', `void main(){ float h=hex((vUv-.5)*2.); float a=smoothstep(1.,.8,h)*(.6+.4*smoothstep(.6,1.,h));
       float tw=.55+.45*sin(uTime*(.8+vPar.z)+vPar.z*30.); gl_FragColor=vec4(vCol*a*.05*tw*uGain,1.); }`); s3.add(bokeh);
   const B_ = (beat) => 11 + beat * 0.5;   // un temps = 0,5 s de film
+  // Tous les plans durent 2 ou 4 temps : chaque coupe tombe sur un temps fort, chaque texte sur un début de mesure.
   const SHOTS = LONG ? [
     { t: B_(0), word: '54 STADES.' }, { t: B_(4), word: 'CHAQUE DERBY.' }, { t: B_(6) }, { t: B_(8) }, { t: B_(10) },
-    { t: B_(12), word: 'CHAQUE MONTÉE.' }, { t: B_(14) }, { t: B_(17) }, { t: B_(19) },
-    { t: B_(21), word: 'CHAQUE ARRÊT.' }, { t: B_(23) },
-    { t: B_(25), word: 'CHAQUE BUT.' }, { t: B_(29) }, { t: B_(31) }, { t: B_(34) }, { t: B_(36) }, { t: B_(38) },
+    { t: B_(12), word: 'CHAQUE MONTÉE.' }, { t: B_(14) }, { t: B_(16) }, { t: B_(18) },
+    { t: B_(20), word: 'CHAQUE ARRÊT.' }, { t: B_(22) },
+    { t: B_(24), word: 'CHAQUE BUT.' }, { t: B_(28) }, { t: B_(30) }, { t: B_(32) }, { t: B_(34) },
   ].map((s, i) => ({ word: null, z: i % 2 ? [1.06, 1.0] : [1.0, 1.06], ...s })) : [
     { t: 11, word: '54 STADES.', z: [1.0, 1.06] },
     { t: 12.5, word: 'CHAQUE DERBY.', z: [1.06, 1.0] },
@@ -140,7 +144,7 @@ export async function build(stage) {
   const hs = new THREE.Shape(); for (let i = 0; i < 6; i++) { const a = Math.PI / 6 + i * Math.PI / 3; const x = Math.cos(a) * 0.9, y = Math.sin(a) * 0.9; i ? hs.lineTo(x, y) : hs.moveTo(x, y); } hs.closePath();
   const tileGeo = new THREE.ExtrudeGeometry(hs, { depth: 0.16, bevelEnabled: true, bevelThickness: 0.06, bevelSize: 0.06, bevelSegments: 3 }); tileGeo.translate(0, 0, -0.11);
   const tileMat = new THREE.MeshStandardMaterial({ color: 0xc9d2e2, metalness: 0.95, roughness: 0.26, envMapIntensity: 1.15 });
-  const key4 = new THREE.DirectionalLight(0xffffff, 1.1); const rim4 = new THREE.PointLight(0x4d93ff, 140, 0, 2); const fill4 = new THREE.PointLight(0xc8f53a, 40, 0, 2); s4.add(key4, rim4, fill4);
+  const key4 = new THREE.DirectionalLight(0xffffff, 1.1); const rim4 = new THREE.PointLight(0x4d93ff, 55, 0, 2); const fill4 = new THREE.PointLight(0xc8f53a, 18, 0, 2); s4.add(key4, rim4, fill4);
   const ringCells = hexCells(2, 4, 1).sort((a, b) => (a.d - b.d) || (Math.atan2(a.y, a.x) - Math.atan2(b.y, b.x)));
   const tiles = []; const tileGroup = new THREE.Group(); s4.add(tileGroup);
   ringCells.forEach((c, i) => {
@@ -161,7 +165,7 @@ export async function build(stage) {
   const v = new THREE.Vector3(), look = new THREE.Vector3();
   function update(t0, st) {
     const foot = t0 >= CUE.plates[0] && t0 < CUE.asm + EXT; const t = !foot && t0 >= CUE.asm + EXT ? t0 - EXT : t0;   // après les images réelles, tout est décalé de EXT
-    const fx = st.fx; fx.uFade.value = 1; fx.uFlash.value = 0; fx.uExposure.value = 1; fx.uVig.value = 1; fx.uGrain.value = 0.034; fx.uCA.value = 0.012;
+    const fx = st.fx; fx.uFade.value = 1; fx.uFlash.value = 0; fx.uExposure.value = 1; fx.uVig.value = 1; fx.uGrain.value = 0.02; fx.uCA.value = 0.006;
     st.bloom.strength = 0.45; st.bloom.radius = 0.6; st.bloom.threshold = 1.0;
     if (t < CUE.flash1) {
       st.use(s1, c1);
@@ -172,7 +176,7 @@ export async function build(stage) {
       lamps.material.uniforms.uAmb.value = smooth(seg(t, 0.5, 1.2));
       dust1.material.uniforms.uTime.value = t; dust1.material.uniforms.uGain.value = lit * 0.5 + over; dust1.position.set(t * 0.12, t * 0.2, 0);
       st.bloom.strength = 0.5 + over * 0.9; st.bloom.radius = 0.7;
-      fx.uFlash.value = Math.pow(over, 4) * 1.3; fx.uFade.value = seg(t, 0, 0.25);
+      fx.uFlash.value = Math.pow(over, 4) * 0.85; fx.uFade.value = seg(t, 0, 0.25);
     } else if (t < CUE.plates[0]) {
       st.use(s2, c2);
       const k = E.io3(seg(t, 3, 10.4)); const dv = E.in5(seg(t, CUE.dive, 11));
@@ -184,17 +188,17 @@ export async function build(stage) {
       for (const m of [cores, glows, rings, beams]) { m.material.uniforms.uTime.value = t; m.material.uniforms.uGain.value = boost; }
       cores.material.uniforms.uSize.value = lerp(0.11, 0.02, dv);
       fillMat.uniforms.uT.value = t; fillMat.uniforms.uPulse.value = t >= CUE.all ? (t - CUE.all) * 6.5 : -9; fillMat.uniforms.uIn.value = 0.25 + 0.75 * seg(t, 3, 4.2);
-      fx.uFlash.value = Math.exp(-(t - 3) * 9) * 1.3 + Math.pow(seg(t, 10.72, 11), 3) * 1.5;
+      fx.uFlash.value = Math.exp(-(t - 3) * 10) * 0.8 + Math.pow(seg(t, 10.74, 11), 3) * 1.1;
       st.bloom.strength = 0.5;
     } else if (foot) {
       st.use(s3, c3);
       let i = SHOTS.length - 1; while (i > 0 && t < SHOTS[i].t) i--;
       const sh = SHOTS[i]; const lt = t - sh.t; const k = seg(t, sh.t, sh.end);
       const u = plateMat.uniforms; u.uZoom.value = lerp(sh.z[0], sh.z[1], k); u.uOff.value.set(0, 0);
-      u.uBlur.value = 0.022 * Math.exp(-lt * 14); u.uExpo.value = 1 + 1.6 * Math.exp(-lt * 14); u.uT.value = t;
-      bokeh.material.uniforms.uTime.value = t; bokeh.position.set(Math.sin(t * 0.3) * 0.06 + (t - 11) * 0.02, (t - 11) * 0.03, 0); bokeh.material.uniforms.uGain.value = 0.5;
-      fx.uFlash.value = Math.exp(-(t - 11) * 10) * 1.0;
-      st.bloom.strength = 0.3; fx.uGrain.value = 0.03; fx.uCA.value = 0.012;
+      u.uBlur.value = 0.01 * Math.exp(-lt * 18); u.uExpo.value = 1 + (i === 0 ? 1.2 : 0.45) * Math.exp(-lt * 16); u.uT.value = t;
+      bokeh.material.uniforms.uTime.value = t; bokeh.position.set(Math.sin(t * 0.3) * 0.06 + (t - 11) * 0.02, (t - 11) * 0.03, 0); bokeh.material.uniforms.uGain.value = 0.18;
+      fx.uFlash.value = Math.exp(-(t - 11) * 12) * 0.7;
+      st.bloom.strength = 0.22; fx.uGrain.value = 0.016; fx.uCA.value = 0.0;
     } else if (t < CUE.impact) {
       st.use(s4, c4);
       const k = E.io3(seg(t, 18, 22.3)); const pre = E.in3(seg(t, 22.0, 22.5));
@@ -210,11 +214,11 @@ export async function build(stage) {
       dots.material.uniforms.uTime.value = t; dots.material.uniforms.uGain.value = 1 + pre * 5;
       haze4.material.uniforms.uGain.value = seg(t, 18, 20) + pre * 4; dust4.material.uniforms.uGain.value = 1; dust4.position.z = (t - 18) * 1.2;
       tileMat.envMapIntensity = 1.15 + pre * 3; key4.position.set(Math.sin(t * 0.9) * 14, 9, 16); rim4.position.set(-14 + (t - 18) * 5, -5, 9); fill4.position.set(12 - (t - 18) * 4, -9, 7);
-      fx.uFlash.value = Math.exp(-(t - 18) * 14) * 0.5 + Math.pow(pre, 4) * 1.6;
+      fx.uFlash.value = Math.exp(-(t - 18) * 14) * 0.35 + Math.pow(pre, 4) * 1.2;
       st.bloom.strength = 0.5 + pre * 0.9;
     } else {
       st.use(end.scene, end.cam); end.update(t - CUE.impact);
-      fx.uFlash.value = Math.exp(-(t - CUE.impact) * 9) * 1.6; st.bloom.strength = 0.35; fx.uVig.value = 0.8; fx.uCA.value = 0.006;
+      fx.uFlash.value = Math.exp(-(t - CUE.impact) * 10) * 1.1; st.bloom.strength = 0.16; fx.uVig.value = 0.85; fx.uCA.value = 0.0; fx.uGrain.value = 0.012;   // écran final : aucun effet d'optique sur le logo
     }
   }
 
@@ -234,13 +238,13 @@ export async function build(stage) {
         if (t < a - 0.1 || t > b + 0.05) return;
         const e = io(t, a - 0.08, b, 0.5, 0.28);
         const bar = E.out5(seg(t, a - 0.08, a + 0.35)) * (1 - seg(t, b - 0.25, b));
-        ctx.fillStyle = LEAGUE_CSS[i]; ctx.fillRect(X, 868 - 92 * bar, 6, 92 * bar);
-        txt(ctx, `LIGUE ${i + 1}`, X + 34, 868, { size: 112, weight: 800, stretch: 125, track: -1, ...e });
+        ctx.fillStyle = LEAGUE_CSS[i]; ctx.fillRect(X, 868 - 76 * bar, 5, 76 * bar);
+        txt(ctx, `LIGUE ${i + 1}`, X + 34, 868, { size: 92, weight: 800, stretch: 125, track: -0.5, ...e });
         txt(ctx, '18 CLUBS  ·  18 STADES', X + 38, 926, { size: 24, weight: 600, stretch: 112, track: 7, color: '#b9c6de', reveal: seg(t, a + 0.12, a + 0.6), out: e.out });
       });
       if (t >= CUE.all - 0.05) {
         const e = io(t, CUE.all - 0.04, 10.75, 0.45, 0.3);
-        txt(ctx, '54 CLUBS.', X, 868, { size: 134, weight: 800, stretch: 125, track: -2, ...e });
+        txt(ctx, '54 CLUBS.', X, 868, { size: 104, weight: 800, stretch: 125, track: -1, ...e });
         txt(ctx, 'LIGUE 1  ·  LIGUE 2  ·  LIGUE 3', X + 6, 926, { size: 24, weight: 600, stretch: 112, track: 7, color: '#b9c6de', reveal: seg(t, CUE.all + 0.1, CUE.all + 0.6), out: e.out });
       }
     } else if (foot) {
@@ -250,7 +254,14 @@ export async function build(stage) {
       let wi = i; while (wi > 0 && !SHOTS[wi].word) wi--;
       const ws = SHOTS[wi]; let wEnd = CUE.asm + EXT - 0.15; for (let j = wi + 1; j < SHOTS.length; j++) if (SHOTS[j].word) { wEnd = SHOTS[j].t; break; }
       wEnd = Math.min(wEnd, ws.t + (LONG ? 3.0 : wi === 4 ? 1.5 : 9));
-      if (t < wEnd) txt(ctx, ws.word, X, 912, { size: 124, weight: 800, stretch: 125, track: -2, ...io(t, ws.t + 0.02, wEnd, 0.4, 0.18) });
+      if (t < wEnd) {   // titre discret, en pied d'image : fondu, légère montée, interlettrage qui se resserre ; sortie en fondu
+        const aIn = E.out3(seg(t, ws.t + 0.04, ws.t + 0.5)), aOut = 1 - smooth(seg(t, wEnd - 0.32, wEnd - 0.02)), a = aIn * aOut;
+        const Y = 950, sz = 84, tr = lerp(9, 2.2, E.out5(seg(t, ws.t + 0.04, ws.t + 0.9)));
+        ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = '#c8f53a'; ctx.fillRect(X + 2, Y - sz - 8 + (1 - aIn) * 10, 46 * E.out5(seg(t, ws.t + 0.04, ws.t + 0.6)), 3); ctx.restore();
+        ctx.save(); ctx.shadowColor = 'rgba(0,0,0,0.6)'; ctx.shadowBlur = 22; ctx.shadowOffsetY = 2;
+        txt(ctx, ws.word, X, Y + (1 - aIn) * 12, { size: sz, weight: 700, stretch: 112, track: tr, alpha: a, color: '#f4f6fb' });
+        ctx.restore();
+      }
     } else if (t >= CUE.asm && t < CUE.impact) {
       const e = io(t, 19.0, 22.25, 0.6, 0.25);
       txt(ctx, 'TOUT LE FOOTBALL FRANÇAIS.', W / 2, 1000, { size: 40, weight: 800, stretch: 125, track: 9, align: 'center', ...e });
@@ -263,7 +274,7 @@ export async function build(stage) {
   const warp30 = (t) => (t <= T1 ? t * K : IMP + (t - T1) * (FILM_END - IMP) / (DURATION - T1));
   // Version longue : le morceau part du début (« Like an empty fire », premier temps à 0,183 s). Montée lente : rampe de
   // projecteurs sur 12 temps, carte sur 26 temps ; puis raccord sur le drop (16,825 s) et tout le reste au tempo.
-  const P = 60 / MUSIC_BPM, R0 = 0.183, WP = [[0, 0], [R0, 0], [R0 + 12 * P, 3], [R0 + 38 * P, 11], [R0 + 38 * P + 48 * P, IMP], [DURATION, FILM_END]];
+  const P = 60 / MUSIC_BPM, R0 = 0.183, WP = [[0, 0], [R0, 0], [R0 + 12 * P, 3], [R0 + 38 * P, 11], [R0 + 74 * P, CUE.asm + EXT], [R0 + 86 * P, IMP], [DURATION, FILM_END]];   // drop au 38e temps, 36 temps de matchs, assemblage sur 12 temps, logo au 86e
   const warpLong = (t) => { let i = 0; while (i < WP.length - 2 && t >= WP[i + 1][0]) i++; const a = WP[i], b = WP[i + 1]; return a[1] + (t - a[0]) * (b[1] - a[1]) / (b[0] - a[0]); };
   const warp = LONG ? warpLong : warp30;
   return { update, text, blur, prepare, warp, duration: DURATION };
