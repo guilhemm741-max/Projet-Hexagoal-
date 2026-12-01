@@ -1,0 +1,42 @@
+
+== HEXAGOAL_TV_A_L-Hexagone-s-allume_30s_MASTER_H264_R128.mov
+  conteneur mov · 92.7 Mo · 30.000 s · 24.7 Mb/s
+  vidéo h264 High · 1920x1080 · 25/1 i/s · yuv420p · 750 images · progressive · primaires bt709
+  audio pcm_s24le · 48000 Hz · 2 canaux
+  loudness intégré -23.0 LUFS · LRA 6.4 LU · pic vrai -10.9 dBTP
+  noirs ≥ 0,2 s : aucun · gels ≥ 1 s : aucun · luma max 255
+
+== HEXAGOAL_TV_B_Une-seule-destination_30s_MASTER_H264_R128.mov
+  conteneur mov · 92.9 Mo · 30.000 s · 24.8 Mb/s
+  vidéo h264 High · 1920x1080 · 25/1 i/s · yuv420p · 750 images · progressive · primaires bt709
+  audio pcm_s24le · 48000 Hz · 2 canaux
+  loudness intégré -23.0 LUFS · LRA 5.7 LU · pic vrai -10.3 dBTP
+  noirs ≥ 0,2 s : aucun · gels ≥ 1 s : aucun · luma max 254
+
+== HEXAGOAL_TV_A_L-Hexagone-s-allume_30s_WEB.mp4
+  conteneur mov · 47.0 Mo · 30.000 s · 12.5 Mb/s
+  vidéo h264 High · 1920x1080 · 25/1 i/s · yuv420p · 750 images · progressive · primaires bt709
+  audio aac · 48000 Hz · 2 canaux
+  loudness intégré -16.0 LUFS · LRA 6.4 LU · pic vrai -4.2 dBTP
+  noirs ≥ 0,2 s : aucun · gels ≥ 1 s : aucun · luma max 255
+
+== HEXAGOAL_TV_B_Une-seule-destination_30s_WEB.mp4
+  conteneur mov · 46.7 Mo · 30.000 s · 12.5 Mb/s
+  vidéo h264 High · 1920x1080 · 25/1 i/s · yuv420p · 750 images · progressive · primaires bt709
+  audio aac · 48000 Hz · 2 canaux
+  loudness intégré -16.1 LUFS · LRA 5.7 LU · pic vrai -3.6 dBTP
+  noirs ≥ 0,2 s : aucun · gels ≥ 1 s : aucun · luma max 251
+
+== HEXAGOAL_TV_A_L-Hexagone-s-allume_30s_MASTER_ProRes422HQ_R128.mov
+  conteneur mov · 737.1 Mo · 30.000 s · 196.6 Mb/s
+  vidéo prores HQ · 1920x1080 · 25/1 i/s · yuv422p10le · 750 images · progressive · primaires bt709
+  audio pcm_s24le · 48000 Hz · 2 canaux
+  loudness intégré -23.0 LUFS · LRA 6.4 LU · pic vrai -10.9 dBTP
+  noirs ≥ 0,2 s : aucun · gels ≥ 1 s : aucun · luma max 975
+
+== HEXAGOAL_TV_B_Une-seule-destination_30s_MASTER_ProRes422HQ_R128.mov
+  conteneur mov · 738.8 Mo · 30.000 s · 197.0 Mb/s
+  vidéo prores HQ · 1920x1080 · 25/1 i/s · yuv422p10le · 750 images · progressive · primaires bt709
+  audio pcm_s24le · 48000 Hz · 2 canaux
+  loudness intégré -23.0 LUFS · LRA 5.7 LU · pic vrai -10.3 dBTP
+  noirs ≥ 0,2 s : aucun · gels ≥ 1 s : aucun · luma max 965

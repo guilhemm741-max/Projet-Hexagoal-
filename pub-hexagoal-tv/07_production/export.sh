@@ -17,7 +17,7 @@ V=rendu/${X}_video.mov; TAGS="-color_primaries bt709 -color_trc bt709 -colorspac
 # 1. Master ProRes 422 HQ + PCM 24 bits (hors dépôt : trop lourd pour GitHub, régénérable)
 ffmpeg -v error -y -i $V -i rendu/${X}_tv.wav -map 0:v -map 1:a -c:v copy -c:a pcm_s24le -t 30 rendu/${NAME}_MASTER_ProRes422HQ_R128.mov
 # 2. Master de travail H.264 haut débit + PCM (dans le dépôt)
-ffmpeg -v error -y -i $V -i rendu/${X}_tv.wav -map 0:v -map 1:a -vf "limiter=min=16:max=235:planes=1" -c:v libx264 -preset slow -profile:v high -pix_fmt yuv420p -b:v 22M -maxrate 26M -bufsize 44M -g 12 -bf 2 $TAGS -c:a pcm_s24le -t 30 $OUT/${NAME}_MASTER_H264_R128.mov
+ffmpeg -v error -y -i $V -i rendu/${X}_tv.wav -map 0:v -map 1:a -vf "format=yuv420p,limiter=min=16:max=235:planes=1" -c:v libx264 -preset slow -profile:v high -pix_fmt yuv420p -b:v 22M -maxrate 26M -bufsize 44M -g 12 -bf 2 $TAGS -c:a pcm_s24le -t 30 $OUT/${NAME}_MASTER_H264_R128.mov
 # 3. Web / réseaux
 ffmpeg -v error -y -i $V -i rendu/${X}_web.wav -map 0:v -map 1:a -c:v libx264 -preset slow -profile:v high -level 4.1 -pix_fmt yuv420p -crf 17 -maxrate 12M -bufsize 24M -g 50 $TAGS -c:a aac -b:a 256k -movflags +faststart -t 30 $OUT/${NAME}_WEB.mp4
 ls -la $OUT | grep "_${X}_"
