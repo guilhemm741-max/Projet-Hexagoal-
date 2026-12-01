@@ -810,22 +810,31 @@ def build_stand(t, M, col, root):
             rb.sweep(pieces, [(fv + 0.8, fh - th - 0.02), (bv, bh - th - 0.02), (bv, bh - th - 0.05), (fv + 0.8, fh - th - 0.05)], ucol, hfun)
         if roof.get("structure"):
             spaceframe(t, roof, pieces, M, tc, trib, props)
-        elif not und and bv - fv > 6 and not roof.get("translucent"):
-            # Charpente visible sous la couverture : fermes (poutres-consoles) et pannes
-            rib_m = M.color("Charpente", roof.get("structure", "#b9bec4"), 0.55, 0.4)
-            sl = (bh - fh) / ((bv - fv) or 1)
-            hu = lambda v: fh - th + (v - fv) * sl
-            for p in pieces:
+        elif bv - fv > 6 and not roof.get("translucent") and roof.get("ribs", True):
+            # Charpente visible sous la couverture : fermes (poutres-consoles radiales) et pannes,
+            # qui suivent la sous-face réelle (anneau / ondulation compris)
+            rcfg = roof.get("ribs") if isinstance(roof.get("ribs"), dict) else {}
+            rib_m = M.color("Charpente", rcfg.get("color", "#b9bec4"), rcfg.get("rough", 0.55), rcfg.get("metal", 0.4))
+            Hr = roof_under(roof, pieces)
+            spacing, depth = rcfg.get("spacing", 7.5), rcfg.get("depth", 1.6)
+            for pi_, p in enumerate(pieces):
                 Lp = piece_len(p, fv) or 1
-                n = max(1, round(Lp / 7.5))
+                n = max(1, round(Lp / spacing))
                 for i in range(n + 1):
                     tt = min(1.0, max(0.0, i / n))
-                    t0, t1 = max(0.0, tt - 0.2 / Lp), min(1.0, tt + 0.2 / Lp)
-                    rb.prism_local(p, t0, t1, [(fv + 0.8, hu(fv + 0.8)), (bv, hu(bv)), (bv, hu(bv) - 1.6),
-                                               (fv + 0.8, hu(fv + 0.8) - 0.45)], rib_m)
-                for k in range(1, 5):
-                    v = fv + 0.8 + (bv - fv - 0.8) * k / 5
-                    rb.box_local(p, 0, 1, v - 0.12, v + 0.12, hu(v) - 0.35, hu(v), rib_m)
+                    t0, t1 = max(0.0, tt - rcfg.get("width", 0.4) / 2 / Lp), min(1.0, tt + rcfg.get("width", 0.4) / 2 / Lp)
+                    tm = (t0 + t1) / 2
+                    vv = [fv + 0.8 + (bv - fv - 0.8) * k / 6 for k in range(7)]
+                    top = [(v, Hr(pi_, tm, v) + th - th) for v in vv]
+                    bot = [(v, Hr(pi_, tm, v) - (0.45 + (depth - 0.45) * k / 6)) for k, v in enumerate(vv)]
+                    rb.prism_local(p, t0, t1, top + list(reversed(bot)), rib_m)
+                for k in range(1, rcfg.get("purlins", 5)):
+                    v = fv + 0.8 + (bv - fv - 0.8) * k / rcfg.get("purlins", 5)
+                    m_ = max(2, round(Lp / 3))
+                    for j in range(m_):
+                        ta, tb_ = j / m_, (j + 1) / m_
+                        h = (Hr(pi_, ta, v) + Hr(pi_, tb_, v)) / 2
+                        rb.box_local(p, ta, tb_, v - 0.12, v + 0.12, h - 0.35, h, rib_m)
         rb.build(f"Toit_{t['id']}", tc, trib, {**props, "kind": "roof"})
         cb = MB()
         for c in roof["columns"]:
