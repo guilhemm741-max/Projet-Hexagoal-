@@ -14,11 +14,12 @@
   "#5b2b86",
   "#f2f0f4"
  ],
- "notes": "Bol ovale hérité de l'ancienne piste : virages semi-circulaires à ~25 m des lignes de but, côtés à ~10 m. Couronne de toiture en membrane blanche portée par des mâts et haubans. Tribunes d'honneur à balcon supérieur sur la partie centrale des côtés. Sièges violets (identité du TFC). Noms des tribunes simplifiés (+X vers l'ESE).",
+ "notes": "Bol continu (angles garnis) en rectangle arrondi, fronts à 7-9 m du terrain. Tribunes Honneur Nord (Just Fontaine) et Honneur Sud à deux niveaux (balcon ajouté lors de la restructuration 2013-2016), virages Est (Brice-Taton) et Ouest (Christophe-Revault) à un niveau. Toiture continue en membrane textile blanche (1998, remplacée depuis) formant un anneau ovale, ouverture elliptique ; toit propre en sheds au-dessus de la tribune d'honneur nord. Sièges violets et blancs avec inscriptions TFC (2007). +X vers l'ESE.",
  "sources": [
-  "Imagerie Esri World Imagery (zoom 18, image redressée et mesurée)",
-  "StadiumDB — Stadium de Toulouse",
-  "UEFA — Stadium de Toulouse",
+  "Imagerie Esri World Imagery (zoom 18, redressée de bearing-90 et mesurée : fronts, anneau de toiture, ombres portées)",
+  "Wikipédia FR — Stadium de Toulouse (sièges violet et blanc avec inscriptions TFC, travaux 1998/2016/2023, 33 150 places)",
+  "Plan de places public (Honneur Nord/Sud à niveaux inférieur et supérieur, Virages Est/Ouest)",
+  "Serge Ferrari — re-toiture en membrane textile remplaçant la membrane Verseidag de 1998",
   "OpenStreetMap way/534217397"
  ],
  "pitch": {
@@ -26,16 +27,16 @@
   "width": 68
  },
  "front": {
-  "north": 10,
-  "south": 10,
-  "east": 25,
-  "west": 25
+  "north": 7,
+  "south": 8,
+  "east": 9,
+  "west": 9
  },
  "corners": {
-  "ne": 42,
-  "nw": 42,
-  "se": 42,
-  "sw": 42
+  "ne": 28,
+  "nw": 28,
+  "se": 28,
+  "sw": 28
  },
  "defaults": {
   "tier": {
@@ -50,7 +51,7 @@
  "stands": [
   {
    "id": "HNO",
-   "name": "Tribune Honneur Nord",
+   "name": "Tribune Honneur Nord (Just Fontaine)",
    "pieces": [
     {
      "piece": "corner:ne",
@@ -97,34 +98,63 @@
     ],
     "pattern": "mix",
     "weights": [
-     0.94,
-     0.06
+     0.95,
+     0.05
     ]
    },
    "roof": {
     "type": "cantilever",
     "frontV": -1,
-    "frontH": 24,
-    "backV": 33,
-    "backH": 22,
-    "thickness": 0.8,
-    "fascia": 1.6,
-    "color": "#f6f6f4",
-    "underside": "#eeeeec",
+    "frontH": 32,
+    "backV": 35,
+    "backH": 31,
+    "thickness": 0.6,
+    "fascia": 1.2,
+    "color": "#f7f7f4",
+    "underside": "#ecebe6",
     "translucent": false,
     "ribs": {
-     "color": "#d7d9db",
-     "spacing": 8,
-     "depth": 2.4,
+     "color": "#c9ccd0",
+     "spacing": 9,
+     "depth": 2.2,
      "width": 0.45,
-     "purlins": 5
+     "purlins": 6
+    },
+    "ring": {
+     "semi": [
+      80,
+      43
+     ],
+     "pow": 1.0,
+     "front": {
+      "side": [
+       32,
+       32
+      ],
+      "end": 29
+     },
+     "back": {
+      "side": [
+       31,
+       31
+      ],
+      "end": 24
+     }
+    },
+    "opening": {
+     "semi": [
+      80,
+      43
+     ],
+     "exp": 2.6
     }
    },
    "facade": {
     "material": "concrete",
-    "color": "#c9c3ba",
-    "height": 17
-   }
+    "color": "#cfc9c0",
+    "height": 20
+   },
+   "focal": 8
   },
   {
    "id": "HSU",
@@ -172,38 +202,67 @@
     ],
     "pattern": "mix",
     "weights": [
-     0.94,
-     0.06
+     0.95,
+     0.05
     ]
    },
    "roof": {
     "type": "cantilever",
     "frontV": -1,
-    "frontH": 24,
-    "backV": 33,
-    "backH": 22,
-    "thickness": 0.8,
-    "fascia": 1.6,
-    "color": "#f6f6f4",
-    "underside": "#eeeeec",
+    "frontH": 32,
+    "backV": 35,
+    "backH": 31,
+    "thickness": 0.6,
+    "fascia": 1.2,
+    "color": "#f7f7f4",
+    "underside": "#ecebe6",
     "translucent": false,
     "ribs": {
-     "color": "#d7d9db",
-     "spacing": 8,
-     "depth": 2.4,
+     "color": "#c9ccd0",
+     "spacing": 9,
+     "depth": 2.2,
      "width": 0.45,
-     "purlins": 5
+     "purlins": 6
+    },
+    "ring": {
+     "semi": [
+      80,
+      43
+     ],
+     "pow": 1.0,
+     "front": {
+      "side": [
+       32,
+       32
+      ],
+      "end": 29
+     },
+     "back": {
+      "side": [
+       31,
+       31
+      ],
+      "end": 24
+     }
+    },
+    "opening": {
+     "semi": [
+      80,
+      43
+     ],
+     "exp": 2.6
     }
    },
    "facade": {
     "material": "concrete",
-    "color": "#c9c3ba",
-    "height": 17
-   }
+    "color": "#cfc9c0",
+    "height": 20
+   },
+   "focal": 8
   },
   {
    "id": "VOU",
-   "name": "Virage Ouest",
+   "name": "Virage Ouest (Christophe-Revault)",
    "pieces": [
     {
      "piece": "corner:nw",
@@ -218,7 +277,7 @@
    "tiers": [
     {
      "name": "Virage",
-     "rows": 36,
+     "rows": 42,
      "blockPrefix": "VO",
      "firstRowHeight": 1.2,
      "vomitory": {
@@ -236,38 +295,67 @@
     ],
     "pattern": "mix",
     "weights": [
-     0.94,
-     0.06
+     0.95,
+     0.05
     ]
    },
    "roof": {
     "type": "cantilever",
     "frontV": -1,
-    "frontH": 24,
-    "backV": 33,
-    "backH": 22,
-    "thickness": 0.8,
-    "fascia": 1.6,
-    "color": "#f6f6f4",
-    "underside": "#eeeeec",
+    "frontH": 29,
+    "backV": 35,
+    "backH": 24,
+    "thickness": 0.6,
+    "fascia": 1.2,
+    "color": "#f7f7f4",
+    "underside": "#ecebe6",
     "translucent": false,
     "ribs": {
-     "color": "#d7d9db",
-     "spacing": 8,
-     "depth": 2.4,
+     "color": "#c9ccd0",
+     "spacing": 9,
+     "depth": 2.2,
      "width": 0.45,
-     "purlins": 5
+     "purlins": 6
+    },
+    "ring": {
+     "semi": [
+      80,
+      43
+     ],
+     "pow": 1.0,
+     "front": {
+      "side": [
+       32,
+       32
+      ],
+      "end": 29
+     },
+     "back": {
+      "side": [
+       31,
+       31
+      ],
+      "end": 24
+     }
+    },
+    "opening": {
+     "semi": [
+      80,
+      43
+     ],
+     "exp": 2.6
     }
    },
    "facade": {
     "material": "concrete",
-    "color": "#c9c3ba",
-    "height": 17
-   }
+    "color": "#cfc9c0",
+    "height": 20
+   },
+   "focal": 8
   },
   {
    "id": "VES",
-   "name": "Virage Est",
+   "name": "Virage Est (Brice-Taton)",
    "pieces": [
     {
      "piece": "corner:se",
@@ -282,7 +370,7 @@
    "tiers": [
     {
      "name": "Virage",
-     "rows": 36,
+     "rows": 42,
      "blockPrefix": "VE",
      "firstRowHeight": 1.2,
      "vomitory": {
@@ -300,34 +388,63 @@
     ],
     "pattern": "mix",
     "weights": [
-     0.94,
-     0.06
+     0.95,
+     0.05
     ]
    },
    "roof": {
     "type": "cantilever",
     "frontV": -1,
-    "frontH": 24,
-    "backV": 33,
-    "backH": 22,
-    "thickness": 0.8,
-    "fascia": 1.6,
-    "color": "#f6f6f4",
-    "underside": "#eeeeec",
+    "frontH": 29,
+    "backV": 35,
+    "backH": 24,
+    "thickness": 0.6,
+    "fascia": 1.2,
+    "color": "#f7f7f4",
+    "underside": "#ecebe6",
     "translucent": false,
     "ribs": {
-     "color": "#d7d9db",
-     "spacing": 8,
-     "depth": 2.4,
+     "color": "#c9ccd0",
+     "spacing": 9,
+     "depth": 2.2,
      "width": 0.45,
-     "purlins": 5
+     "purlins": 6
+    },
+    "ring": {
+     "semi": [
+      80,
+      43
+     ],
+     "pow": 1.0,
+     "front": {
+      "side": [
+       32,
+       32
+      ],
+      "end": 29
+     },
+     "back": {
+      "side": [
+       31,
+       31
+      ],
+      "end": 24
+     }
+    },
+    "opening": {
+     "semi": [
+      80,
+      43
+     ],
+     "exp": 2.6
     }
    },
    "facade": {
     "material": "concrete",
-    "color": "#c9c3ba",
-    "height": 17
-   }
+    "color": "#cfc9c0",
+    "height": 20
+   },
+   "focal": 8
   }
  ],
  "field": {
