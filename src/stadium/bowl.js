@@ -171,7 +171,7 @@ function seatColorIndex(seats, ctx, hash) {
   }
   switch (seats.pattern ?? 'solid') {
     case 'mix': {
-      const w = seats.weights ?? seats.colors.map(() => 1);
+      const w = seats.tierWeights?.[ctx.tier] ?? seats.weights ?? seats.colors.map(() => 1);
       const tot = w.reduce((a, b) => a + b, 0);
       let x = hash * tot;
       for (let i = 0; i < n; i++) { x -= w[i]; if (x <= 0) return i; }

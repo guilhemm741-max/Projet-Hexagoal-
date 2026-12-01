@@ -314,7 +314,7 @@ def pitch_image(layout, ppm=20):
     X, Y = np.meshgrid(xs, zs)
     img = np.zeros((h, w, 4), np.float32)
     img[..., 3] = 1
-    g1, g2, g0 = np.array(hex_rgb("#2a7d19")), np.array(hex_rgb("#1d5e12")), np.array(hex_rgb("#1a5411"))
+    g1, g2, g0 = np.array(hex_rgb("#25701a")), np.array(hex_rgb("#195311")), np.array(hex_rgb("#174c10"))
     img[..., :3] = g0
     # bandes de tonte : bords légèrement adoucis (le rouleau ne trace pas une arête nette)
     mowing = layout.get("field", {}).get("mowing", "stripes")
@@ -652,10 +652,15 @@ def spaceframe(t, roof, pieces, M, col, parent, props, render=True):
             for k in range(nv + 1):
                 if j < nt:
                     tb.add(T[j][k], T[j + 1][k], 0.1 * bk)
-                if k < nv:
+                if k < nv and sf.get("pattern") != "diagrid":
                     tb.add(T[j][k], T[j][k + 1], 0.1 * bk)
                 if j < nt and k < nv:
-                    tb.add(T[j][k], T[j + 1][k + 1] if (j + k) % 2 == 0 else T[j + 1][k], 0.07 * bk)
+                    if sf.get("pattern") == "diagrid":
+                        # maille en losanges triangulés (diagonales croisées), comme la sous-face du Vélodrome
+                        tb.add(T[j][k], T[j + 1][k + 1], 0.085 * bk)
+                        tb.add(T[j + 1][k], T[j][k + 1], 0.085 * bk)
+                    else:
+                        tb.add(T[j][k], T[j + 1][k + 1] if (j + k) % 2 == 0 else T[j + 1][k], 0.07 * bk)
         for j in range(nt):
             for k in range(nv):
                 b = Bn[j][k]
@@ -1084,6 +1089,10 @@ def build_field(layout, M, col, root, render):
         scr = led_material(f"Ecran_{i}", text_texture(s.get("text", layout.get("name", "")), [s.get("color", "#0c1e3a")], 1024, 576, f"ecran_{layout['id']}_{i}"), 3.0)
         sb.face(vs, scr, [(0, 0), (1, 0), (1, 1), (0, 1)])
         if s.get("hang"):
+            # drapeau suspendu : même visuel au revers (pas de dos noir vu depuis les tribunes derrière)
+            bc = c - n * 0.26
+            vb = [sb.bm.verts.new(bc + right * sx * s["w"] / 2 + UP * sz * s["h"] / 2) for sx, sz in ((1, -1), (-1, -1), (-1, 1), (1, 1))]
+            sb.face(vb, scr, [(0, 0), (1, 0), (1, 1), (0, 1)])
             for sx in (-0.4, 0.4):
                 b0 = c + right * sx * s["w"] + UP * (s["h"] / 2 + 0.3)
                 sb.box(b0 + UP * s["hang"] / 2, (0.05, 0.05, s["hang"]), M.steel_dark, rot_z=yaw)

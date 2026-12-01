@@ -1,617 +1,627 @@
 {
- "version": 2,
- "id": "marseille",
- "name": "Stade Vélodrome",
- "city": "Marseille",
- "club": "OLYMPIQUE DE MARSEILLE",
- "capacity": 66312,
- "location": {
-  "lat": 43.2698,
-  "lon": 5.3959
- },
- "bearing": 152.0,
- "clubColors": [
-  "#5bb4e5",
-  "#f2f4f6"
- ],
- "notes": "Couverture intégrale (2014) en membrane blanche ondulée, ouverture ovale d'environ 130 × 84 m mesurée sur l'imagerie ; angles comblés, Ganay (la plus haute, ~43 m) et Jean-Bouin à deux niveaux, virages Nord et Sud à deux niveaux. Sièges bleu ciel et blancs. Capacités StadiumDB : Ganay 22 321, Jean-Bouin 18 851, virages ~12 940 chacun. +X vers le virage Sud (SSE). Sous-face : charpente tridimensionnelle triangulée gris clair avec spots encastrés ; pelouse tondue en damier ; drapeaux bleu ciel et blanc dans les virages (référence : visite 3D de la billetterie).",
- "sources": [
-  "Imagerie Esri World Imagery (zoom 18, image redressée et mesurée)",
-  "StadiumDB — Orange Vélodrome (capacités par tribune)",
-  "Provence7 — Stade Vélodrome",
-  "OpenStreetMap way/172853962"
- ],
- "pitch": {
-  "length": 105,
-  "width": 68
- },
- "front": {
-  "north": 9,
-  "south": 9,
-  "east": 13,
-  "west": 13
- },
- "corners": {
-  "ne": 26,
-  "nw": 26,
-  "se": 26,
-  "sw": 26
- },
- "defaults": {
-  "tier": {
-   "tread": 0.8,
-   "cValue": 0.09,
-   "aisleWidth": 1.1,
-   "seatWidth": 0.5,
-   "rowLabels": "numbers",
-   "blockLength": 15
-  }
- },
- "stands": [
-  {
-   "id": "GAN",
-   "name": "Tribune Ganay",
-   "pieces": [
-    {
-     "piece": "corner:ne",
-     "from": 0.5
-    },
-    {
-     "piece": "north"
-    },
-    {
-     "piece": "corner:nw",
-     "to": 0.5
-    }
-   ],
-   "tiers": [
-    {
-     "name": "Ganay bas",
-     "rows": 32,
-     "blockPrefix": "G",
-     "firstRowHeight": 1.3,
-     "vomitory": {
-      "fromRow": 13,
-      "rows": 3,
-      "width": 2.4,
-      "everyBlocks": 2
-     },
-     "boxes": {
-      "height": 3.6
-     }
-    },
-    {
-     "name": "Ganay milieu",
-     "rows": 14,
-     "blockPrefix": "GM",
-     "overhang": 4,
-     "clearance": 5.5,
-     "fasciaColor": "#eef0f2",
-     "boxes": {
-      "height": 3.4
-     }
-    },
-    {
-     "name": "Ganay haut",
-     "rows": 25,
-     "blockPrefix": "GH",
-     "overhang": 5,
-     "clearance": 5.5,
-     "fasciaColor": "#eef0f2"
-    }
-   ],
-   "seats": {
-    "colors": [
-     "#5bb4e5",
-     "#f2f4f6"
-    ],
-    "pattern": "mix",
-    "weights": [
-     0.94,
-     0.06
-    ]
-   },
-   "roof": {
-    "type": "cantilever",
-    "frontV": -1,
-    "frontH": 55,
-    "backV": 58,
-    "backH": 45,
-    "thickness": 1.5,
-    "fascia": 0.6,
-    "color": "#f7f7f5",
-    "underside": "#d6d8da",
-    "translucent": false,
-    "structure": {
-     "module": 7.5,
-     "depth": 3.2,
-     "color": "#b4b8bc",
-     "spotRows": [
-      0,
-      0.2,
-      0.4,
-      0.6,
-      0.8
-     ],
-     "struts": {
-      "every": 26,
-      "spread": 4.5,
-      "reach": 14,
-      "radius": 0.6
-     },
-     "spotDensity": 0.8,
-     "edgeSpots": 1,
-     "chords": [
-      0.25,
-      0.6
-     ],
-     "bar": 2.2,
-     "spotSize": 1.6,
-     "spotStrength": 70
-    },
-    "ring": {
-     "semi": [
-      65.5,
-      43.0
-     ],
-     "pow": 1.6,
-     "front": {
-      "side": [
-       57,
-       54
-      ],
-      "end": 42
-     },
-     "back": {
-      "side": [
-       46,
-       44
-      ],
-      "end": 36
-     }
-    }
-   },
-   "facade": {
-    "material": "mesh",
-    "color": "#e9eaea",
-    "height": 30
-   }
+  "version": 2,
+  "id": "marseille",
+  "name": "Stade Vélodrome",
+  "city": "Marseille",
+  "club": "OLYMPIQUE DE MARSEILLE",
+  "capacity": 66312,
+  "location": {
+    "lat": 43.2698,
+    "lon": 5.3959
   },
-  {
-   "id": "JBO",
-   "name": "Tribune Jean-Bouin",
-   "pieces": [
-    {
-     "piece": "corner:sw",
-     "from": 0.5
-    },
-    {
-     "piece": "south"
-    },
-    {
-     "piece": "corner:se",
-     "to": 0.5
-    }
-   ],
-   "tiers": [
-    {
-     "name": "Jean-Bouin bas",
-     "rows": 31,
-     "blockPrefix": "J",
-     "firstRowHeight": 1.3,
-     "vomitory": {
-      "fromRow": 13,
-      "rows": 3,
-      "width": 2.4,
-      "everyBlocks": 2
-     },
-     "boxes": {
-      "height": 3.4
-     }
-    },
-    {
-     "name": "Jean-Bouin milieu",
-     "rows": 14,
-     "blockPrefix": "JM",
-     "overhang": 4,
-     "clearance": 5.5,
-     "fasciaColor": "#eef0f2",
-     "boxes": {
-      "height": 3.4
-     }
-    },
-    {
-     "name": "Jean-Bouin haut",
-     "rows": 21,
-     "blockPrefix": "JH",
-     "overhang": 5,
-     "clearance": 5.5,
-     "fasciaColor": "#eef0f2"
-    }
-   ],
-   "seats": {
-    "colors": [
-     "#5bb4e5",
-     "#f2f4f6"
-    ],
-    "pattern": "mix",
-    "weights": [
-     0.94,
-     0.06
-    ]
-   },
-   "roof": {
-    "type": "cantilever",
-    "frontV": -1,
-    "frontH": 55,
-    "backV": 58,
-    "backH": 45,
-    "thickness": 1.5,
-    "fascia": 0.6,
-    "color": "#f7f7f5",
-    "underside": "#d6d8da",
-    "translucent": false,
-    "structure": {
-     "module": 7.5,
-     "depth": 3.2,
-     "color": "#b4b8bc",
-     "spotRows": [
-      0,
-      0.2,
-      0.4,
-      0.6,
-      0.8
-     ],
-     "struts": {
-      "every": 26,
-      "spread": 4.5,
-      "reach": 14,
-      "radius": 0.6
-     },
-     "spotDensity": 0.8,
-     "edgeSpots": 1,
-     "chords": [
-      0.25,
-      0.6
-     ],
-     "bar": 2.2,
-     "spotSize": 1.6,
-     "spotStrength": 70
-    },
-    "ring": {
-     "semi": [
-      65.5,
-      43.0
-     ],
-     "pow": 1.6,
-     "front": {
-      "side": [
-       57,
-       54
-      ],
-      "end": 42
-     },
-     "back": {
-      "side": [
-       46,
-       44
-      ],
-      "end": 36
-     }
-    }
-   },
-   "facade": {
-    "material": "mesh",
-    "color": "#e9eaea",
-    "height": 30
-   }
-  },
-  {
-   "id": "VNO",
-   "name": "Virage Nord – Patrice de Peretti",
-   "pieces": [
-    {
-     "piece": "corner:nw",
-     "from": 0.5
-    },
-    {
-     "piece": "west"
-    },
-    {
-     "piece": "corner:sw",
-     "to": 0.5
-    }
-   ],
-   "tiers": [
-    {
-     "name": "Virage bas",
-     "rows": 32,
-     "blockPrefix": "VN",
-     "firstRowHeight": 1.1,
-     "vomitory": {
-      "fromRow": 14,
-      "rows": 3,
-      "width": 2.4,
-      "everyBlocks": 2
-     }
-    },
-    {
-     "name": "Virage haut",
-     "rows": 30,
-     "blockPrefix": "VNH",
-     "overhang": 5,
-     "clearance": 5.5,
-     "fasciaColor": "#eef0f2"
-    }
-   ],
-   "seats": {
-    "colors": [
-     "#5bb4e5",
-     "#f2f4f6"
-    ],
-    "pattern": "mix",
-    "weights": [
-     0.94,
-     0.06
-    ]
-   },
-   "roof": {
-    "type": "cantilever",
-    "frontV": -1,
-    "frontH": 42,
-    "backV": 58,
-    "backH": 36,
-    "thickness": 1.5,
-    "fascia": 0.6,
-    "color": "#f7f7f5",
-    "underside": "#d6d8da",
-    "translucent": false,
-    "structure": {
-     "module": 7.5,
-     "depth": 3.2,
-     "color": "#b4b8bc",
-     "spotRows": [
-      0,
-      0.2,
-      0.4,
-      0.6,
-      0.8
-     ],
-     "struts": {
-      "every": 26,
-      "spread": 4.5,
-      "reach": 14,
-      "radius": 0.6
-     },
-     "spotDensity": 0.8,
-     "edgeSpots": 1,
-     "chords": [
-      0.25,
-      0.6
-     ],
-     "bar": 2.2,
-     "spotSize": 1.6,
-     "spotStrength": 70
-    },
-    "ring": {
-     "semi": [
-      65.5,
-      43.0
-     ],
-     "pow": 1.6,
-     "front": {
-      "side": [
-       57,
-       54
-      ],
-      "end": 42
-     },
-     "back": {
-      "side": [
-       46,
-       44
-      ],
-      "end": 36
-     }
-    }
-   },
-   "facade": {
-    "material": "mesh",
-    "color": "#e9eaea",
-    "height": 30
-   },
-   "standing": 0.8
-  },
-  {
-   "id": "VSU",
-   "name": "Virage Sud – Chevalier Roze",
-   "pieces": [
-    {
-     "piece": "corner:se",
-     "from": 0.5
-    },
-    {
-     "piece": "east"
-    },
-    {
-     "piece": "corner:ne",
-     "to": 0.5
-    }
-   ],
-   "tiers": [
-    {
-     "name": "Virage bas",
-     "rows": 32,
-     "blockPrefix": "VS",
-     "firstRowHeight": 1.1,
-     "vomitory": {
-      "fromRow": 14,
-      "rows": 3,
-      "width": 2.4,
-      "everyBlocks": 2
-     }
-    },
-    {
-     "name": "Virage haut",
-     "rows": 30,
-     "blockPrefix": "VSH",
-     "overhang": 5,
-     "clearance": 5.5,
-     "fasciaColor": "#eef0f2"
-    }
-   ],
-   "seats": {
-    "colors": [
-     "#5bb4e5",
-     "#f2f4f6"
-    ],
-    "pattern": "mix",
-    "weights": [
-     0.94,
-     0.06
-    ]
-   },
-   "roof": {
-    "type": "cantilever",
-    "frontV": -1,
-    "frontH": 42,
-    "backV": 58,
-    "backH": 36,
-    "thickness": 1.5,
-    "fascia": 0.6,
-    "color": "#f7f7f5",
-    "underside": "#d6d8da",
-    "translucent": false,
-    "structure": {
-     "module": 7.5,
-     "depth": 3.2,
-     "color": "#b4b8bc",
-     "spotRows": [
-      0,
-      0.2,
-      0.4,
-      0.6,
-      0.8
-     ],
-     "struts": {
-      "every": 26,
-      "spread": 4.5,
-      "reach": 14,
-      "radius": 0.6
-     },
-     "spotDensity": 0.8,
-     "edgeSpots": 1,
-     "chords": [
-      0.25,
-      0.6
-     ],
-     "bar": 2.2,
-     "spotSize": 1.6,
-     "spotStrength": 70
-    },
-    "ring": {
-     "semi": [
-      65.5,
-      43.0
-     ],
-     "pow": 1.6,
-     "front": {
-      "side": [
-       57,
-       54
-      ],
-      "end": 42
-     },
-     "back": {
-      "side": [
-       46,
-       44
-      ],
-      "end": 36
-     }
-    }
-   },
-   "facade": {
-    "material": "mesh",
-    "color": "#e9eaea",
-    "height": 30
-   },
-   "standing": 0.8
-  }
- ],
- "field": {
-  "dugouts": {
-   "side": "south",
-   "gap": 12,
-   "length": 11,
-   "distance": 4.5,
-   "color": "#0e2a47"
-  },
-  "boardText": "OLYMPIQUE DE MARSEILLE",
-  "mowing": "check",
-  "boardTexts": [
-   "OLYMPIQUE DE MARSEILLE",
-   "DROIT AU BUT",
-   "MARSEILLE",
-   "LIGUE 1"
+  "bearing": 152.0,
+  "clubColors": [
+    "#5bb4e5",
+    "#f2f4f6"
   ],
-  "boardColors": [
-   "#0d3b8c",
-   "#0a2a66",
-   "#0d3b8c",
-   "#14161a"
+  "notes": "Couverture intégrale (2014) en membrane blanche ondulée, ouverture ovale d'environ 130 × 84 m mesurée sur l'imagerie ; angles comblés, Ganay (la plus haute, ~43 m) et Jean-Bouin à deux niveaux, virages Nord et Sud à deux niveaux. Sièges bleu ciel et blancs. Capacités StadiumDB : Ganay 22 321, Jean-Bouin 18 851, virages ~12 940 chacun. +X vers le virage Sud (SSE). Sous-face : charpente tridimensionnelle triangulée gris clair avec spots encastrés ; pelouse tondue en damier ; drapeaux bleu ciel et blanc dans les virages (référence : visite 3D de la billetterie).",
+  "sources": [
+    "Imagerie Esri World Imagery (zoom 18, image redressée et mesurée)",
+    "StadiumDB — Orange Vélodrome (capacités par tribune)",
+    "Provence7 — Stade Vélodrome",
+    "OpenStreetMap way/172853962"
   ],
-  "banners": false
- },
- "screens": [
-  {
-   "x": 62,
-   "y": 21,
-   "z": 40,
-   "w": 7.5,
-   "h": 6,
-   "yaw": -122.8,
-   "text": "OM",
-   "color": "#f4f6f8",
-   "hang": 9
+  "pitch": {
+    "length": 105,
+    "width": 68
   },
-  {
-   "x": -62,
-   "y": 21,
-   "z": 40,
-   "w": 7.5,
-   "h": 6,
-   "yaw": 122.8,
-   "text": "OM",
-   "color": "#f4f6f8",
-   "hang": 9
+  "front": {
+    "north": 9,
+    "south": 9,
+    "east": 13,
+    "west": 13
   },
-  {
-   "x": 62,
-   "y": 21,
-   "z": -40,
-   "w": 7.5,
-   "h": 6,
-   "yaw": -57.2,
-   "text": "OM",
-   "color": "#f4f6f8",
-   "hang": 9
+  "corners": {
+    "ne": 26,
+    "nw": 26,
+    "se": 26,
+    "sw": 26
   },
-  {
-   "x": -62,
-   "y": 21,
-   "z": -40,
-   "w": 7.5,
-   "h": 6,
-   "yaw": 57.2,
-   "text": "OM",
-   "color": "#f4f6f8",
-   "hang": 9
-  }
- ],
- "kit": {
-  "home": "#f4f6f8",
-  "alt": "#5bb4e5"
- },
- "crowd": {}
+  "defaults": {
+    "tier": {
+      "tread": 0.8,
+      "cValue": 0.09,
+      "aisleWidth": 1.1,
+      "seatWidth": 0.5,
+      "rowLabels": "numbers",
+      "blockLength": 15
+    }
+  },
+  "stands": [
+    {
+      "id": "GAN",
+      "name": "Tribune Ganay",
+      "pieces": [
+        {
+          "piece": "corner:ne",
+          "from": 0.5
+        },
+        {
+          "piece": "north"
+        },
+        {
+          "piece": "corner:nw",
+          "to": 0.5
+        }
+      ],
+      "tiers": [
+        {
+          "name": "Ganay bas",
+          "rows": 32,
+          "blockPrefix": "G",
+          "firstRowHeight": 1.3,
+          "vomitory": {
+            "fromRow": 13,
+            "rows": 3,
+            "width": 2.4,
+            "everyBlocks": 2
+          },
+          "boxes": {
+            "height": 3.6
+          }
+        },
+        {
+          "name": "Ganay milieu",
+          "rows": 14,
+          "blockPrefix": "GM",
+          "overhang": 4,
+          "clearance": 5.5,
+          "fasciaColor": "#eef0f2",
+          "boxes": {
+            "height": 3.4
+          }
+        },
+        {
+          "name": "Ganay haut",
+          "rows": 25,
+          "blockPrefix": "GH",
+          "overhang": 5,
+          "clearance": 5.5,
+          "fasciaColor": "#eef0f2"
+        }
+      ],
+      "seats": {
+        "colors": [
+          "#5bb4e5",
+          "#f2f4f6"
+        ],
+        "pattern": "mix",
+        "weights": [
+          0.94,
+          0.06
+        ]
+      },
+      "roof": {
+        "type": "cantilever",
+        "frontV": -1,
+        "frontH": 55,
+        "backV": 58,
+        "backH": 45,
+        "thickness": 1.5,
+        "fascia": 0.6,
+        "color": "#f7f7f5",
+        "underside": "#a9adb1",
+        "translucent": false,
+        "structure": {
+          "module": 5.0,
+          "depth": 3.2,
+          "color": "#b4b8bc",
+          "spotRows": [
+            0,
+            0.32
+          ],
+          "struts": {
+            "every": 26,
+            "spread": 4.5,
+            "reach": 14,
+            "radius": 0.6
+          },
+          "spotDensity": 1.0,
+          "edgeSpots": 2,
+          "chords": [
+            0.25,
+            0.6
+          ],
+          "bar": 1.5,
+          "spotSize": 1.3,
+          "spotStrength": 80,
+          "pattern": "diagrid"
+        },
+        "ring": {
+          "semi": [
+            65.5,
+            43.0
+          ],
+          "pow": 1.6,
+          "front": {
+            "side": [
+              57,
+              54
+            ],
+            "end": 42
+          },
+          "back": {
+            "side": [
+              46,
+              44
+            ],
+            "end": 36
+          }
+        }
+      },
+      "facade": {
+        "material": "mesh",
+        "color": "#e9eaea",
+        "height": 30
+      }
+    },
+    {
+      "id": "JBO",
+      "name": "Tribune Jean-Bouin",
+      "pieces": [
+        {
+          "piece": "corner:sw",
+          "from": 0.5
+        },
+        {
+          "piece": "south"
+        },
+        {
+          "piece": "corner:se",
+          "to": 0.5
+        }
+      ],
+      "tiers": [
+        {
+          "name": "Jean-Bouin bas",
+          "rows": 31,
+          "blockPrefix": "J",
+          "firstRowHeight": 1.3,
+          "vomitory": {
+            "fromRow": 13,
+            "rows": 3,
+            "width": 2.4,
+            "everyBlocks": 2
+          },
+          "boxes": {
+            "height": 3.4
+          }
+        },
+        {
+          "name": "Jean-Bouin milieu",
+          "rows": 14,
+          "blockPrefix": "JM",
+          "overhang": 4,
+          "clearance": 5.5,
+          "fasciaColor": "#eef0f2",
+          "boxes": {
+            "height": 3.4
+          }
+        },
+        {
+          "name": "Jean-Bouin haut",
+          "rows": 21,
+          "blockPrefix": "JH",
+          "overhang": 5,
+          "clearance": 5.5,
+          "fasciaColor": "#eef0f2"
+        }
+      ],
+      "seats": {
+        "colors": [
+          "#5bb4e5",
+          "#f2f4f6"
+        ],
+        "pattern": "mix",
+        "weights": [
+          0.94,
+          0.06
+        ]
+      },
+      "roof": {
+        "type": "cantilever",
+        "frontV": -1,
+        "frontH": 55,
+        "backV": 58,
+        "backH": 45,
+        "thickness": 1.5,
+        "fascia": 0.6,
+        "color": "#f7f7f5",
+        "underside": "#a9adb1",
+        "translucent": false,
+        "structure": {
+          "module": 5.0,
+          "depth": 3.2,
+          "color": "#b4b8bc",
+          "spotRows": [
+            0,
+            0.32
+          ],
+          "struts": {
+            "every": 26,
+            "spread": 4.5,
+            "reach": 14,
+            "radius": 0.6
+          },
+          "spotDensity": 1.0,
+          "edgeSpots": 2,
+          "chords": [
+            0.25,
+            0.6
+          ],
+          "bar": 1.5,
+          "spotSize": 1.3,
+          "spotStrength": 80,
+          "pattern": "diagrid"
+        },
+        "ring": {
+          "semi": [
+            65.5,
+            43.0
+          ],
+          "pow": 1.6,
+          "front": {
+            "side": [
+              57,
+              54
+            ],
+            "end": 42
+          },
+          "back": {
+            "side": [
+              46,
+              44
+            ],
+            "end": 36
+          }
+        }
+      },
+      "facade": {
+        "material": "mesh",
+        "color": "#e9eaea",
+        "height": 30
+      }
+    },
+    {
+      "id": "VNO",
+      "name": "Virage Nord – Patrice de Peretti",
+      "pieces": [
+        {
+          "piece": "corner:nw",
+          "from": 0.5
+        },
+        {
+          "piece": "west"
+        },
+        {
+          "piece": "corner:sw",
+          "to": 0.5
+        }
+      ],
+      "tiers": [
+        {
+          "name": "Virage bas",
+          "rows": 32,
+          "blockPrefix": "VN",
+          "firstRowHeight": 1.1,
+          "vomitory": {
+            "fromRow": 14,
+            "rows": 3,
+            "width": 2.4,
+            "everyBlocks": 2
+          }
+        },
+        {
+          "name": "Virage haut",
+          "rows": 30,
+          "blockPrefix": "VNH",
+          "overhang": 5,
+          "clearance": 5.5,
+          "fasciaColor": "#eef0f2"
+        }
+      ],
+      "seats": {
+        "colors": [
+          "#5bb4e5",
+          "#f2f4f6",
+          "#e8762c"
+        ],
+        "pattern": "mix",
+        "weights": [
+          0.94,
+          0.06,
+          0
+        ],
+        "tierWeights": {
+          "1": [
+            0.04,
+            0.02,
+            0.94
+          ]
+        }
+      },
+      "roof": {
+        "type": "cantilever",
+        "frontV": -1,
+        "frontH": 42,
+        "backV": 58,
+        "backH": 36,
+        "thickness": 1.5,
+        "fascia": 0.6,
+        "color": "#f7f7f5",
+        "underside": "#a9adb1",
+        "translucent": false,
+        "structure": {
+          "module": 5.0,
+          "depth": 3.2,
+          "color": "#b4b8bc",
+          "spotRows": [
+            0,
+            0.32
+          ],
+          "struts": {
+            "every": 26,
+            "spread": 4.5,
+            "reach": 14,
+            "radius": 0.6
+          },
+          "spotDensity": 1.0,
+          "edgeSpots": 2,
+          "chords": [
+            0.25,
+            0.6
+          ],
+          "bar": 1.5,
+          "spotSize": 1.3,
+          "spotStrength": 80,
+          "pattern": "diagrid"
+        },
+        "ring": {
+          "semi": [
+            65.5,
+            43.0
+          ],
+          "pow": 1.6,
+          "front": {
+            "side": [
+              57,
+              54
+            ],
+            "end": 42
+          },
+          "back": {
+            "side": [
+              46,
+              44
+            ],
+            "end": 36
+          }
+        }
+      },
+      "facade": {
+        "material": "mesh",
+        "color": "#e9eaea",
+        "height": 30
+      },
+      "standing": 0.8
+    },
+    {
+      "id": "VSU",
+      "name": "Virage Sud – Chevalier Roze",
+      "pieces": [
+        {
+          "piece": "corner:se",
+          "from": 0.5
+        },
+        {
+          "piece": "east"
+        },
+        {
+          "piece": "corner:ne",
+          "to": 0.5
+        }
+      ],
+      "tiers": [
+        {
+          "name": "Virage bas",
+          "rows": 32,
+          "blockPrefix": "VS",
+          "firstRowHeight": 1.1,
+          "vomitory": {
+            "fromRow": 14,
+            "rows": 3,
+            "width": 2.4,
+            "everyBlocks": 2
+          }
+        },
+        {
+          "name": "Virage haut",
+          "rows": 30,
+          "blockPrefix": "VSH",
+          "overhang": 5,
+          "clearance": 5.5,
+          "fasciaColor": "#eef0f2"
+        }
+      ],
+      "seats": {
+        "colors": [
+          "#5bb4e5",
+          "#f2f4f6",
+          "#e8762c"
+        ],
+        "pattern": "mix",
+        "weights": [
+          0.94,
+          0.06,
+          0
+        ],
+        "tierWeights": {
+          "1": [
+            0.04,
+            0.02,
+            0.94
+          ]
+        }
+      },
+      "roof": {
+        "type": "cantilever",
+        "frontV": -1,
+        "frontH": 42,
+        "backV": 58,
+        "backH": 36,
+        "thickness": 1.5,
+        "fascia": 0.6,
+        "color": "#f7f7f5",
+        "underside": "#a9adb1",
+        "translucent": false,
+        "structure": {
+          "module": 5.0,
+          "depth": 3.2,
+          "color": "#b4b8bc",
+          "spotRows": [
+            0,
+            0.32
+          ],
+          "struts": {
+            "every": 26,
+            "spread": 4.5,
+            "reach": 14,
+            "radius": 0.6
+          },
+          "spotDensity": 1.0,
+          "edgeSpots": 2,
+          "chords": [
+            0.25,
+            0.6
+          ],
+          "bar": 1.5,
+          "spotSize": 1.3,
+          "spotStrength": 80,
+          "pattern": "diagrid"
+        },
+        "ring": {
+          "semi": [
+            65.5,
+            43.0
+          ],
+          "pow": 1.6,
+          "front": {
+            "side": [
+              57,
+              54
+            ],
+            "end": 42
+          },
+          "back": {
+            "side": [
+              46,
+              44
+            ],
+            "end": 36
+          }
+        }
+      },
+      "facade": {
+        "material": "mesh",
+        "color": "#e9eaea",
+        "height": 30
+      },
+      "standing": 0.8
+    }
+  ],
+  "field": {
+    "dugouts": {
+      "side": "south",
+      "gap": 12,
+      "length": 11,
+      "distance": 4.5,
+      "color": "#0e2a47"
+    },
+    "boardText": "OLYMPIQUE DE MARSEILLE",
+    "mowing": "stripes",
+    "boardTexts": [
+      "OLYMPIQUE DE MARSEILLE",
+      "DROIT AU BUT",
+      "MARSEILLE",
+      "LIGUE 1"
+    ],
+    "boardColors": [
+      "#0d3b8c",
+      "#0a2a66",
+      "#0d3b8c",
+      "#14161a"
+    ],
+    "banners": false
+  },
+  "screens": [
+    {
+      "x": 62,
+      "y": 21,
+      "z": 40,
+      "w": 5.0,
+      "h": 4.0,
+      "yaw": -122.8,
+      "text": "OM",
+      "color": "#f4f6f8",
+      "hang": 9
+    },
+    {
+      "x": -62,
+      "y": 21,
+      "z": 40,
+      "w": 5.0,
+      "h": 4.0,
+      "yaw": 122.8,
+      "text": "OM",
+      "color": "#f4f6f8",
+      "hang": 9
+    },
+    {
+      "x": 62,
+      "y": 21,
+      "z": -40,
+      "w": 5.0,
+      "h": 4.0,
+      "yaw": -57.2,
+      "text": "OM",
+      "color": "#f4f6f8",
+      "hang": 9
+    },
+    {
+      "x": -62,
+      "y": 21,
+      "z": -40,
+      "w": 5.0,
+      "h": 4.0,
+      "yaw": 57.2,
+      "text": "OM",
+      "color": "#f4f6f8",
+      "hang": 9
+    }
+  ],
+  "kit": {
+    "home": "#f4f6f8",
+    "alt": "#5bb4e5"
+  },
+  "crowd": {}
 }
