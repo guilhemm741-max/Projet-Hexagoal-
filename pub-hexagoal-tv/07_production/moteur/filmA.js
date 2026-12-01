@@ -6,7 +6,12 @@ import { LineGeometry } from 'three/addons/lines/LineGeometry.js';
 import { W, H, RES, E, seg, clamp, lerp, smooth, rng, txt, measure, io, loadTex, makeSprites, studioEnv, hexCells, LEAGUE_RGB, LEAGUE_CSS } from './common.js';
 import { buildEndcard } from './endcard.js';
 
-export const DURATION = 30;
+// Version longue (46,5 s) : index.html?film=A&long=1 — musique prise au début du morceau, 39 temps d'images de matchs.
+const LONG = new URLSearchParams(location.search).has('long');
+const EXT = LONG ? 12.5 : 0;                 // secondes de film ajoutées à la séquence d'images réelles
+export const DURATION = LONG ? 46.52 : 30;    // durée réelle
+const SEQ = LONG ? 'sequence_A_longue' : 'sequence_A', SEQ_N = Math.round((7 + EXT) * 25);
+export const MUSIC_BPM = 137; // tempo de la musique retenue ; 120 = aucun recalage
 // Repères temporels (s) — partagés avec la bande-son (07_production/audio/synth.py)
 export const CUE = { lamps: [0.5, 1.0, 1.5, 2.0, 2.5], flash1: 3.0, l1: 3.5, l2: 5.5, l3: 7.5, all: 9.5, dive: 10.3, plates: [11, 12.5, 13.5, 14.5, 15.5, 16.25, 17, 17.5], asm: 18, impact: 22.5 };
 const IGN_STEP = 0.125; // double-croche à 120 BPM
@@ -19,9 +24,10 @@ export async function build(stage) {
   const seqTex = new THREE.Texture(); seqTex.colorSpace = THREE.SRGBColorSpace; seqTex.minFilter = THREE.LinearFilter; seqTex.generateMipmaps = false;
   let seqIdx = -1;
   async function prepare(t) {
-    if (t < CUE.plates[0] || t >= CUE.asm) return;
-    const i = Math.min(174, Math.max(0, Math.round((t - CUE.plates[0]) * 25))); if (i === seqIdx) return;
-    const img = new Image(); img.src = `${RES}images_reelles/sequence_A/${String(i).padStart(4, '0')}.jpg`; await img.decode();
+    if (t < CUE.plates[0]) return;
+    if (t >= CUE.asm + EXT) return;
+    const i = Math.min(SEQ_N - 1, Math.max(0, Math.round((t - CUE.plates[0]) * 25))); if (i === seqIdx) return;
+    const img = new Image(); img.src = `${RES}images_reelles/${SEQ}/${String(i).padStart(4, '0')}.jpg`; await img.decode();
     seqTex.image = img; seqTex.needsUpdate = true; seqIdx = i;
   }
   const end = await buildEndcard();
@@ -110,7 +116,13 @@ export async function build(stage) {
   const bokehItems = []; for (let i = 0; i < 30; i++) bokehItems.push({ pos: [(R() - 0.5) * 3.9, (R() - 0.5) * 2.2, 1], size: 0.06 + R() * R() * 0.34, seed: R(), col: LEAGUE_RGB[i % 3].map((v, k) => lerp(v, [0.8, 0.9, 1][k], 0.45)) });
   const bokeh = makeSprites(bokehItems, 'plane', `void main(){ float h=hex((vUv-.5)*2.); float a=smoothstep(1.,.8,h)*(.6+.4*smoothstep(.6,1.,h));
       float tw=.55+.45*sin(uTime*(.8+vPar.z)+vPar.z*30.); gl_FragColor=vec4(vCol*a*.05*tw*uGain,1.); }`); s3.add(bokeh);
-  const SHOTS = [
+  const B_ = (beat) => 11 + beat * 0.5;   // un temps = 0,5 s de film
+  const SHOTS = LONG ? [
+    { t: B_(0), word: '54 STADES.' }, { t: B_(4), word: 'CHAQUE DERBY.' }, { t: B_(6) }, { t: B_(8) }, { t: B_(10) },
+    { t: B_(12), word: 'CHAQUE MONTÉE.' }, { t: B_(14) }, { t: B_(17) }, { t: B_(19) },
+    { t: B_(21), word: 'CHAQUE ARRÊT.' }, { t: B_(23) },
+    { t: B_(25), word: 'CHAQUE BUT.' }, { t: B_(29) }, { t: B_(31) }, { t: B_(34) }, { t: B_(36) }, { t: B_(38) },
+  ].map((s, i) => ({ word: null, z: i % 2 ? [1.06, 1.0] : [1.0, 1.06], ...s })) : [
     { t: 11, word: '54 STADES.', z: [1.0, 1.06] },
     { t: 12.5, word: 'CHAQUE DERBY.', z: [1.06, 1.0] },
     { t: 13.5, word: null, z: [1.0, 1.05] },
@@ -120,7 +132,7 @@ export async function build(stage) {
     { t: 17, word: null, z: [1.0, 1.04] },
     { t: 17.5, word: null, z: [1.04, 1.0] },
   ];
-  SHOTS.forEach((s, i) => (s.end = i < SHOTS.length - 1 ? SHOTS[i + 1].t : CUE.asm));
+  SHOTS.forEach((s, i) => (s.end = i < SHOTS.length - 1 ? SHOTS[i + 1].t : CUE.asm + EXT));
 
   // ───────── A4 : 54 tuiles → l'hexagone ─────────
   const s4 = new THREE.Scene(); const c4 = new THREE.PerspectiveCamera(30, W / H, 0.1, 400);
@@ -147,7 +159,8 @@ export async function build(stage) {
 
   // ───────── boucle ─────────
   const v = new THREE.Vector3(), look = new THREE.Vector3();
-  function update(t, st) {
+  function update(t0, st) {
+    const foot = t0 >= CUE.plates[0] && t0 < CUE.asm + EXT; const t = !foot && t0 >= CUE.asm + EXT ? t0 - EXT : t0;   // après les images réelles, tout est décalé de EXT
     const fx = st.fx; fx.uFade.value = 1; fx.uFlash.value = 0; fx.uExposure.value = 1; fx.uVig.value = 1; fx.uGrain.value = 0.034; fx.uCA.value = 0.012;
     st.bloom.strength = 0.45; st.bloom.radius = 0.6; st.bloom.threshold = 1.0;
     if (t < CUE.flash1) {
@@ -173,7 +186,7 @@ export async function build(stage) {
       fillMat.uniforms.uT.value = t; fillMat.uniforms.uPulse.value = t >= CUE.all ? (t - CUE.all) * 6.5 : -9; fillMat.uniforms.uIn.value = 0.25 + 0.75 * seg(t, 3, 4.2);
       fx.uFlash.value = Math.exp(-(t - 3) * 9) * 1.3 + Math.pow(seg(t, 10.72, 11), 3) * 1.5;
       st.bloom.strength = 0.5;
-    } else if (t < CUE.asm) {
+    } else if (foot) {
       st.use(s3, c3);
       let i = SHOTS.length - 1; while (i > 0 && t < SHOTS[i].t) i--;
       const sh = SHOTS[i]; const lt = t - sh.t; const k = seg(t, sh.t, sh.end);
@@ -205,7 +218,8 @@ export async function build(stage) {
     }
   }
 
-  function text(t, ctx) {
+  function text(t0, ctx) {
+    const foot = t0 >= CUE.plates[0] && t0 < CUE.asm + EXT; const t = !foot && t0 >= CUE.asm + EXT ? t0 - EXT : t0;
     const X = 150;
     if (t >= 3.2 && t < 11) {
       // compteur
@@ -229,19 +243,28 @@ export async function build(stage) {
         txt(ctx, '54 CLUBS.', X, 868, { size: 134, weight: 800, stretch: 125, track: -2, ...e });
         txt(ctx, 'LIGUE 1  ·  LIGUE 2  ·  LIGUE 3', X + 6, 926, { size: 24, weight: 600, stretch: 112, track: 7, color: '#b9c6de', reveal: seg(t, CUE.all + 0.1, CUE.all + 0.6), out: e.out });
       }
-    } else if (t >= 11 && t < CUE.asm) {
+    } else if (foot) {
       let i = SHOTS.length - 1; while (i > 0 && t < SHOTS[i].t) i--;
       const sh = SHOTS[i];
       // le mot tient jusqu'au prochain mot
       let wi = i; while (wi > 0 && !SHOTS[wi].word) wi--;
-      const ws = SHOTS[wi]; let wEnd = CUE.asm - 0.15; for (let j = wi + 1; j < SHOTS.length; j++) if (SHOTS[j].word) { wEnd = SHOTS[j].t; break; }
-      if (wi === 4) wEnd = 17.0;
+      const ws = SHOTS[wi]; let wEnd = CUE.asm + EXT - 0.15; for (let j = wi + 1; j < SHOTS.length; j++) if (SHOTS[j].word) { wEnd = SHOTS[j].t; break; }
+      wEnd = Math.min(wEnd, ws.t + (LONG ? 3.0 : wi === 4 ? 1.5 : 9));
       if (t < wEnd) txt(ctx, ws.word, X, 912, { size: 124, weight: 800, stretch: 125, track: -2, ...io(t, ws.t + 0.02, wEnd, 0.4, 0.18) });
     } else if (t >= CUE.asm && t < CUE.impact) {
       const e = io(t, 19.0, 22.25, 0.6, 0.25);
       txt(ctx, 'TOUT LE FOOTBALL FRANÇAIS.', W / 2, 1000, { size: 40, weight: 800, stretch: 125, track: 9, align: 'center', ...e });
     } else if (t >= CUE.impact) end.text(t - CUE.impact, ctx);
   }
-  const blur = (t) => (t > 10.2 && t < 11 ? 8 : t >= 18 && t < 22.1 ? 10 : t >= 22.5 && t < 23.5 ? 6 : 1);
-  return { update, text, blur, prepare, duration: DURATION };
+  const blur = (t0) => { const t = t0 >= CUE.asm + EXT ? t0 - EXT : t0 >= CUE.plates[0] ? 12 : t0; return t > 10.2 && t < 11 ? 8 : t >= 18 && t < 22.1 ? 10 : t >= 22.5 && t < 23.5 ? 6 : 1; };
+  // Recalage sur « Storm II » (137 BPM) : le film, écrit à 120 BPM, est joué 137/120 fois plus vite jusqu'à l'impact,
+  // puis le plan final est étiré pour retomber sur 30 s. Toutes les coupes restent sur les temps de la musique.
+  const K = MUSIC_BPM / 120, IMP = CUE.impact + EXT, T1 = IMP / K, FILM_END = 30 + EXT;
+  const warp30 = (t) => (t <= T1 ? t * K : IMP + (t - T1) * (FILM_END - IMP) / (DURATION - T1));
+  // Version longue : le morceau part du début (« Like an empty fire », premier temps à 0,183 s). Montée lente : rampe de
+  // projecteurs sur 12 temps, carte sur 26 temps ; puis raccord sur le drop (16,825 s) et tout le reste au tempo.
+  const P = 60 / MUSIC_BPM, R0 = 0.183, WP = [[0, 0], [R0, 0], [R0 + 12 * P, 3], [R0 + 38 * P, 11], [R0 + 38 * P + 48 * P, IMP], [DURATION, FILM_END]];
+  const warpLong = (t) => { let i = 0; while (i < WP.length - 2 && t >= WP[i + 1][0]) i++; const a = WP[i], b = WP[i + 1]; return a[1] + (t - a[0]) * (b[1] - a[1]) / (b[0] - a[0]); };
+  const warp = LONG ? warpLong : warp30;
+  return { update, text, blur, prepare, warp, duration: DURATION };
 }

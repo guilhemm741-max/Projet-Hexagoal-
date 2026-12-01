@@ -160,14 +160,14 @@ export class Stage {
   use(scene, camera) { this.pass.scene = scene; this.pass.camera = camera; }
   // film : { update(t), text(t, ctx), blur(t) → nb de sous-images }
   renderFrame(film, frame) {
-    const t = frame / FPS, r = this.renderer;
+    const w = film.warp || ((x) => x); const tr = frame / FPS, t = w(tr), r = this.renderer;   // warp : temps réel → temps du film (recalage sur le tempo de la musique)
     const n = Math.max(1, film.blur ? film.blur(t) : 1);
     this.ctx.clearRect(0, 0, W, H);
     film.text(t, this.ctx);
     this.textTex.needsUpdate = true;
     r.setRenderTarget(this.acc); r.setClearColor(0x000000, 1); r.clear();
     for (let i = 0; i < n; i++) {
-      film.update(t + (n > 1 ? ((i + 0.5) / n - 0.5) * 0.5 / FPS : 0), this); // obturateur 180°
+      film.update(n > 1 ? w(tr + ((i + 0.5) / n - 0.5) * 0.5 / FPS) : t, this); // obturateur 180°
       this.composer.render();
       this.fsMesh.material = this.accMat; this.accMat.uniforms.tDiffuse.value = this.composer.readBuffer.texture; this.accMat.uniforms.uK.value = 1 / n;
       r.setRenderTarget(this.acc); r.autoClear = false; r.render(this.fsScene, this.ortho); r.autoClear = true;

@@ -37,11 +37,12 @@ def voice(name, kind, max_dur=None):
 
 def finish(music, fx, vo, dur, duck=0.5):
     n = n_(dur); M, F, V = music.b[:n], fx.b[:n], vo.b[:n]
+    fo = 0.4 if dur <= 30.01 else 0.05
     d = np.clip(env(V, 180) * 3.0, 0, 1); M = M * (1 - duck * d)[:, None]; F = F * (1 - duck * 0.5 * d)[:, None]   # la musique s'efface sous la voix
     y = M + F + V
     y = np.stack([hp(y[:, c], 28, 2) for c in (0, 1)], 1)
     y /= np.abs(y).max() / 0.92; y = np.tanh(y * 1.35) / np.tanh(1.35); y *= 0.5 / np.abs(y).max()
-    f = n_(0.4); y[-f:] *= np.linspace(1, 0, f)[:, None] ** 1.5; y[: n_(0.01)] *= np.linspace(0, 1, n_(0.01))[:, None]
+    f = n_(fo); y[-f:] *= np.linspace(1, 0, f)[:, None] ** 1.5; y[: n_(0.01)] *= np.linspace(0, 1, n_(0.01))[:, None]
     return y
 
 def signature(fx, t0=22.5):
@@ -55,41 +56,41 @@ def signature(fx, t0=22.5):
     fx.add(m.render(), t0, 0.55)
 
 def film_A():
+    """Film A v3 : « Storm II » seul (plus de musique générée, plus de bruitages, plus de commentateur) + supporters en fond.
+    Le film est recalé sur le tempo du morceau (137 BPM) : temps réel = temps du film × 120/137 jusqu'à l'impact."""
     D = 30.0; mu, fx, vo = Bus(D), Bus(D), Bus(D)
-    s = load('A_storm'); s /= np.abs(s).max()
-    OFF = 2.82                                  # le grand temps fort de la pièce (13,82 s) tombe sur l'arrivée des images réelles (11,0 s)
-    a = cut(s, OFF, 25.0); g = np.interp(np.arange(len(a)) / SR, [0, 0.4, 2.6, 3.0], [0, 0.45, 0.5, 1.0]); mu.add(a * g[:, None], 0.0, 0.8)
-    mu.add(cut(s, 25.5, 30.0), 25.0 - OFF, 0.8)  # un temps retiré : le coup final (25,82 s) tombe sur l'impact du logo (22,5 s)
-    # bruitages synchronisés
-    m = sy.Mix(D)
-    for i, t0 in enumerate([0.5, 1.0, 1.5, 2.0, 2.5]):
-        m.add(sy.clack(), t0, 0.6 + i * 0.1, pan=(-0.3, 0.3, -0.15, 0.15, 0)[i], rev=0.5)
-        d = 3.0 - t0; m.add(lp(sy.hum(d, 100 * (1 + i * 0.002)), 2500) * adsr(d, 0.25, 0.02), t0, 0.05 + i * 0.015, pan=(-0.5, 0.5, -0.25, 0.25, 0)[i])
-    m.add(sy.riser(1.1, 400, 9000, (220, 1800)), 1.9, 0.45, rev=0.3)
-    m.add(sy.boom(), 3.0, 0.7, rev=0.25); m.add(sy.crash(), 3.0, 0.25, rev=0.5)
-    # une note par stade (si mineur pentatonique, la tonalité de la musique), sur les doubles-croches
-    pent = [59, 62, 64, 66, 69, 71, 74, 76, 78, 81, 83, 86, 88, 90, 93, 95]
-    for L, start in enumerate([3.5, 5.5, 7.5]):
-        for k in range(16): m.add(sy.pluck(mf(pent[(k * (1 + L)) % 16 if L else k] + (0, 0, 0)[L]), 0.7), start + k * 0.125, 0.11 + L * 0.02, pan=np.sin(k * 1.7 + L) * 0.6, rev=0.6)
-    m.add(sy.riser(1.0, 500, 8000, (300, 1200)), 8.5, 0.3, rev=0.3); m.add(sy.boom(2.2), 9.5, 0.6, rev=0.25)
-    m.add(sy.riser(0.75, 300, 10000, (200, 2400)), 10.25, 0.5, rev=0.2); m.add(sy.whoosh(0.8, 200, 4000), 10.3, 0.4)
-    m.add(sy.boom(2.0), 11.0, 0.8, rev=0.25); m.add(sy.crash(), 11.0, 0.3, rev=0.5)
-    for t0 in [12.5, 13.5, 14.5, 15.5, 16.25, 17.0, 17.5]:
-        m.add(sy.whoosh(0.34, 500, 7000), t0 - 0.2, 0.22); m.add(sy.sweep(90, 38, 0.6, 4) * np.exp(-tt(0.6) * 6), t0, 0.35, rev=0.2)
-    m.add(sy.whoosh(0.6, 300, 6000), 17.65, 0.4); m.add(sy.boom(2.0), 18.0, 0.55, rev=0.3)
-    for i in range(54):
-        ta = 18.75 + (i / 53) ** 0.82 * 3.1; m.add(sy.tick(), ta - 0.03, 0.16 + 0.2 * i / 53, pan=np.sin(i * 2.4) * 0.7, rev=0.35)
-    m.add(sy.riser(2.4, 250, 12000, (110, 1760)), 20.04, 0.6, rev=0.25)
-    fx.add(m.render(), 0, 0.55); signature(fx)
-    # clameur réelle : à l'arrivée des images, puis sur le but
-    c = load('crowd_goal'); c /= np.abs(c).max()
-    fx.add(cut(c, 0, 7.5, 0.3), 10.95, 0.22); fx.add(cut(c, 0, 7.5, 0.15), 15.5, 0.34)
-    # commentaires
-    vo.add(voice('vo_c1', 'commentateur', 2.2), 11.05, 0.5)
-    vo.add(voice('vo_c3', 'commentateur', 1.7), 13.75, 0.5)
-    vo.add(voice('vo_c4', 'commentateur', 2.3), 15.55, 0.6)
-    vo.add(voice('vo_tag', 'signature', 4.6), 24.4, 0.5)
+    K = 137 / 120; R = lambda tau: tau / K                      # temps du film → temps réel
+    DROP = 71.132                                               # entrée des basses dans le morceau (s)
+    START = DROP - R(11.0)                                      # … qui doit tomber sur l'arrivée des images de matchs
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-ss', f'{START:.4f}', '-t', '30.2', '-i', os.path.join(G, '../musique/storm_ii.wav'), '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True).stdout
+    m = np.frombuffer(raw, np.float32).reshape(-1, 2).astype(np.float64)[: n_(D)]; m /= np.abs(m).max()
+    g = np.interp(np.arange(len(m)) / SR, [0, 0.35, 28.2, 30.0], [0, 1, 1, 0]) ** 1.5; mu.add(m * g[:, None], 0, 0.9)
+    # supporters : chants en fond dès que la France s'allume, clameur à l'arrivée des matchs et sur le but
+    ch = load('supporters_chants'); ch /= np.abs(ch).max(); ro = load('supporters_roar'); ro /= np.abs(ro).max()
+    t0, t1 = R(3.0), R(22.3); c = cut(ch, 0.5, 0.5 + (t1 - t0), 0.4)
+    e = np.interp(np.arange(len(c)) / SR + t0, [t0, R(9.5), R(11.0), R(18.0), t1], [0.0, 0.45, 1.0, 1.0, 0.0]); fx.add(c * e[:, None], t0, 0.30)
+    fx.add(cut(ro, 0, 6.5, 0.12), R(11.0) - 0.05, 0.30); fx.add(cut(ro, 0, 6.5, 0.1), R(15.5) - 0.05, 0.36)
     return finish(mu, fx, vo, D)
+
+def film_A_long():
+    """Film A, version longue (46,5 s). Le morceau part du début (« Like an empty fire »), puis raccord direct sur le drop.
+    Temps réel des repères : premier temps 0,183 s ; drop = 38 temps plus tard (16,825 s) ; logo 48 temps après le drop."""
+    D = 46.52; mu, fx, vo = Bus(D), Bus(D), Bus(D)
+    P = 60 / 137; R0 = 0.183; TD = R0 + 38 * P; DROP = 71.132; beat = lambda b: TD + b * P      # temps réel du b-ième temps après le drop
+    def seg(a, d):
+        raw = subprocess.run(['ffmpeg', '-v', 'error', '-ss', f'{a:.4f}', '-t', f'{d:.4f}', '-i', os.path.join(G, '../musique/storm_ii.wav'), '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True).stdout
+        return np.frombuffer(raw, np.float32).reshape(-1, 2).astype(np.float64)
+    A = seg(0, TD); B = seg(DROP - 0.34, D - TD + 0.34 + 0.2); pk = max(np.abs(A).max(), np.abs(B).max()); A /= pk; B /= pk
+    f = n_(0.06); A[-f:] *= np.linspace(1, 0, f)[:, None]; A[: n_(0.02)] *= np.linspace(0, 1, n_(0.02))[:, None]
+    f = n_(0.03); B[:f] *= np.linspace(0, 1, f)[:, None]                                         # l'appel de basse juste avant le drop passe sous la fin de l'intro
+    tb = np.arange(len(B)) / SR + TD - 0.34; B *= np.interp(tb, [0, beat(65) + 0.1, D], [1, 1, 0])[:, None] ** 1.5   # fin sur la respiration du morceau
+    mu.add(A, 0, 0.9); mu.add(B, TD - 0.34, 0.9)
+    # supporters : présents dès que la carte s'allume, pleins sur les matchs, clameurs sur le drop et sur les buts
+    ch = load('supporters_chants'); ch /= np.abs(ch).max(); ro = load('supporters_roar'); ro /= np.abs(ro).max()
+    t0, t1 = R0 + 12 * P, beat(47.5); L = t1 - t0; c = np.concatenate([cut(ch, 0.5, 21.0, 0.3), cut(ch, 1.0, 21.0, 0.3)])[: n_(L)]
+    e = np.interp(np.arange(len(c)) / SR + t0, [t0, TD - 1.5, TD, beat(39), t1], [0.0, 0.3, 1.0, 1.0, 0.0]); fx.add(c * e[:, None], t0, 0.62)
+    for b, g in ((0, 0.6), (12, 0.45), (25, 0.5), (38, 0.7)): fx.add(cut(ro, 0, 6.5, 0.1), beat(b) - 0.05, g)
+    return finish(mu, fx, vo, D, duck=0.0)
 
 def film_B():
     D = 30.0; mu, fx, vo = Bus(D), Bus(D), Bus(D)
@@ -119,4 +120,4 @@ def film_B():
 
 if __name__ == '__main__':
     import soundfile as sf
-    y = {'A': film_A, 'B': film_B}[sys.argv[1]](); sf.write(sys.argv[2], y, SR, subtype='PCM_24'); print(sys.argv[2], y.shape)
+    y = {'A': film_A, 'B': film_B, 'AL': film_A_long}[sys.argv[1]](); sf.write(sys.argv[2], y, SR, subtype='PCM_24'); print(sys.argv[2], y.shape)

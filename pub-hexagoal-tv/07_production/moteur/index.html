@@ -11,7 +11,7 @@ window.__ready = (async () => {
   const stage = new Stage(document.getElementById('c'), scale);
   const mod = await import(`./film${film}.js`);
   const f = await mod.build(stage);
-  window.__render = async (frame) => { if (f.prepare) await f.prepare(frame / FPS); stage.renderFrame(f, frame); return true; };
+  window.__render = async (frame) => { if (f.prepare) await f.prepare((f.warp || ((x) => x))(frame / FPS)); stage.renderFrame(f, frame); return true; };
   window.__frames = Math.round(f.duration * FPS);
   if (q.has('play')) { let n = 0; const tick = () => { window.__render(n++ % window.__frames); requestAnimationFrame(tick); }; tick(); }
   return window.__frames;

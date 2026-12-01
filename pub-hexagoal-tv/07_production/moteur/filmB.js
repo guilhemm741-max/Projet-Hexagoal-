@@ -86,20 +86,73 @@ export async function build(stage) {
   const scr = device(ui.desk_matchs, 2.96, 1.87, 0.06, 0.03, 0.045); scr.userData.u.uMap2.value = ui.desk_l1; scr.userData.u.uWin2.value = 0.5;
   const pL = ['mob_l1', 'mob_l2', 'mob_l3'].map((n) => { const p = phone(); p.userData.u.uMap.value = ui[n]; p.userData.u.uWin.value = pA.userData.u.uWin.value; return p; });
   sc.add(pA, scr, ...pL);
+
+  // ───────── motion design v2 : cartes détachées de l'écran, appuis tactiles, pastilles ─────────
+  const CARD_FRAG = `precision highp float; uniform sampler2D uMap; uniform vec4 uRect; uniform float uA,uGlow,uAspect; uniform vec3 uCol; varying vec2 vUv;
+    void main(){ vec2 uv=vec2(mix(uRect.x,uRect.z,vUv.x), 1.-mix(uRect.w,uRect.y,vUv.y));
+      vec3 c=min(texture2D(uMap,uv).rgb,vec3(.9))*1.1+vec3(.012,.02,.04);
+      vec2 p=(vUv-.5)*vec2(uAspect,1.); float r=.16; vec2 q=vec2(uAspect,1.)*.5-r; float d=length(max(abs(p)-q,0.))-r;
+      c+=uCol*smoothstep(.05,0.,abs(d+.02))*uGlow;
+      gl_FragColor=vec4(c, smoothstep(.01,-.01,d)*uA); }`;
+  const VS = `varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`;
+  function card(dev, tex, tw, th, rect, col) {      // rect = [x0,y0,x1,y1] en pixels de la capture
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.ShaderMaterial({ vertexShader: VS, fragmentShader: CARD_FRAG, transparent: true, depthTest: false,
+      uniforms: { uMap: { value: tex }, uRect: { value: new THREE.Vector4(rect[0] / tw, rect[1] / th, rect[2] / tw, rect[3] / th) }, uA: { value: 0 }, uGlow: { value: 0 }, uAspect: { value: 1 }, uCol: { value: new THREE.Vector3(...col) } } }));
+    m.renderOrder = 5; dev.add(m);
+    return (a, scroll, win, lift = 0.26, dx = 0, dy = 0) => {
+      const { sw, sh } = dev.userData; const w = (rect[2] - rect[0]) / tw * sw, h = (rect[3] - rect[1]) / th / win * sh;
+      const cx = ((rect[0] + rect[2]) / 2 / tw - 0.5) * sw, cy = (0.5 - ((rect[1] + rect[3]) / 2 / th - scroll) / win) * sh;
+      const e = E.out5(clamp(a)); const k = 1 + 0.14 * e;
+      m.visible = a > 0; m.position.set(cx + dx * e, cy + dy * e, 0.006 + lift * e); m.scale.set(w * k, h * k, 1);
+      m.material.uniforms.uAspect.value = w / h; m.material.uniforms.uA.value = clamp(a * 6); m.material.uniforms.uGlow.value = 0.9 * e + 1.6 * Math.exp(-Math.max(0, a - 0.05) * 9);
+    };
+  }
+  function tap(dev) {                              // appui : point + onde
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.ShaderMaterial({ vertexShader: VS, transparent: true, depthTest: false, blending: THREE.AdditiveBlending, uniforms: { uT: { value: -1 } },
+      fragmentShader: `precision highp float; uniform float uT; varying vec2 vUv; void main(){ float r=length(vUv-.5)*2.; if(uT<0.) discard;
+        float ring=exp(-pow((r-uT*1.6)/.05,2.))*exp(-uT*3.5); float dot=smoothstep(.16,.1,r)*exp(-uT*2.2)*smoothstep(0.,.06,uT);
+        gl_FragColor=vec4(vec3(.85,.95,1.)*(ring*1.4+dot*1.1),1.); }` }));
+    m.renderOrder = 6; dev.add(m);
+    return (t, t0, px, py, tw, th, scroll, win, size = 0.34) => {
+      const { sw, sh } = dev.userData; m.position.set((px / tw - 0.5) * sw, (0.5 - (py / th - scroll) / win) * sh, 0.012); m.scale.setScalar(size);
+      m.material.uniforms.uT.value = t >= t0 && t < t0 + 1.4 ? t - t0 : -1; m.visible = t >= t0 && t < t0 + 1.4;
+    };
+  }
+  function pill(label, css) {                      // pastille de championnat (texture dessinée)
+    const c = document.createElement('canvas'); c.width = 520; c.height = 140; const x = c.getContext('2d');
+    x.fillStyle = 'rgba(9,16,30,.94)'; x.beginPath(); x.roundRect(4, 4, 512, 132, 66); x.fill(); x.lineWidth = 3; x.strokeStyle = css; x.globalAlpha = 0.75; x.stroke(); x.globalAlpha = 1;
+    x.fillStyle = css; x.beginPath(); x.arc(74, 70, 15, 0, 7); x.fill();
+    txt(x, label, 112, 90, { size: 56, weight: 800, stretch: 125, track: 2, color: '#eef3ff' });
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(0.78, 0.21), new THREE.MeshBasicMaterial({ map: t, transparent: true, depthTest: false, color: 0xe8e8e8 })); m.renderOrder = 7; m.visible = false; sc.add(m); return m;
+  }
+  const P_W = 1170, P_H = 7200, pWin = pA.userData.u.uWin.value;
+  const cAffiche = card(pA, ui.mob_home, P_W, P_H, [37, 1909, 1132, 2377], [0.3, 0.55, 1]);
+  const tapA = tap(pA);
+  const rowsM = [[200, 1354, 2680, 1456], [200, 1456, 2680, 1558], [200, 1558, 2680, 1660]].map((r, i) => card(scr, ui.desk_matchs, 2880, 1800, r, LEAGUE_RGB[1]));
+  const tapS = tap(scr);
+  const rowsC = [[200, 2160, 1700, 2256], [200, 2254, 1700, 2350], [200, 2348, 1700, 2444]].map((r) => card(scr, ui.desk_l1, 2880, 3600, r, LEAGUE_RGB[2]));
+  const pills = [pill('LIGUE 1', LEAGUE_CSS[0]), pill('LIGUE 2', LEAGUE_CSS[1]), pill('LIGUE 3', LEAGUE_CSS[2])];
+  const PILL_A = [[0.62, 0.86, 0.9], [2.12, 0.42, 0.9], [0.7, -0.74, 0.8]];
+  function pillPose(m, t, t0, t1, p, i) {
+    const a = E.back(seg(t, t0, t0 + 0.45)) * (1 - E.in3(seg(t, t1 - 0.3, t1))); m.visible = a > 0.001;
+    m.position.set(p[0] + Math.sin(t * 0.8 + i) * 0.03, p[1] + Math.sin(t * 1.1 + i * 2) * 0.03 + (1 - seg(t, t0, t0 + 0.45)) * -0.25, p[2]); m.scale.setScalar(Math.max(a, 0.0001)); m.rotation.set(0, -0.28, Math.sin(t * 0.6 + i) * 0.02);
+  }
+  const CAM = [[0, 0, 0, 6.0], [3, 0, 0, 6.15], [6.9, 0.16, 0.03, 5.6], [7.0, -0.1, 0, 6.2], [10.9, 0.22, -0.02, 5.55], [11.0, 0.05, 0.05, 5.95], [14.9, 0.2, -0.06, 5.45], [15.0, -0.4, 0.04, 6.1], [18.9, 0.3, 0, 5.7], [19.0, 0, 0, 6.1], [22.5, 0, 0.02, 5.75]];
   const glowI = [0, 1, 2].map((i) => ({ pos: [0, 0, 0], col: LEAGUE_RGB[i], size: 1, seed: i }));
   const glows = makeSprites(glowI, 'plane', `void main(){ vec2 p=(vUv-.5)*2.; float r=length(p*vec2(1.,2.6)); gl_FragColor=vec4(vCol*pow(max(1.-r,0.),2.2)*.5*uGain,1.); }`); glows.material.uniforms.uSize.value = 1.9; sc.add(glows);
   const gpos = glows.geometry.attributes.iPos;
 
   const OFF = { p: [0, -3.4, 0], r: [0.4, 0, 0], s: 1, g: 1 };
-  const kA = [{ ...OFF, p: [1.3, -3.6, 0.2], r: [0.5, -1.1, 0.1], s: 1.36 },
+  const kA = [{ ...OFF, p: [1.3, -3.6, 0.2], r: [0.7, -3.9, 0.25], s: 1.36 },
     { t: 3.0, d: 1.3, p: [1.45, -0.03, 0.35], r: [0.04, -0.42, 0.03], s: 1.52 },
     { t: CUE.c1 - 0.3, d: 0.6, e: E.in3, p: [1.9, 4.2, 0.2], r: [-0.5, -0.9, 0.1], s: 1.52 }];
   const kS = [{ p: [5.6, 0.2, -0.5], r: [0, -1.1, 0], s: 1, g: 1 },
     { t: CUE.c1 - 0.1, d: 1.1, p: [1.78, 0.02, 0], r: [0.02, -0.36, 0.0], s: 1, g: 1.08 },
     { t: CUE.c2 - 0.1, d: 1.0, e: E.io5, p: [1.72, 0.0, 0.6], r: [0.0, -0.24, 0.0], s: 1, g: 1.08 },
     { t: CUE.c3 - 0.25, d: 0.7, e: E.in3, p: [5.9, -0.2, 0], r: [0, -1.0, 0.05], s: 1 }];
-  const kL = [0, 1, 2].map((i) => [{ p: [0.25 + i * 0.95, -3.6 - i * 0.5, 0], r: [0.5, -0.9, 0], s: 1.04, g: 1 },
-    { t: CUE.c3 - 0.05 + i * 0.13, d: 1.15, p: [0.92 + i * 0.82, [-0.1, 0.1, -0.1][i], i * 0.1], r: [0.02, -0.3, 0], s: 0.97, g: 1.08 },
+  const kL = [0, 1, 2].map((i) => [{ p: [0.25 + i * 0.95, -3.6 - i * 0.5, 0], r: [0.5, -0.9 - 6.2832, 0], s: 1.04, g: 1 },
+    { t: CUE.c3 - 0.05 + i * 0.13, d: 1.15, p: [0.78 + i * 0.74, [-0.16, 0.02, -0.16][i], i * 0.1], r: [0.02, -0.3, 0], s: 0.88, g: 1.08 },
     { t: CUE.price - 0.15 + i * 0.06, d: 1.0, e: E.io5, p: [(i - 1) * 0.66, -0.6, 0], r: [0, (1 - i) * 0.16, 0], s: 0.56, g: 1.0 }]);
 
   function update(t, st) {
@@ -110,7 +163,9 @@ export async function build(stage) {
       fx.uFlash.value = Math.exp(-(t - CUE.impact) * 9) * 1.6; st.bloom.strength = 0.35; fx.uVig.value = 0.8; fx.uCA.value = 0.006; return;
     }
     st.use(sc, cam);
-    cam.position.set(Math.sin(t * 0.21) * 0.08, Math.sin(t * 0.17) * 0.04, 6); cam.lookAt(0, 0, 0);
+    let ci = 0; while (ci < CAM.length - 2 && t >= CAM[ci + 1][0]) ci++;
+    const ca = CAM[ci], cb = CAM[ci + 1], cu = smooth(seg(t, ca[0], cb[0]));
+    cam.position.set(lerp(ca[1], cb[1], cu) + Math.sin(t * 0.21) * 0.04, lerp(ca[2], cb[2], cu) + Math.sin(t * 0.17) * 0.03, lerp(ca[3], cb[3], cu)); cam.lookAt(cam.position.x * 0.35, cam.position.y * 0.35, 0);
     // lumières : dispersées → réunies → elles deviennent les lueurs des trois téléphones
     const mg = E.in5(seg(t, CUE.merge, CUE.flash));
     for (let i = 0; i < 3; i++) lpos.setXYZ(i, lerp(LP[i][0], 0.4, mg), lerp(LP[i][1], 0, mg), 0); lpos.needsUpdate = true;
@@ -119,6 +174,15 @@ export async function build(stage) {
     pA.userData.u.uScroll.value = smooth(seg(t, 4.3, 7.2)) * 0.062;
     const su = scr.userData.u; su.uMix.value = smooth(seg(t, CUE.c2 + 0.05, CUE.c2 + 0.5)); su.uScroll2.value = E.io5(seg(t, CUE.c2 + 0.7, CUE.c2 + 2.5)) * 0.33;
     pL.forEach((p, i) => { p.userData.u.uScroll.value = 0.02 + E.io3(seg(t, CUE.c3 + 1.2 + i * 0.15, CUE.price)) * 0.12; });
+    // v2 — téléphone : appui sur le bouton, la carte « L'affiche » se détache, les trois pastilles sortent
+    const sA = pA.userData.u.uScroll.value;
+    tapA(t, 5.0, 412, 1591, P_W, P_H, sA, pWin, 0.3);
+    cAffiche(seg(t, 5.35, 6.0) * (1 - seg(t, 6.55, 6.8)), sA, pWin, 0.3, -0.06, 0.04);
+    pills.forEach((m, i) => { if (t < CUE.c1) pillPose(m, t, 4.15 + i * 0.16, 6.75, PILL_A[i], i); else { const p = pL[i].position; pillPose(m, t, CUE.c3 + 1.0 + i * 0.14, CUE.price - 0.05, [p.x - 0.1, p.y + 0.9, p.z + 0.2], i); m.scale.multiplyScalar(0.62); } });
+    // v2 — grand écran : appui sur « Ligue 2 », trois affiches se détachent ; puis le podium du classement
+    tapS(t, t < CUE.c2 ? 8.0 : 99, 590, 878, 2880, 1800, 0, 1, 0.26);
+    rowsM.forEach((f, i) => f(seg(t, 8.45 + i * 0.16, 9.05 + i * 0.16) * (1 - seg(t, 10.35 + i * 0.06, 10.7 + i * 0.06)), 0, 1, 0.22 + i * 0.1, -0.1 - i * 0.03, 0.02 * (1 - i)));
+    rowsC.forEach((f, i) => f(seg(t, 13.3 + i * 0.16, 13.9 + i * 0.16) * (1 - seg(t, 14.45 + i * 0.05, 14.75 + i * 0.05)), su.uScroll2.value, 0.5, 0.2 + (2 - i) * 0.1, -0.08, 0.03 * (1 - i)));
     for (let i = 0; i < 3; i++) { const p = pL[i].position; gpos.setXYZ(i, p.x, p.y - 0.95 * pL[i].scale.x, p.z - 0.3); } gpos.needsUpdate = true;
     glows.material.uniforms.uGain.value = seg(t, CUE.c3 + 0.5, CUE.c3 + 1.4); glows.material.uniforms.uSize.value = lerp(1.9, 1.0, seg(t, CUE.price, CUE.price + 0.8));
     const pre = E.in3(seg(t, 22.1, 22.5));
@@ -167,7 +231,8 @@ export async function build(stage) {
       const big = { size: 190, weight: 800, stretch: 125, track: -4 }, sm = { size: 54, weight: 700, stretch: 125, track: 0 };
       const w1 = measure(ctx, '12,99 €', big), w0 = measure(ctx, 'DÈS', sm), w2 = measure(ctx, '/MOIS*', sm); const tot = w0 + 26 + w1 + 22 + w2; let x = cx - tot / 2; const y = 415;
       txt(ctx, 'DÈS', x, y - 86, { ...sm, color: '#dbe4f5', ...e }); x += w0 + 26;
-      txt(ctx, '12,99 €', x, y, { ...big, color: '#c8f53a', ...e2 }); x += w1 + 22;
+      const val = (12.99 * E.out5(seg(t, a + 0.1, a + 1.15))).toFixed(2).replace('.', ',');
+      txt(ctx, val + ' €', x + w1, y, { ...big, align: 'right', color: '#c8f53a', ...e2 }); x += w1 + 22;
       txt(ctx, '/MOIS*', x, y, { ...sm, color: '#dbe4f5', ...e });
       txt(ctx, LEGAL, cx, 1012, { size: 17, weight: 500, stretch: 100, family: 'Inter', align: 'center', color: '#9aa6bd', alpha: seg(t, a + 0.2, a + 0.6) });
     }
