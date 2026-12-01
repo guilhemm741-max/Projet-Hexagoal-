@@ -10,7 +10,7 @@ for id in "$@"; do
   mkdir -p "renders/$id"
   echo "=== $id $(date +%T)"
   $PY blender/real_stadium.py -- --layout "public/stadiums/$id/layout.json" --crowd-lib "$CROWD_LIB" \
-      --render "renders/$id/vue.png" --views auto --samples "$SAMPLES" --res "$RES" --focal 18 2>&1 \
+      --render "renders/$id/vue.png" --views auto --samples "$SAMPLES" --res "$RES" --focal "${FOCAL:-24}" 2>&1 \
       | grep -E "Rendu|Error|Traceback|spectateurs" || true
 done
 echo "=== fin $(date +%T)"

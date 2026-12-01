@@ -55,22 +55,22 @@
         {
           "piece": "corner:ne",
           "from": 0.5,
-          "to": 0.5700000000000001
+          "to": 0.55
         },
         {
           "piece": "corner:ne",
-          "from": 0.5700000000000001
+          "from": 0.55
         },
         {
           "piece": "north"
         },
         {
           "piece": "corner:nw",
-          "to": 0.43
+          "to": 0.45
         },
         {
           "piece": "corner:nw",
-          "from": 0.43,
+          "from": 0.45,
           "to": 0.5
         }
       ],
@@ -97,7 +97,7 @@
         },
         {
           "name": "Ganay milieu",
-          "rows": 14,
+          "rows": 16,
           "blockPrefix": "GM",
           "overhang": 4,
           "clearance": 5.5,
@@ -193,14 +193,14 @@
               66,
               64
             ],
-            "end": 36
+            "end": 38
           },
           "back": {
             "side": [
               57,
               55
             ],
-            "end": 37
+            "end": 40
           }
         },
         "opening": {
@@ -219,11 +219,12 @@
       },
       "focal": 9,
       "cornerPier": {
-        "setback": 11.0,
+        "setback": 12.0,
         "panelColor": "#c8102e",
-        "panelHeight": 15.0,
-        "panelSize": 6.5,
-        "doorHeight": 4.2
+        "panelHeight": 17.5,
+        "panelSize": 5.0,
+        "doorHeight": 4.2,
+        "height": 26.5
       }
     },
     {
@@ -233,22 +234,22 @@
         {
           "piece": "corner:sw",
           "from": 0.5,
-          "to": 0.5700000000000001
+          "to": 0.55
         },
         {
           "piece": "corner:sw",
-          "from": 0.5700000000000001
+          "from": 0.55
         },
         {
           "piece": "south"
         },
         {
           "piece": "corner:se",
-          "to": 0.43
+          "to": 0.45
         },
         {
           "piece": "corner:se",
-          "from": 0.43,
+          "from": 0.45,
           "to": 0.5
         }
       ],
@@ -275,7 +276,7 @@
         },
         {
           "name": "Jean-Bouin milieu",
-          "rows": 14,
+          "rows": 16,
           "blockPrefix": "JM",
           "overhang": 4,
           "clearance": 5.5,
@@ -291,7 +292,7 @@
         },
         {
           "name": "Jean-Bouin haut",
-          "rows": 21,
+          "rows": 25,
           "blockPrefix": "JH",
           "overhang": 5,
           "clearance": 5.5,
@@ -371,14 +372,14 @@
               66,
               64
             ],
-            "end": 36
+            "end": 38
           },
           "back": {
             "side": [
               57,
               55
             ],
-            "end": 37
+            "end": 40
           }
         },
         "opening": {
@@ -397,11 +398,12 @@
       },
       "focal": 9,
       "cornerPier": {
-        "setback": 11.0,
+        "setback": 12.0,
         "panelColor": "#c8102e",
-        "panelHeight": 15.0,
-        "panelSize": 6.5,
-        "doorHeight": 4.2
+        "panelHeight": 17.5,
+        "panelSize": 5.0,
+        "doorHeight": 4.2,
+        "height": 26.5
       }
     },
     {
@@ -411,22 +413,22 @@
         {
           "piece": "corner:nw",
           "from": 0.5,
-          "to": 0.5700000000000001
+          "to": 0.55
         },
         {
           "piece": "corner:nw",
-          "from": 0.5700000000000001
+          "from": 0.55
         },
         {
           "piece": "west"
         },
         {
           "piece": "corner:sw",
-          "to": 0.43
+          "to": 0.45
         },
         {
           "piece": "corner:sw",
-          "from": 0.43,
+          "from": 0.45,
           "to": 0.5
         }
       ],
@@ -453,7 +455,7 @@
         },
         {
           "name": "Virage milieu",
-          "rows": 14,
+          "rows": 16,
           "blockPrefix": "VNM",
           "overhang": 4,
           "clearance": 5.5,
@@ -469,7 +471,7 @@
         },
         {
           "name": "Virage haut",
-          "rows": 6,
+          "rows": 10,
           "blockPrefix": "VNH",
           "overhang": 5,
           "clearance": 5.5,
@@ -549,14 +551,14 @@
               66,
               64
             ],
-            "end": 36
+            "end": 38
           },
           "back": {
             "side": [
               57,
               55
             ],
-            "end": 37
+            "end": 40
           }
         },
         "opening": {
@@ -576,11 +578,12 @@
       "standing": 0.8,
       "focal": 9,
       "cornerPier": {
-        "setback": 11.0,
+        "setback": 12.0,
         "panelColor": "#c8102e",
-        "panelHeight": 15.0,
-        "panelSize": 6.5,
-        "doorHeight": 4.2
+        "panelHeight": 17.5,
+        "panelSize": 5.0,
+        "doorHeight": 4.2,
+        "height": 26.5
       }
     },
     {
@@ -590,22 +593,22 @@
         {
           "piece": "corner:se",
           "from": 0.5,
-          "to": 0.5700000000000001
+          "to": 0.55
         },
         {
           "piece": "corner:se",
-          "from": 0.5700000000000001
+          "from": 0.55
         },
         {
           "piece": "east"
         },
         {
           "piece": "corner:ne",
-          "to": 0.43
+          "to": 0.45
         },
         {
           "piece": "corner:ne",
-          "from": 0.43,
+          "from": 0.45,
           "to": 0.5
         }
       ],
@@ -632,7 +635,7 @@
         },
         {
           "name": "Virage milieu",
-          "rows": 14,
+          "rows": 16,
           "blockPrefix": "VSM",
           "overhang": 4,
           "clearance": 5.5,
@@ -648,7 +651,7 @@
         },
         {
           "name": "Virage haut",
-          "rows": 6,
+          "rows": 10,
           "blockPrefix": "VSH",
           "overhang": 5,
           "clearance": 5.5,
@@ -728,14 +731,14 @@
               66,
               64
             ],
-            "end": 36
+            "end": 38
           },
           "back": {
             "side": [
               57,
               55
             ],
-            "end": 37
+            "end": 40
           }
         },
         "opening": {
@@ -755,11 +758,12 @@
       "standing": 0.8,
       "focal": 9,
       "cornerPier": {
-        "setback": 11.0,
+        "setback": 12.0,
         "panelColor": "#c8102e",
-        "panelHeight": 15.0,
-        "panelSize": 6.5,
-        "doorHeight": 4.2
+        "panelHeight": 17.5,
+        "panelSize": 5.0,
+        "doorHeight": 4.2,
+        "height": 26.5
       }
     }
   ],

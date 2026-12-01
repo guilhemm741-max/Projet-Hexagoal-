@@ -275,8 +275,20 @@ export class StadiumViewer extends EventTarget {
     return best;
   }
 
-  /** Point regardé par défaut : centre du terrain. */
-  lookTargetFor() { return [0, 0, 0]; }
+  /**
+   * Point regardé depuis une place — même règle que les rendus Blender (blender/seat_cameras.py) :
+   * centre du terrain ramené vers la place, regard relevé de 5° (terrain dans les 2/3 bas de l'image).
+   */
+  lookTargetFor(seat) {
+    const e = this.index.eye(seat);
+    const { length: L, width: W } = this.layout.pitch;
+    const clamp = (v, m) => Math.max(-m, Math.min(m, v));
+    const t = [clamp(e[0] * 0.3, L * 0.3), 0, clamp(e[2] * 0.15, W * 0.2)];
+    const d = Math.hypot(t[0] - e[0], t[2] - e[2]);
+    const pitch = Math.atan2(t[1] - e[1], d) + 5 * Math.PI / 180;
+    t[1] = e[1] + Math.tan(pitch) * d;
+    return t;
+  }
 
   seatInfo(seat) {
     const eye = this.index.eye(seat);

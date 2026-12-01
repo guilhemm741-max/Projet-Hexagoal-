@@ -17,7 +17,7 @@ def _blur(a, r):
     return np.asarray(im.filter(ImageFilter.GaussianBlur(r)), np.float32) / 255
 
 
-def postfx(im, seed=0, bloom=0.32, grain=0.018, vignette=0.28, ca=1.6, vibrance=0.22):
+def postfx(im, seed=0, bloom=0.2, grain=0.009, vignette=0.1, ca=0.0, vibrance=0.12):
     a = np.asarray(im.convert("RGB"), np.float32) / 255
     h, w, _ = a.shape
     s = w / 1600

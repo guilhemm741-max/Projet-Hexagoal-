@@ -24,7 +24,7 @@ export class CameraRig extends EventTarget {
     this.controls.maxPolarAngle = Math.PI * 0.495;
     this.controls.screenSpacePanning = false;
     this.anim = null;
-    this.seatFov = 60;
+    this.seatFov = 46; // = objectif 24 mm plein format en 16:9, comme les rendus « vue depuis la place »
     this.orbitFov = 45;
     this.look = { yaw: 0, pitch: 0, baseYaw: 0, basePitch: 0, eye: new THREE.Vector3() };
     this.savedOrbit = null;

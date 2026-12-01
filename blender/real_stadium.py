@@ -23,6 +23,7 @@ import tempfile
 
 import bpy  # noqa: I001 (bpy doit être importé avant bmesh)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import seat_cameras as sc  # noqa: E402
 import bmesh
 import numpy as np
 from mathutils import Matrix, Vector
@@ -883,7 +884,7 @@ def build_stand(t, M, col, root):
     for i, p in enumerate(pieces):
         if i not in used:
             # pile pleine : face tournée vers le terrain, en retrait des premiers rangs
-            stand.box_local(p, 0.0, 1.0, pv, max_back, 0.0, top_h + 1.0, M.concrete)
+            stand.box_local(p, 0.0, 1.0, pv, max_back, 0.0, gp.get("height", top_h + 1.0), M.concrete)
             stand.box_local(p, 0.0, 1.0, 0.0, pv, -0.05, 0.05, M.concrete)
             # moitié de la coupure côté centre de l'angle : t=0 pour la 1re pièce, t=1 pour la dernière
             first = i == 0
@@ -1689,12 +1690,13 @@ def main(argv):
     ap.add_argument("--seat")
     ap.add_argument("--samples", type=int, default=96)
     ap.add_argument("--res", default="1600x900")
-    ap.add_argument("--focal", type=float, default=22)
+    ap.add_argument("--focal", type=float, default=24)
+    ap.add_argument("--test-seats", help="places dont la caméra est créée et sauvée dans le .blend (clés séparées par des virgules)")
     ap.add_argument("--hour", type=float, default=16.5)
-    ap.add_argument("--look", default="0,0,0", help="point visé (x,y,z web)")
+    ap.add_argument("--look", default="auto", help="point visé (x,y,z web)")
     ap.add_argument("--cam", help="position libre de caméra x,y,z (web) au lieu d'une place, ex. vue aérienne")
     ap.add_argument("--no-crowd", action="store_true")
-    ap.add_argument("--eye", choices=["standing", "seated"], default="standing")
+    ap.add_argument("--eye", choices=["standing", "seated"], default="seated")
     ap.add_argument("--crowd", choices=["procedural", "realistic"], default="realistic")
     ap.add_argument("--crowd-lib", default=os.environ.get("CROWD_LIB", "build/crowd_library.blend"))
     ap.add_argument("--light", choices=["day", "night"], default="night")
@@ -1749,18 +1751,14 @@ def main(argv):
                 st = seat_by_key(layout, key)
                 if not st:
                     continue
-                eye = wb(*st["p"]) + Vector((0, 0, 1.62 - 0.45))
-                yaw = st.get("y", 0.0)
-                # regard vers le terrain, légèrement décalé vers le centre
-                fx, fz = math.sin(yaw), math.cos(yaw)
-                look = wb(st["p"][0] * 0.35 + fx * 25, 2.0, st["p"][2] * 0.35 + fz * 25)
-                for o in [o for o in bpy.context.scene.objects if o.type == "CAMERA"]:
-                    bpy.data.objects.remove(o, do_unlink=True)
-                setup_camera(eye, yaw, args.focal, look, dof_dist=(look - eye).length)
+                # une caméra propre à chaque place : œil d'un spectateur assis, regard vers le terrain
+                cam_o = sc.seat_camera(layout, key, focal=args.focal)
                 out = f"{base}_{i + 1:02d}{ext}"
                 render(out, args.samples, (w, h))
+                eye_w = [cam_o.location.x, cam_o.location.z, -cam_o.location.y]
                 with open(f"{base}_{i + 1:02d}.json", "w") as fh:
-                    json.dump({"seat": key, "eye_web": [st["p"][0], st["p"][1] + 1.17, st["p"][2]]}, fh)
+                    json.dump({"seat": key, "eye_web": [round(v, 3) for v in eye_w], "focal_mm": args.focal,
+                               "distance_pelouse_m": cam_o["distance_pelouse_m"]}, fh)
                 print(f"Rendu : {out} ({key})", flush=True)
         elif args.render:
             if args.cam:
@@ -1768,18 +1766,29 @@ def main(argv):
                 yaw = 0.0
             elif not cam:
                 raise SystemExit(f"Place inconnue : {args.seat}")
+            elif args.eye == "seated" and args.look == "auto":
+                eye = None
+                sc.seat_camera(layout, args.seat, focal=args.focal)
             else:
                 pos, yaw = cam
-                # photo prise debout devant son siège (œil à 1,62 m au-dessus de la marche), ou assis
                 dz = 1.62 - 0.45 if args.eye == "standing" else layout["eye"]["eyeAboveSeat"]
                 eye = pos + Vector((0, 0, dz))
-            lx, ly, lz = (float(v) for v in args.look.split(","))
-            look = wb(lx, ly, lz)
-            setup_camera(eye, yaw, args.focal, look, dof_dist=(look - eye).length)
+            if eye is not None:
+                lx, ly, lz = (float(v) for v in (args.look if args.look != "auto" else "0,0,0").split(","))
+                look = wb(lx, ly, lz)
+                setup_camera(eye, yaw, args.focal, look, dof_dist=None)
             w, h = (int(v) for v in args.res.split("x"))
             render(args.render, args.samples, (w, h))
             print(f"Rendu : {args.render}")
         if args.blend:
+            for key in (args.test_seats.split(",") if args.test_seats else []):
+                if seat_by_key(layout, key):
+                    sc.seat_camera(layout, key, focal=args.focal)
+            sc.embed_ui(layout, os.path.join(os.path.dirname(os.path.abspath(__file__)), "seat_cameras.py"))
+            try:
+                bpy.ops.file.pack_all()  # textures embarquées : le .blend s'ouvre sur n'importe quel poste
+            except RuntimeError as e:
+                print(f"pack_all : {e}")
             bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(args.blend), compress=True)
 
 
