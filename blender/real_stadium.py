@@ -188,11 +188,11 @@ class MB:
                 loop[self.uv].uv = (co.x * 0.5 + co.y * 0.5, co.z * 0.5)
 
     def cyl(self, base, height, r, m, seg=12):
-        before = set(self.bm.faces)
-        bmesh.ops.create_cone(self.bm, cap_ends=True, segments=seg, radius1=r, radius2=r, depth=height,
-                              matrix=Matrix.Translation(base + Vector((0, 0, height / 2))))
-        for f in set(self.bm.faces) - before:
-            f.material_index = self.slot(m)
+        res = bmesh.ops.create_cone(self.bm, cap_ends=True, segments=seg, radius1=r, radius2=r, depth=height,
+                                    matrix=Matrix.Translation(base + Vector((0, 0, height / 2))))
+        idx = self.slot(m)
+        for f in {f for v in res["verts"] for f in v.link_faces}:
+            f.material_index = idx
 
     def build(self, name, col, parent=None, props=None, smooth=False):
         if not self.bm.faces:
@@ -314,14 +314,25 @@ def pitch_image(layout, ppm=20):
     X, Y = np.meshgrid(xs, zs)
     img = np.zeros((h, w, 4), np.float32)
     img[..., 3] = 1
-    g1, g2, g0 = np.array(hex_rgb("#2f8a1c")), np.array(hex_rgb("#216a14")), np.array(hex_rgb("#1d5e13"))
+    g1, g2, g0 = np.array(hex_rgb("#2a7d19")), np.array(hex_rgb("#1d5e12")), np.array(hex_rgb("#1a5411"))
     img[..., :3] = g0
     # bandes de tonte : bords légèrement adoucis (le rouleau ne trace pas une arête nette)
+    mowing = layout.get("field", {}).get("mowing", "stripes")
     band = L / 20
-    ph = (X / band) % 2.0
-    soft = np.clip(np.minimum(np.abs(ph - 1.0), np.minimum(ph, 2.0 - ph)) * band / 0.25, 0, 1)
-    lightband = (ph < 1.0)
-    k = np.where(lightband, 0.5 + 0.5 * soft, 0.5 - 0.5 * soft)[..., None]
+
+    def stripes(C, bw):
+        ph = (C / bw) % 2.0
+        soft = np.clip(np.minimum(np.abs(ph - 1.0), np.minimum(ph, 2.0 - ph)) * bw / 0.25, 0, 1)
+        return np.where(ph < 1.0, 0.5 + 0.5 * soft, 0.5 - 0.5 * soft)
+
+    kx = stripes(X, band)
+    if mowing == "check":
+        # damier : deux passes croisées ; la case est claire si une seule des deux passes l'est
+        ky = stripes(Y - W / 2 + band / 2, band)
+        k = (kx + ky - 2 * kx * ky + 0.0)
+        k = (0.5 + (k - 0.5) * 0.7)[..., None]
+    else:
+        k = kx[..., None]
     inside = (X >= -3) & (X <= L + 3) & (Y >= -3) & (Y <= W + 3)
     blend = g2 + (g1 - g2) * k
     img[inside, :3] = blend[inside]
@@ -417,7 +428,19 @@ def grass_material(img, render):
     mix2.inputs["Factor"].default_value = 0.22
     nt.links.new(mix.outputs[2], mix2.inputs[6])
     nt.links.new(n2.outputs["Color"], mix2.inputs[7])
-    nt.links.new(mix2.outputs[2], b.inputs["Base Color"])
+    # Albédo réel de l'herbe (~0,1, peu saturé) pour la lumière renvoyée : sans cela la toiture et les
+    # tribunes virent au vert. La caméra voit la couleur « perçue » de la pelouse éclairée.
+    lp = nt.nodes.new("ShaderNodeLightPath")
+    hsv = nt.nodes.new("ShaderNodeHueSaturation")
+    hsv.inputs["Saturation"].default_value = 0.45
+    hsv.inputs["Value"].default_value = 0.55
+    nt.links.new(mix2.outputs[2], hsv.inputs["Color"])
+    mix3 = nt.nodes.new("ShaderNodeMix")
+    mix3.data_type = "RGBA"
+    nt.links.new(lp.outputs["Is Camera Ray"], mix3.inputs["Factor"])
+    nt.links.new(hsv.outputs["Color"], mix3.inputs[6])
+    nt.links.new(mix2.outputs[2], mix3.inputs[7])
+    nt.links.new(mix3.outputs[2], b.inputs["Base Color"])
     bump = nt.nodes.new("ShaderNodeBump")
     bump.inputs["Strength"].default_value = 0.35
     bump.inputs["Distance"].default_value = 0.01
@@ -434,21 +457,30 @@ def grass_material(img, render):
 
 
 def text_texture(text, colors, w=4096, h=96, name="LED"):
-    """Bandeau LED : texte en blocs alternés (couleurs du club), chaque mot entier dans son panneau."""
+    """Bandeau LED : texte en blocs alternés (couleurs du club), chaque mot entier dans son panneau.
+    `text` peut être une liste : un message différent par panneau."""
     from PIL import Image, ImageDraw, ImageFont
+    texts = text if isinstance(text, list) else [text]
     img = Image.new("RGB", (w, h), colors[0])
     d = ImageDraw.Draw(img)
-    seg = w // 4
+    nseg = 4 if w >= h * 4 else 1
+    seg = w // nseg
     fp = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
-    try:
-        size = int(h * 0.55)
-        font = ImageFont.truetype(fp, size)
-        while d.textlength(text, font=font) > seg * 0.86 and size > 8:
-            size -= 2
-            font = ImageFont.truetype(fp, size)
-    except OSError:
-        font = ImageFont.load_default()
-    for i in range(4):
+    fonts = {}
+
+    def fit(tx):
+        try:
+            size = int(h * 0.55)
+            f = ImageFont.truetype(fp, size)
+            while d.textlength(tx, font=f) > seg * 0.86 and size > 8:
+                size -= 2
+                f = ImageFont.truetype(fp, size)
+            return f
+        except OSError:
+            return ImageFont.load_default()
+    for i in range(nseg):
+        text = texts[i % len(texts)]
+        font = fonts.setdefault(text, fit(text))
         bg = colors[i % len(colors)]
         d.rectangle([i * seg, 0, (i + 1) * seg, h], fill=bg)
         fg = "#ffffff" if sum(hex_rgb(bg)) < 1.8 else "#111111"
@@ -491,6 +523,167 @@ def new_empty(name, col, parent=None, props=None):
     for k, v in (props or {}).items():
         e[k] = v
     return e
+
+
+
+# ------------------------------------------------- toiture : géométrie partagée ---
+
+def roof_hfun(roof):
+    """Ondulation de la rive (hauteur additionnelle selon s ∈ [0,1] le long de la tribune et v)."""
+    und = roof.get("undulation")
+
+    def hfun(s, v):
+        if not und:
+            return 0.0
+        k = und.get("waves", 1)
+        w = (v - roof["backV"]) / ((roof["frontV"] - roof["backV"]) or 1)
+        return und["amp"] * math.sin(math.pi * ((s * k) % 1.0)) * max(0.0, min(1.0, w))
+    return hfun
+
+
+def roof_under(roof, pieces):
+    """H(i, t, v) : hauteur de la sous-face du toit (ondulation comprise) sur la pièce i."""
+    hfun = roof_hfun(roof)
+    lens = [piece_len(p) for p in pieces]
+    total = sum(lens) or 1
+    offs = [sum(lens[:i]) / total for i in range(len(pieces))]
+    fv, fh, bv, bh, th = roof["frontV"], roof["frontH"], roof["backV"], roof["backH"], roof["thickness"]
+    sl = (bh - fh) / ((bv - fv - 0.8) or 1)
+
+    def H(i, t, v):
+        return fh - th + (v - fv - 0.8) * sl + hfun(offs[i] + lens[i] / total * t, v)
+    return H
+
+
+class Tubes:
+    """Accumule des barres (a, b, rayon) et les construit en un seul maillage (rapide, numpy)."""
+
+    def __init__(self, sides=6):
+        self.segs = []
+        self.sides = sides
+
+    def add(self, a, b, r):
+        self.segs.append((tuple(a), tuple(b), r))
+
+    def build(self, name, mat, col, parent=None, props=None):
+        if not self.segs:
+            return None
+        n = self.sides
+        A = np.array([s[0] for s in self.segs], np.float32)
+        B = np.array([s[1] for s in self.segs], np.float32)
+        R = np.array([s[2] for s in self.segs], np.float32)[:, None]
+        d = B - A
+        ln = np.linalg.norm(d, axis=1, keepdims=True) + 1e-9
+        d = d / ln
+        ref = np.where(np.abs(d[:, 2:3]) < 0.9, np.array([[0, 0, 1]], np.float32), np.array([[1, 0, 0]], np.float32))
+        u = np.cross(d, ref)
+        u /= np.linalg.norm(u, axis=1, keepdims=True) + 1e-9
+        w = np.cross(d, u)
+        ang = np.arange(n) * 2 * np.pi / n
+        ring = (np.cos(ang)[None, :, None] * u[:, None, :] + np.sin(ang)[None, :, None] * w[:, None, :]) * R[:, :, None]
+        verts = np.concatenate([A[:, None, :] + ring, B[:, None, :] + ring], axis=1).reshape(-1, 3)
+        base = (np.arange(len(self.segs)) * 2 * n)[:, None]
+        i = np.arange(n)[None, :]
+        j = (i + 1) % n
+        faces = np.stack([base + i, base + j, base + n + j, base + n + i], axis=-1).reshape(-1, 4)
+        me = bpy.data.meshes.new(name)
+        me.vertices.add(len(verts))
+        me.vertices.foreach_set("co", verts.ravel())
+        me.loops.add(faces.size)
+        me.loops.foreach_set("vertex_index", faces.ravel().astype(np.int32))
+        me.polygons.add(len(faces))
+        me.polygons.foreach_set("loop_start", (np.arange(len(faces)) * 4).astype(np.int32))
+        me.polygons.foreach_set("loop_total", np.full(len(faces), 4, np.int32))
+        me.update(calc_edges=True)
+        me.validate()
+        me.materials.append(mat)
+        o = bpy.data.objects.new(name, me)
+        col.objects.link(o)
+        if parent:
+            o.parent = parent
+        for k, v in (props or {}).items():
+            o[k] = v
+        for f in me.polygons:
+            f.use_smooth = True
+        return o
+
+
+def spaceframe(t, roof, pieces, M, col, parent, props, render=True):
+    """Charpente tridimensionnelle (nappe supérieure triangulée + nappe inférieure décalée + diagonales),
+    comme la sous-face du Vélodrome ; spots encastrés en sous-face."""
+    sf = roof.get("structure") or {}
+    a = sf.get("module", 5.0)
+    D = sf.get("depth", 2.4)
+    H = roof_under(roof, pieces)
+    fv, bv = roof["frontV"] + 0.8, roof["backV"] - 0.4
+    tb = Tubes(6)
+    spots = []
+    spot_rows = sf.get("spotRows", [0, 0.45, 0.8])
+    for i, p in enumerate(pieces):
+        nt = max(1, round(piece_len(p, (fv + bv) / 2) / a))
+        nv = max(1, round((bv - fv) / a))
+        dv = (bv - fv) / nv
+        T = [[P(p, j / nt, fv + k * dv, H(i, j / nt, fv + k * dv) - 0.05) for k in range(nv + 1)] for j in range(nt + 1)]
+        Bn = [[P(p, (j + 0.5) / nt, fv + (k + 0.5) * dv, H(i, (j + 0.5) / nt, fv + (k + 0.5) * dv) - D)
+               for k in range(nv)] for j in range(nt)]
+        for j in range(nt + 1):
+            for k in range(nv + 1):
+                if j < nt:
+                    tb.add(T[j][k], T[j + 1][k], 0.1)
+                if k < nv:
+                    tb.add(T[j][k], T[j][k + 1], 0.1)
+                if j < nt and k < nv:
+                    tb.add(T[j][k], T[j + 1][k + 1] if (j + k) % 2 == 0 else T[j + 1][k], 0.07)
+        for j in range(nt):
+            for k in range(nv):
+                b = Bn[j][k]
+                if j + 1 < nt:
+                    tb.add(b, Bn[j + 1][k], 0.11)
+                if k + 1 < nv:
+                    tb.add(b, Bn[j][k + 1], 0.11)
+                for c in (T[j][k], T[j + 1][k], T[j][k + 1], T[j + 1][k + 1]):
+                    tb.add(b, c, 0.075)
+        # poutre de rive (anneau intérieur) et poutre arrière
+        for j in range(nt):
+            tb.add(T[j][0], T[j + 1][0], 0.45)
+            fb = [P(p, jj / nt, fv, H(i, jj / nt, fv) - D) for jj in (j, j + 1)]
+            tb.add(fb[0], fb[1], 0.3)
+            tb.add(T[j][0], fb[0], 0.12)
+            tb.add(T[j][nv], T[j + 1][nv], 0.3)
+        for fr in spot_rows:
+            k = min(nv - 1, int(round(fr * (nv - 1))))
+            step = 1 if fr == 0 else 2
+            for j in range(0, nt, step):
+                spots.append(Bn[j][k])
+    # poteaux tubulaires géants (paires en V) : de l'arrière de la tribune jusqu'à la nappe inférieure
+    st_ = sf.get("struts")
+    if st_:
+        top_tier = max(t["tiers"], key=lambda tr: tr["vBack"])
+        floor_top = max(r["floor"] for b in t["blocks"] for r in b["rows"])
+        vb = top_tier["vBack"] + 0.6
+        for i, p in enumerate(pieces):
+            Lp = piece_len(p, vb) or 1
+            n = max(1, round(Lp / st_.get("every", 24)))
+            for j in range(n):
+                tt = (j + 0.5) / n
+                base = P(p, tt, vb, floor_top + 1.0)
+                foot = P(p, tt, vb + 3.0, 0.0)
+                for dtt in (-st_.get("spread", 4.0) / Lp, st_.get("spread", 4.0) / Lp):
+                    vr = vb - st_.get("reach", 10.0)
+                    topp = P(p, min(1, max(0, tt + dtt)), vr, H(i, min(1, max(0, tt + dtt)), vr) - D)
+                    tb.add(base, topp, st_.get("radius", 0.55))
+                tb.add(foot, base, st_.get("radius", 0.55) * 1.2)
+    tb.build(f"Charpente_{t['id']}", M.color("Charpente_tubes", sf.get("color", "#c4c8cc"), 0.4, 0.6), col, parent,
+             {**props, "kind": "roof"})
+    if spots and render:
+        sm = mat_basic("Spot_sous_toiture", "#ffffff", 0.2, emit="#fff6ea", emit_s=sf.get("spotStrength", 45.0))
+        hm = M.color("Spot_corps", "#3a3d42", 0.5, 0.6)
+        sb = MB()
+        for c in spots:
+            sb.cyl(c - Vector((0, 0, 0.55)), 0.4, 0.28, hm, 10)
+            sb.cyl(c - Vector((0, 0, 0.6)), 0.06, 0.22, sm, 10)
+        sb.build(f"Spots_{t['id']}", col, parent, {**props, "kind": "light"})
+    return spots
 
 
 def build_stand(t, M, col, root):
@@ -580,7 +773,9 @@ def build_stand(t, M, col, root):
         if roof.get("underside"):
             ucol = M.color("Sous_toiture", roof["underside"], 0.6, 0.3)
             rb.sweep(pieces, [(fv + 0.8, fh - th - 0.02), (bv, bh - th - 0.02), (bv, bh - th - 0.05), (fv + 0.8, fh - th - 0.05)], ucol, hfun)
-        if not und and bv - fv > 6 and not roof.get("translucent"):
+        if roof.get("structure"):
+            spaceframe(t, roof, pieces, M, tc, trib, props)
+        elif not und and bv - fv > 6 and not roof.get("translucent"):
             # Charpente visible sous la couverture : fermes (poutres-consoles) et pannes
             rib_m = M.color("Charpente", roof.get("structure", "#b9bec4"), 0.55, 0.4)
             sl = (bh - fh) / ((bv - fv) or 1)
@@ -803,7 +998,8 @@ def build_field(layout, M, col, root, render):
     # Panneaux LED périphériques
     if layout.get("boards", True):
         cc = layout.get("clubColors") or ["#0b3d91", "#ffffff"]
-        img = text_texture(fld.get("boardText", layout.get("club") or "LIGUE"), [cc[0], "#101214", cc[1 % len(cc)], "#101214"],
+        img = text_texture(fld.get("boardTexts") or fld.get("boardText", layout.get("club") or "LIGUE"),
+                           fld.get("boardColors") or [cc[0], "#101214", cc[1 % len(cc)], "#101214"],
                            name=f"led_{layout['id']}")
         lm = led_material("LED", img, 2.0 if render else 1.0)
         lb = MB()
@@ -843,7 +1039,39 @@ def build_field(layout, M, col, root, render):
         vs = [sb.bm.verts.new(fc + right * sx * s["w"] / 2 + UP * sz * s["h"] / 2) for sx, sz in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
         scr = led_material(f"Ecran_{i}", text_texture(s.get("text", layout.get("name", "")), [s.get("color", "#0c1e3a")], 1024, 576, f"ecran_{layout['id']}_{i}"), 3.0)
         sb.face(vs, scr, [(0, 0), (1, 0), (1, 1), (0, 1)])
+        if s.get("hang"):
+            for sx in (-0.4, 0.4):
+                b0 = c + right * sx * s["w"] + UP * (s["h"] / 2 + 0.3)
+                sb.box(b0 + UP * s["hang"] / 2, (0.05, 0.05, s["hang"]), M.steel_dark, rot_z=yaw)
         sb.build(f"Ecran_{i}", col, root, {"kind": "screen"})
+
+
+
+def build_rails(layout, col, root, M):
+    """Mains courantes tubulaires au milieu des escaliers de dégagement, poteaux tous les 2 rangs."""
+    tb = Tubes(8)
+    for t in layout["tribunes"]:
+        aw = {ti: tr.get("aisleWidth", 1.1) for ti, tr in enumerate(t["tiers"])}
+        for b in t["blocks"]:
+            pts = []
+            for r in b["rows"]:
+                ss = r["seats"]
+                if len(ss) < 2:
+                    continue
+                a, c = Vector(ss[0]["p"]), Vector(ss[1]["p"])
+                lat = (a - c)
+                lat.y = 0
+                if lat.length < 1e-6:
+                    continue
+                lat.normalize()
+                q = a + lat * (aw.get(b["tier"], 1.1) / 2 + 0.25)
+                pts.append(wb(q.x, r["floor"] + 1.0, q.z))
+            for k in range(len(pts) - 1):
+                if (pts[k + 1] - pts[k]).length < 2.5:
+                    tb.add(pts[k], pts[k + 1], 0.025)
+            for k in range(0, len(pts), 2):
+                tb.add(pts[k] - Vector((0, 0, 1.0)), pts[k], 0.022)
+    tb.build("Mains_courantes", M.color("Inox", "#c9ccd1", 0.25, 0.9), col, root, {"kind": "rail"})
 
 
 def build_stadium(layout, render=False):
@@ -856,6 +1084,8 @@ def build_stadium(layout, render=False):
     build_field(layout, M, abords, root, render)
     for t in layout["tribunes"]:
         build_stand(t, M, root_col, root)
+    if render:
+        build_rails(layout, abords, root, M)
     return root_col, M
 
 
@@ -1326,7 +1556,8 @@ def main(argv):
             if args.players:
                 print(f"joueurs : {ma.build_players(layout, inst_col, variants, crowd_col)}")
             ma.build_ribbons(layout, None, crowd_col)
-            ma.build_banners(layout, crowd_col)
+            if layout.get("field", {}).get("banners", True):
+                ma.build_banners(layout, crowd_col)
         print(f"sièges {ns}, spectateurs {nc}")
         if args.light == "night":
             import match_ambiance as ma

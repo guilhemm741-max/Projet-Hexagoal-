@@ -18,7 +18,7 @@ import real_stadium as rs
 
 SKIN_TOL = 0.0
 # Tenues longues traditionnelles : présentes mais rares dans un public de stade français
-RARE = {a: 0.12 for a in ("Male_Adult_15", "Male_Adult_19", "Male_Adult_21", "Female_Adult_06", "Female_Adult_10", "Female_Adult_16")}
+RARE = {a: 0.04 for a in ("Male_Adult_15", "Male_Adult_19", "Male_Adult_21", "Female_Adult_06", "Female_Adult_10", "Female_Adult_16")}
 
 
 # ------------------------------------------------------------ maillots ---
@@ -148,6 +148,84 @@ def instance_points(name, pts, rots, var, scales, inst_col, col):
     return o
 
 
+def build_flags(layout, flags, col, rnd):
+    """Drapeaux brandis par les supporters debout : hampe + toile ondulée aux couleurs du club (sans écusson)."""
+    cc = layout.get("clubColors") or ["#1f4fa0", "#ffffff"]
+    mats = []
+    for i, (a, b) in enumerate([(cc[0], cc[1 % len(cc)]), (cc[1 % len(cc)], cc[0]), (cc[0], cc[0])]):
+        m = bpy.data.materials.new(f"Drapeau_{i}")
+        m.use_nodes = True
+        nt = m.node_tree
+        bs = nt.nodes["Principled BSDF"]
+        bs.inputs["Roughness"].default_value = 0.75
+        if "Sheen Weight" in bs.inputs:
+            bs.inputs["Sheen Weight"].default_value = 0.4
+        if "Transmission Weight" in bs.inputs:
+            pass
+        # bandes horizontales (tissu bicolore)
+        tc = nt.nodes.new("ShaderNodeTexCoord")
+        sep = nt.nodes.new("ShaderNodeSeparateXYZ")
+        nt.links.new(tc.outputs["UV"], sep.inputs[0])
+        ramp = nt.nodes.new("ShaderNodeValToRGB")
+        ramp.color_ramp.interpolation = "CONSTANT"
+        ramp.color_ramp.elements[0].color = (*rs.lin(a), 1)
+        ramp.color_ramp.elements[1].position = 0.34
+        ramp.color_ramp.elements[1].color = (*rs.lin(b), 1)
+        e = ramp.color_ramp.elements.new(0.67)
+        e.color = (*rs.lin(a), 1)
+        nt.links.new(sep.outputs["Y"], ramp.inputs["Fac"])
+        nt.links.new(ramp.outputs["Color"], bs.inputs["Base Color"])
+        # plis du tissu
+        nz = nt.nodes.new("ShaderNodeTexWave")
+        nz.inputs["Scale"].default_value = 6.0
+        nz.inputs["Distortion"].default_value = 4.0
+        nt.links.new(tc.outputs["UV"], nz.inputs["Vector"])
+        bp = nt.nodes.new("ShaderNodeBump")
+        bp.inputs["Strength"].default_value = 0.25
+        nt.links.new(nz.outputs["Fac"], bp.inputs["Height"])
+        nt.links.new(bp.outputs["Normal"], bs.inputs["Normal"])
+        if "Subsurface Weight" in bs.inputs:
+            bs.inputs["Subsurface Weight"].default_value = 0.0
+        m.use_backface_culling = False
+        mats.append(m)
+    pole = rs.mat_basic("Hampe", "#2a2a2a", 0.5)
+    mb = rs.MB()
+    for (x, y, z, yaw) in flags:
+        fx, fz = math.sin(yaw), math.cos(yaw)
+        lx, lz = fz, -fx
+        side = rnd.choice((-1, 1))
+        bx, bz = x + lx * 0.28 * side - fx * 0.1, z + lz * 0.28 * side - fz * 0.1
+        h0, h1 = y + 0.95, y + 2.6 + rnd.uniform(-0.2, 0.3)
+        lean = rnd.uniform(-0.25, 0.25)
+        top = (bx + lx * lean, h1, bz + lz * lean)
+        mb.cyl(rs.wb(bx, h0, bz), h1 - h0, 0.015, pole, 5)
+        # toile : 1,0 × 0,7 m, ondulée, flottant dans une direction aléatoire
+        ang = rnd.uniform(0, 2 * math.pi)
+        dx, dz = math.cos(ang), math.sin(ang)
+        m = mats[rnd.randrange(len(mats))]
+        nseg, nrow = 8, 3
+        ph = rnd.uniform(0, 6.28)
+        ph2 = rnd.uniform(0, 6.28)
+        grid = []
+        for k in range(nseg + 1):
+            u = k / nseg
+            col_ = []
+            for r_ in range(nrow + 1):
+                w_ = r_ / nrow
+                off = (0.13 * math.sin(ph + u * 6.0 + w_ * 1.2) + 0.04 * math.sin(ph2 + u * 13 + w_ * 4)) * (0.15 + u)
+                px, pz = top[0] + dx * u * 1.0 - dz * off, top[2] + dz * u * 1.0 + dx * off
+                sag = 0.08 * u + 0.05 * u * w_
+                col_.append(mb.bm.verts.new(rs.wb(px, h1 - sag - 0.7 * w_, pz)))
+            grid.append(col_)
+        for k in range(nseg):
+            for r_ in range(nrow):
+                a0, a1 = grid[k][r_], grid[k + 1][r_]
+                b0, b1 = grid[k][r_ + 1], grid[k + 1][r_ + 1]
+                mb.face((b0, b1, a1, a0), m, [(k / nseg, 1 - (r_ + 1) / nrow), ((k + 1) / nseg, 1 - (r_ + 1) / nrow),
+                                              ((k + 1) / nseg, 1 - r_ / nrow), (k / nseg, 1 - r_ / nrow)])
+    mb.build("Drapeaux", col)
+
+
 def build_realistic_crowd(layout, col, lib_path, cam_seat=None, fill=0.95, seed=7, extra_cams=()):
     rnd = random.Random(seed)
     objs = load_library(lib_path)
@@ -173,8 +251,10 @@ def build_realistic_crowd(layout, col, lib_path, cam_seat=None, fill=0.95, seed=
                         cams.append((s["p"], s.get("y", 0)))
     pts, rots, var, scales = [], [], [], []
     jersey_share = layout.get("crowd", {}).get("jerseys", 0.6)
+    flags = []
     for t in layout["tribunes"]:
         st_share = t.get("standing", 0.12)
+        flag_share = layout.get("crowd", {}).get("flags", 0.02 + 0.10 * st_share)
         for b in t["blocks"]:
             for r in b["rows"]:
                 for s in r["seats"]:
@@ -210,11 +290,16 @@ def build_realistic_crowd(layout, col, lib_path, cam_seat=None, fill=0.95, seed=
                         idx = rnd.choices([i for i, _ in w], [k for _, k in w])[0]
                     fx, fz = math.sin(yaw), math.cos(yaw)
                     rz = math.atan2(-fx, -fz) + rnd.uniform(-0.22, 0.22)
+                    if standing and rnd.random() < flag_share and not near and \
+                            all((x - cp[0]) ** 2 + (z - cp[2]) ** 2 > 81 for cp, _ in cams):
+                        flags.append((x, y, z, yaw))
                     pts.append(rs.wb(x, y, z))
                     rots.append((0, 0, rz))
                     var.append(idx)
                     scales.append(rnd.uniform(0.93, 1.06))
     instance_points("Public_realiste", pts, rots, var, scales, inst_col, col)
+    if flags:
+        build_flags(layout, flags, col, rnd)
     return len(pts), inst_col, variants
 
 
@@ -267,9 +352,9 @@ def setup_night(layout, M, col, strength=1.0):
     nt.links.new(tc.outputs["Generated"], sep.inputs[0])
     nt.links.new(sep.outputs["Z"], ramp.inputs["Fac"])
     ramp.color_ramp.elements[0].position = 0.5
-    ramp.color_ramp.elements[0].color = (0.016, 0.014, 0.016, 1)
+    ramp.color_ramp.elements[0].color = (0.008, 0.010, 0.030, 1)
     ramp.color_ramp.elements[1].position = 0.75
-    ramp.color_ramp.elements[1].color = (0.0012, 0.0016, 0.004, 1)
+    ramp.color_ramp.elements[1].color = (0.0025, 0.003, 0.016, 1)
     nt.links.new(ramp.outputs["Color"], bg.inputs["Color"])
     bg.inputs["Strength"].default_value = 1.0
     del grad
@@ -308,22 +393,31 @@ def setup_night(layout, M, col, strength=1.0):
         if not roof:
             continue
         mb = rs.MB()
-        for p in t["pieces"]:
+        Hu = rs.roof_under(roof, t["pieces"])
+        sf = roof.get("structure")
+        D = (sf or {}).get("depth", 2.4) if sf else 0.0
+        und = bool(roof.get("undulation"))
+        for pi, p in enumerate(t["pieces"]):
             Lp = rs.piece_len(p, roof["frontV"]) or 1
             n = max(1, int(Lp / 6))
-            # rampe de projecteurs sous la rive : poutre support sombre + têtes LED individuelles éblouissantes
-            hb = roof["frontH"] - roof["fascia"]
-            mb.box_local(p, 0, 1, roof["frontV"] + 0.3, roof["frontV"] + 1.1, hb - 0.25, hb, housing)
-            nl = max(2, int(Lp / 1.3))
-            for i in range(nl):
-                tt = (i + 0.5) / nl
-                dt = 0.32 / Lp
-                mb.box_local(p, tt - dt, tt + dt, roof["frontV"] + 0.35, roof["frontV"] + 1.0, hb - 0.75, hb - 0.25, housing)
-                mb.box_local(p, tt - dt * 0.8, tt + dt * 0.8, roof["frontV"] + 0.42, roof["frontV"] + 0.93, hb - 0.8, hb - 0.74, strip)
+            fv = roof["frontV"]
+            if not sf:
+                # rampe de projecteurs sous la rive : poutre support sombre + têtes LED individuelles éblouissantes
+                if not und:
+                    hb = roof["frontH"] - roof["fascia"]
+                    mb.box_local(p, 0, 1, fv + 0.3, fv + 1.1, hb - 0.25, hb, housing)
+                nl = max(2, int(Lp / 1.3))
+                for i in range(nl):
+                    tt = (i + 0.5) / nl
+                    dt = 0.32 / Lp
+                    hb = Hu(pi, tt, fv + 0.8) + roof["thickness"] - roof["fascia"]
+                    mb.box_local(p, tt - dt, tt + dt, fv + 0.35, fv + 1.0, hb - 0.75, hb - (0.25 if not und else 0.0), housing)
+                    mb.box_local(p, tt - dt * 0.8, tt + dt * 0.8, fv + 0.42, fv + 0.93, hb - 0.8, hb - 0.74, strip)
             for i in range(n):
                 tt = (i + 0.5) / n
-                (x, z), nrm = rs.piece_at(p, tt, roof["frontV"] + 0.6)
-                pos = rs.wb(x, roof["frontH"] - roof["fascia"] - 0.4, z)
+                (x, z), nrm = rs.piece_at(p, tt, fv + 0.6 + (1.5 if sf else 0))
+                h = (Hu(pi, tt, fv + 2.3) - D - 0.9) if sf else (Hu(pi, tt, fv + 0.8) + roof["thickness"] - roof["fascia"] - 0.4)
+                pos = rs.wb(x, h, z)
                 aim = rs.wb(0.25 * x, 0, 0.25 * z)
                 ld = bpy.data.lights.new(f"Projecteur_{t['id']}_{lights}", "AREA")
                 ld.shape = "RECTANGLE"
@@ -338,13 +432,24 @@ def setup_night(layout, M, col, strength=1.0):
                 lights += 1
         mb.build(f"Rampe_{t['id']}", col)
         # éclairage des gradins depuis la sous-face du toit
-        for p in t["pieces"]:
+        for pi, p in enumerate(t["pieces"]):
             vmid = (roof["frontV"] + roof["backV"]) / 2
             Lp = rs.piece_len(p, vmid) or 1
             n = max(1, int(Lp / 12))
             for i in range(n):
                 (x, z), _ = rs.piece_at(p, (i + 0.5) / n, vmid)
-                h = (roof["frontH"] + roof["backH"]) / 2 - roof["thickness"] - 0.5
+                h = Hu(pi, (i + 0.5) / n, vmid) - D - 0.5
+                if sf:
+                    # éclairage architectural de la charpente (vers le haut) : sous-face lumineuse et neutre
+                    lu = bpy.data.lights.new("Eclairage_charpente", "AREA")
+                    lu.size, lu.size_y = 8.0, 4.0
+                    lu.shape = "RECTANGLE"
+                    lu.energy = 260 * strength
+                    lu.color = (0.95, 0.97, 1.0)
+                    lo = bpy.data.objects.new("Eclairage_charpente", lu)
+                    lo.location = rs.wb(x, h - 2.5, z)
+                    lo.rotation_euler = (math.pi, 0, 0)
+                    col.objects.link(lo)
                 ld = bpy.data.lights.new("Eclairage_gradins", "AREA")
                 ld.size, ld.size_y = 6.0, 2.0
                 ld.shape = "RECTANGLE"

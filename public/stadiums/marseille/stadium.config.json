@@ -14,7 +14,7 @@
   "#5bb4e5",
   "#f2f4f6"
  ],
- "notes": "Couverture intégrale (2014) en membrane blanche ondulée, ouverture ovale d'environ 130 × 84 m mesurée sur l'imagerie ; angles comblés, Ganay (la plus haute, ~43 m) et Jean-Bouin à deux niveaux, virages Nord et Sud à deux niveaux. Sièges bleu ciel et blancs. Capacités StadiumDB : Ganay 22 321, Jean-Bouin 18 851, virages ~12 940 chacun. +X vers le virage Sud (SSE).",
+ "notes": "Couverture intégrale (2014) en membrane blanche ondulée, ouverture ovale d'environ 130 × 84 m mesurée sur l'imagerie ; angles comblés, Ganay (la plus haute, ~43 m) et Jean-Bouin à deux niveaux, virages Nord et Sud à deux niveaux. Sièges bleu ciel et blancs. Capacités StadiumDB : Ganay 22 321, Jean-Bouin 18 851, virages ~12 940 chacun. +X vers le virage Sud (SSE). Sous-face : charpente tridimensionnelle triangulée gris clair avec spots encastrés ; pelouse tondue en damier ; drapeaux bleu ciel et blanc dans les virages (référence : visite 3D de la billetterie).",
  "sources": [
   "Imagerie Esri World Imagery (zoom 18, image redressée et mesurée)",
   "StadiumDB — Orange Vélodrome (capacités par tribune)",
@@ -103,17 +103,33 @@
    "roof": {
     "type": "cantilever",
     "frontV": -1,
-    "frontH": 36,
+    "frontH": 40,
     "backV": 58,
-    "backH": 34,
+    "backH": 45.5,
     "thickness": 1.5,
-    "fascia": 2.5,
+    "fascia": 1.2,
     "color": "#f7f7f5",
     "underside": "#e6e8ea",
     "translucent": false,
     "undulation": {
-     "amp": 7,
+     "amp": 9,
      "waves": 1
+    },
+    "structure": {
+     "module": 5.0,
+     "depth": 2.6,
+     "color": "#c4c8cc",
+     "spotRows": [
+      0,
+      0.35,
+      0.7
+     ],
+     "struts": {
+      "every": 26,
+      "spread": 4.5,
+      "reach": 14,
+      "radius": 0.6
+     }
     }
    },
    "facade": {
@@ -177,17 +193,33 @@
    "roof": {
     "type": "cantilever",
     "frontV": -1,
-    "frontH": 36,
+    "frontH": 40,
     "backV": 58,
-    "backH": 34,
+    "backH": 43.5,
     "thickness": 1.5,
-    "fascia": 2.5,
+    "fascia": 1.2,
     "color": "#f7f7f5",
     "underside": "#e6e8ea",
     "translucent": false,
     "undulation": {
-     "amp": 7,
+     "amp": 9,
      "waves": 1
+    },
+    "structure": {
+     "module": 5.0,
+     "depth": 2.6,
+     "color": "#c4c8cc",
+     "spotRows": [
+      0,
+      0.35,
+      0.7
+     ],
+     "struts": {
+      "every": 26,
+      "spread": 4.5,
+      "reach": 14,
+      "radius": 0.6
+     }
     }
    },
    "facade": {
@@ -248,24 +280,41 @@
    "roof": {
     "type": "cantilever",
     "frontV": -1,
-    "frontH": 36,
+    "frontH": 37,
     "backV": 58,
-    "backH": 34,
+    "backH": 39,
     "thickness": 1.5,
-    "fascia": 2.5,
+    "fascia": 1.2,
     "color": "#f7f7f5",
     "underside": "#e6e8ea",
     "translucent": false,
     "undulation": {
-     "amp": 7,
+     "amp": 3.5,
      "waves": 1
+    },
+    "structure": {
+     "module": 5.0,
+     "depth": 2.6,
+     "color": "#c4c8cc",
+     "spotRows": [
+      0,
+      0.35,
+      0.7
+     ],
+     "struts": {
+      "every": 26,
+      "spread": 4.5,
+      "reach": 14,
+      "radius": 0.6
+     }
     }
    },
    "facade": {
     "material": "mesh",
     "color": "#e9eaea",
     "height": 30
-   }
+   },
+   "standing": 0.8
   },
   {
    "id": "VSU",
@@ -319,24 +368,41 @@
    "roof": {
     "type": "cantilever",
     "frontV": -1,
-    "frontH": 36,
+    "frontH": 37,
     "backV": 58,
-    "backH": 34,
+    "backH": 39,
     "thickness": 1.5,
-    "fascia": 2.5,
+    "fascia": 1.2,
     "color": "#f7f7f5",
     "underside": "#e6e8ea",
     "translucent": false,
     "undulation": {
-     "amp": 7,
+     "amp": 3.5,
      "waves": 1
+    },
+    "structure": {
+     "module": 5.0,
+     "depth": 2.6,
+     "color": "#c4c8cc",
+     "spotRows": [
+      0,
+      0.35,
+      0.7
+     ],
+     "struts": {
+      "every": 26,
+      "spread": 4.5,
+      "reach": 14,
+      "radius": 0.6
+     }
     }
    },
    "facade": {
     "material": "mesh",
     "color": "#e9eaea",
     "height": 30
-   }
+   },
+   "standing": 0.8
   }
  ],
  "field": {
@@ -347,11 +413,71 @@
    "distance": 4.5,
    "color": "#0e2a47"
   },
-  "boardText": "OLYMPIQUE DE MARSEILLE"
+  "boardText": "OLYMPIQUE DE MARSEILLE",
+  "mowing": "check",
+  "boardTexts": [
+   "OLYMPIQUE DE MARSEILLE",
+   "DROIT AU BUT",
+   "MARSEILLE",
+   "LIGUE 1"
+  ],
+  "boardColors": [
+   "#0d3b8c",
+   "#0a2a66",
+   "#0d3b8c",
+   "#14161a"
+  ],
+  "banners": false
  },
- "screens": [],
+ "screens": [
+  {
+   "x": 62,
+   "y": 21,
+   "z": 40,
+   "w": 7.5,
+   "h": 6,
+   "yaw": -122.8,
+   "text": "OM",
+   "color": "#f4f6f8",
+   "hang": 9
+  },
+  {
+   "x": -62,
+   "y": 21,
+   "z": 40,
+   "w": 7.5,
+   "h": 6,
+   "yaw": 122.8,
+   "text": "OM",
+   "color": "#f4f6f8",
+   "hang": 9
+  },
+  {
+   "x": 62,
+   "y": 21,
+   "z": -40,
+   "w": 7.5,
+   "h": 6,
+   "yaw": -57.2,
+   "text": "OM",
+   "color": "#f4f6f8",
+   "hang": 9
+  },
+  {
+   "x": -62,
+   "y": 21,
+   "z": -40,
+   "w": 7.5,
+   "h": 6,
+   "yaw": 57.2,
+   "text": "OM",
+   "color": "#f4f6f8",
+   "hang": 9
+  }
+ ],
  "kit": {
   "home": "#f4f6f8",
   "alt": "#5bb4e5"
- }
+ },
+ "crowd": {}
 }
