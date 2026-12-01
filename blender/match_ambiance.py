@@ -272,7 +272,9 @@ def build_realistic_crowd(layout, col, lib_path, cam_seat=None, fill=0.95, seed=
                         side = abs(dx * fz - dz * fx)
                         # vue billetterie : on garde les spectateurs devant soi (c'est la réalité d'une place),
                         # seul son propre siège est libre ; les voisins proches restent assis (pas de bras levés devant l'objectif)
-                        if -0.4 < ahead < 0.4 and side < 0.3:
+                        # son siège, et un cône étroit devant l'objectif (2–3 rangs) : têtes au premier plan
+                        # qui masqueraient le terrain, comme le font les visuels de billetterie
+                        if (-0.4 < ahead < 0.4 and side < 0.3) or (0.3 < ahead < 3.2 and side < 0.45 + 0.3 * ahead):
                             blocked = True
                         if -0.6 < ahead < 4.5 and side < 3.0:
                             near = True

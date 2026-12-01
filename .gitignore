@@ -8,3 +8,4 @@ __pycache__/
 renders/**/*.png
 renders/**/*.json
 renders/**/.v2
+renders/**/*.blend
