@@ -912,6 +912,12 @@ def build_stand(t, M, col, root):
         fv, fh, bv, bh, th, fa = roof["frontV"], roof["frontH"], roof["backV"], roof["backH"], roof["thickness"], roof["fascia"]
         prof = [(fv, fh - fa), (fv, fh + 0.25), (bv, bh + 0.25), (bv, bh - th), (fv + 0.8, fh - th), (fv + 0.8, fh - fa)]
         rb.sweep(pieces, prof, rcol, hfun)
+        if roof.get("skirt"):
+            # jupe : la couverture redescend jusqu'au sol à l'arrière (enveloppe continue, comme le Vélodrome)
+            bot = {bv + 1e-4, bv + 0.4 + 1e-4}
+            def hsk(s_, v, p_=None, t_=None):
+                return 0.0 if v in bot else hfun(s_, bv, p_, t_)
+            rb.sweep(pieces, [(bv + 1e-4, 0.0), (bv + 0.4 + 1e-4, 0.0), (bv + 0.4, bh + 0.25), (bv, bh + 0.25)], rcol, hsk)
         if roof.get("underside"):
             ucol = M.color("Sous_toiture", roof["underside"], 0.6, 0.3)
             rb.sweep(pieces, [(fv + 0.8, fh - th - 0.02), (bv, bh - th - 0.02), (bv, bh - th - 0.05), (fv + 0.8, fh - th - 0.05)], ucol, hfun)

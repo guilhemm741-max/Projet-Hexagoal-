@@ -187,29 +187,30 @@
             65.5,
             43.0
           ],
-          "pow": 1.2,
+          "pow": 2.0,
           "front": {
             "side": [
               66,
-              63
+              64
             ],
             "end": 36
           },
           "back": {
             "side": [
-              47,
-              45
+              57,
+              55
             ],
-            "end": 40
+            "end": 37
           }
         },
         "opening": {
           "semi": [
-            61,
-            41
+            66,
+            44
           ],
-          "exp": 2.2
-        }
+          "exp": 2.4
+        },
+        "skirt": true
       },
       "facade": {
         "material": "mesh",
@@ -364,29 +365,30 @@
             65.5,
             43.0
           ],
-          "pow": 1.2,
+          "pow": 2.0,
           "front": {
             "side": [
               66,
-              63
+              64
             ],
             "end": 36
           },
           "back": {
             "side": [
-              47,
-              45
+              57,
+              55
             ],
-            "end": 40
+            "end": 37
           }
         },
         "opening": {
           "semi": [
-            61,
-            41
+            66,
+            44
           ],
-          "exp": 2.2
-        }
+          "exp": 2.4
+        },
+        "skirt": true
       },
       "facade": {
         "material": "mesh",
@@ -467,7 +469,7 @@
         },
         {
           "name": "Virage haut",
-          "rows": 12,
+          "rows": 6,
           "blockPrefix": "VNH",
           "overhang": 5,
           "clearance": 5.5,
@@ -541,29 +543,30 @@
             65.5,
             43.0
           ],
-          "pow": 1.2,
+          "pow": 2.0,
           "front": {
             "side": [
               66,
-              63
+              64
             ],
             "end": 36
           },
           "back": {
             "side": [
-              47,
-              45
+              57,
+              55
             ],
-            "end": 40
+            "end": 37
           }
         },
         "opening": {
           "semi": [
-            61,
-            41
+            66,
+            44
           ],
-          "exp": 2.2
-        }
+          "exp": 2.4
+        },
+        "skirt": true
       },
       "facade": {
         "material": "mesh",
@@ -645,7 +648,7 @@
         },
         {
           "name": "Virage haut",
-          "rows": 12,
+          "rows": 6,
           "blockPrefix": "VSH",
           "overhang": 5,
           "clearance": 5.5,
@@ -719,29 +722,30 @@
             65.5,
             43.0
           ],
-          "pow": 1.2,
+          "pow": 2.0,
           "front": {
             "side": [
               66,
-              63
+              64
             ],
             "end": 36
           },
           "back": {
             "side": [
-              47,
-              45
+              57,
+              55
             ],
-            "end": 40
+            "end": 37
           }
         },
         "opening": {
           "semi": [
-            61,
-            41
+            66,
+            44
           ],
-          "exp": 2.2
-        }
+          "exp": 2.4
+        },
+        "skirt": true
       },
       "facade": {
         "material": "mesh",

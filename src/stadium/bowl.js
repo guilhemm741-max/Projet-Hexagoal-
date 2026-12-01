@@ -331,6 +331,7 @@ function buildStand(st, outline, cfg, palette, standIndex) {
       ring: st.roof.ring ?? null,
       ribs: st.roof.ribs ?? true,
       opening: st.roof.opening ?? null,
+      skirt: st.roof.skirt ?? false,
       spots: st.roof.spots ?? null,
     };
   }
