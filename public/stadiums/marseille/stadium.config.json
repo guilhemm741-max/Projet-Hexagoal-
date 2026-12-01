@@ -81,12 +81,23 @@
      }
     },
     {
+     "name": "Ganay milieu",
+     "rows": 14,
+     "blockPrefix": "GM",
+     "overhang": 4,
+     "clearance": 5.5,
+     "fasciaColor": "#eef0f2",
+     "boxes": {
+      "height": 3.4
+     }
+    },
+    {
      "name": "Ganay haut",
-     "rows": 37,
+     "rows": 25,
      "blockPrefix": "GH",
-     "overhang": 6,
-     "clearance": 6.5,
-     "fasciaColor": "#5bb4e5"
+     "overhang": 5,
+     "clearance": 5.5,
+     "fasciaColor": "#eef0f2"
     }
    ],
    "seats": {
@@ -103,32 +114,60 @@
    "roof": {
     "type": "cantilever",
     "frontV": -1,
-    "frontH": 40,
+    "frontH": 55,
     "backV": 58,
-    "backH": 45.5,
+    "backH": 45,
     "thickness": 1.5,
-    "fascia": 1.2,
+    "fascia": 0.6,
     "color": "#f7f7f5",
-    "underside": "#e6e8ea",
+    "underside": "#d6d8da",
     "translucent": false,
-    "undulation": {
-     "amp": 9,
-     "waves": 1
-    },
     "structure": {
-     "module": 5.0,
-     "depth": 2.6,
-     "color": "#c4c8cc",
+     "module": 7.5,
+     "depth": 3.2,
+     "color": "#b4b8bc",
      "spotRows": [
       0,
-      0.35,
-      0.7
+      0.2,
+      0.4,
+      0.6,
+      0.8
      ],
      "struts": {
       "every": 26,
       "spread": 4.5,
       "reach": 14,
       "radius": 0.6
+     },
+     "spotDensity": 0.8,
+     "edgeSpots": 1,
+     "chords": [
+      0.25,
+      0.6
+     ],
+     "bar": 2.2,
+     "spotSize": 1.6,
+     "spotStrength": 70
+    },
+    "ring": {
+     "semi": [
+      65.5,
+      43.0
+     ],
+     "pow": 1.6,
+     "front": {
+      "side": [
+       57,
+       54
+      ],
+      "end": 42
+     },
+     "back": {
+      "side": [
+       46,
+       44
+      ],
+      "end": 36
      }
     }
    },
@@ -171,12 +210,23 @@
      }
     },
     {
+     "name": "Jean-Bouin milieu",
+     "rows": 14,
+     "blockPrefix": "JM",
+     "overhang": 4,
+     "clearance": 5.5,
+     "fasciaColor": "#eef0f2",
+     "boxes": {
+      "height": 3.4
+     }
+    },
+    {
      "name": "Jean-Bouin haut",
-     "rows": 33,
+     "rows": 21,
      "blockPrefix": "JH",
      "overhang": 5,
-     "clearance": 6.0,
-     "fasciaColor": "#5bb4e5"
+     "clearance": 5.5,
+     "fasciaColor": "#eef0f2"
     }
    ],
    "seats": {
@@ -193,32 +243,60 @@
    "roof": {
     "type": "cantilever",
     "frontV": -1,
-    "frontH": 40,
+    "frontH": 55,
     "backV": 58,
-    "backH": 43.5,
+    "backH": 45,
     "thickness": 1.5,
-    "fascia": 1.2,
+    "fascia": 0.6,
     "color": "#f7f7f5",
-    "underside": "#e6e8ea",
+    "underside": "#d6d8da",
     "translucent": false,
-    "undulation": {
-     "amp": 9,
-     "waves": 1
-    },
     "structure": {
-     "module": 5.0,
-     "depth": 2.6,
-     "color": "#c4c8cc",
+     "module": 7.5,
+     "depth": 3.2,
+     "color": "#b4b8bc",
      "spotRows": [
       0,
-      0.35,
-      0.7
+      0.2,
+      0.4,
+      0.6,
+      0.8
      ],
      "struts": {
       "every": 26,
       "spread": 4.5,
       "reach": 14,
       "radius": 0.6
+     },
+     "spotDensity": 0.8,
+     "edgeSpots": 1,
+     "chords": [
+      0.25,
+      0.6
+     ],
+     "bar": 2.2,
+     "spotSize": 1.6,
+     "spotStrength": 70
+    },
+    "ring": {
+     "semi": [
+      65.5,
+      43.0
+     ],
+     "pow": 1.6,
+     "front": {
+      "side": [
+       57,
+       54
+      ],
+      "end": 42
+     },
+     "back": {
+      "side": [
+       46,
+       44
+      ],
+      "end": 36
      }
     }
    },
@@ -263,7 +341,7 @@
      "blockPrefix": "VNH",
      "overhang": 5,
      "clearance": 5.5,
-     "fasciaColor": "#5bb4e5"
+     "fasciaColor": "#eef0f2"
     }
    ],
    "seats": {
@@ -280,32 +358,60 @@
    "roof": {
     "type": "cantilever",
     "frontV": -1,
-    "frontH": 37,
+    "frontH": 42,
     "backV": 58,
-    "backH": 39,
+    "backH": 36,
     "thickness": 1.5,
-    "fascia": 1.2,
+    "fascia": 0.6,
     "color": "#f7f7f5",
-    "underside": "#e6e8ea",
+    "underside": "#d6d8da",
     "translucent": false,
-    "undulation": {
-     "amp": 3.5,
-     "waves": 1
-    },
     "structure": {
-     "module": 5.0,
-     "depth": 2.6,
-     "color": "#c4c8cc",
+     "module": 7.5,
+     "depth": 3.2,
+     "color": "#b4b8bc",
      "spotRows": [
       0,
-      0.35,
-      0.7
+      0.2,
+      0.4,
+      0.6,
+      0.8
      ],
      "struts": {
       "every": 26,
       "spread": 4.5,
       "reach": 14,
       "radius": 0.6
+     },
+     "spotDensity": 0.8,
+     "edgeSpots": 1,
+     "chords": [
+      0.25,
+      0.6
+     ],
+     "bar": 2.2,
+     "spotSize": 1.6,
+     "spotStrength": 70
+    },
+    "ring": {
+     "semi": [
+      65.5,
+      43.0
+     ],
+     "pow": 1.6,
+     "front": {
+      "side": [
+       57,
+       54
+      ],
+      "end": 42
+     },
+     "back": {
+      "side": [
+       46,
+       44
+      ],
+      "end": 36
      }
     }
    },
@@ -351,7 +457,7 @@
      "blockPrefix": "VSH",
      "overhang": 5,
      "clearance": 5.5,
-     "fasciaColor": "#5bb4e5"
+     "fasciaColor": "#eef0f2"
     }
    ],
    "seats": {
@@ -368,32 +474,60 @@
    "roof": {
     "type": "cantilever",
     "frontV": -1,
-    "frontH": 37,
+    "frontH": 42,
     "backV": 58,
-    "backH": 39,
+    "backH": 36,
     "thickness": 1.5,
-    "fascia": 1.2,
+    "fascia": 0.6,
     "color": "#f7f7f5",
-    "underside": "#e6e8ea",
+    "underside": "#d6d8da",
     "translucent": false,
-    "undulation": {
-     "amp": 3.5,
-     "waves": 1
-    },
     "structure": {
-     "module": 5.0,
-     "depth": 2.6,
-     "color": "#c4c8cc",
+     "module": 7.5,
+     "depth": 3.2,
+     "color": "#b4b8bc",
      "spotRows": [
       0,
-      0.35,
-      0.7
+      0.2,
+      0.4,
+      0.6,
+      0.8
      ],
      "struts": {
       "every": 26,
       "spread": 4.5,
       "reach": 14,
       "radius": 0.6
+     },
+     "spotDensity": 0.8,
+     "edgeSpots": 1,
+     "chords": [
+      0.25,
+      0.6
+     ],
+     "bar": 2.2,
+     "spotSize": 1.6,
+     "spotStrength": 70
+    },
+    "ring": {
+     "semi": [
+      65.5,
+      43.0
+     ],
+     "pow": 1.6,
+     "front": {
+      "side": [
+       57,
+       54
+      ],
+      "end": 42
+     },
+     "back": {
+      "side": [
+       46,
+       44
+      ],
+      "end": 36
      }
     }
    },

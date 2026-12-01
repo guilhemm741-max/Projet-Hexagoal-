@@ -297,6 +297,7 @@ function buildStand(st, outline, cfg, palette, standIndex) {
       truss: st.roof.truss ?? null,
       hips: st.roof.hips ?? null,
       structure: st.roof.structure ?? null,
+      ring: st.roof.ring ?? null,
       spots: st.roof.spots ?? null,
     };
   }

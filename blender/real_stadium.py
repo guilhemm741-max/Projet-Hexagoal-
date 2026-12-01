@@ -135,7 +135,7 @@ class MB:
             secs = []
             for t in piece_steps(p):
                 s = (acc + piece_len(p) * t) / total
-                secs.append([self.bm.verts.new(P(p, t, v, h + (hfun(s, v) if hfun else 0))) for v, h in profile])
+                secs.append([self.bm.verts.new(P(p, t, v, h + (hfun(s, v, p, t) if hfun else 0))) for v, h in profile])
             acc += piece_len(p)
             n = len(profile)
             for a, b in zip(secs, secs[1:]):
@@ -528,16 +528,37 @@ def new_empty(name, col, parent=None, props=None):
 
 # ------------------------------------------------- toiture : géométrie partagée ---
 
+def ring_delta(roof, p, t, v):
+    """Toiture en anneau continu (Vélodrome) : hauteurs de rive avant / arrière définies sur tout le pourtour
+    (angle autour du centre), donc identiques de part et d'autre des angles — pas de marche entre tribunes.
+    Renvoie l'écart à ajouter au profil linéaire (frontH → backH) de la tribune."""
+    rg = roof.get("ring")
+    if not rg:
+        return 0.0
+    (x, z), _ = piece_at(p, t, 0.0)
+    a, b = rg.get("semi", [65.5, 43.0])
+    phi = math.atan2(z / b, x / a)
+    ws = abs(math.sin(phi)) ** rg.get("pow", 1.5)
+
+    def lvl(d):
+        side = d["side"][0] if z < 0 else d["side"][1]
+        return d["end"] + (side - d["end"]) * ws
+    fv, bv = roof["frontV"], roof["backV"]
+    w = max(0.0, min(1.0, (v - fv) / ((bv - fv) or 1)))
+    return (lvl(rg["front"]) - roof["frontH"]) * (1 - w) + (lvl(rg["back"]) - roof["backH"]) * w
+
+
 def roof_hfun(roof):
     """Ondulation de la rive (hauteur additionnelle selon s ∈ [0,1] le long de la tribune et v)."""
     und = roof.get("undulation")
 
-    def hfun(s, v):
+    def hfun(s, v, p=None, tt=None):
+        d = ring_delta(roof, p, tt, v) if p is not None else 0.0
         if not und:
-            return 0.0
+            return d
         k = und.get("waves", 1)
         w = (v - roof["backV"]) / ((roof["frontV"] - roof["backV"]) or 1)
-        return und["amp"] * math.sin(math.pi * ((s * k) % 1.0)) * max(0.0, min(1.0, w))
+        return d + und["amp"] * math.sin(math.pi * ((s * k) % 1.0)) * max(0.0, min(1.0, w))
     return hfun
 
 
@@ -551,7 +572,7 @@ def roof_under(roof, pieces):
     sl = (bh - fh) / ((bv - fv - 0.8) or 1)
 
     def H(i, t, v):
-        return fh - th + (v - fv - 0.8) * sl + hfun(offs[i] + lens[i] / total * t, v)
+        return fh - th + (v - fv - 0.8) * sl + hfun(offs[i] + lens[i] / total * t, v, pieces[i], t)
     return H
 
 
@@ -617,6 +638,7 @@ def spaceframe(t, roof, pieces, M, col, parent, props, render=True):
     H = roof_under(roof, pieces)
     fv, bv = roof["frontV"] + 0.8, roof["backV"] - 0.4
     tb = Tubes(6)
+    bk = sf.get("bar", 1.0)
     spots = []
     spot_rows = sf.get("spotRows", [0, 0.45, 0.8])
     for i, p in enumerate(pieces):
@@ -629,20 +651,20 @@ def spaceframe(t, roof, pieces, M, col, parent, props, render=True):
         for j in range(nt + 1):
             for k in range(nv + 1):
                 if j < nt:
-                    tb.add(T[j][k], T[j + 1][k], 0.1)
+                    tb.add(T[j][k], T[j + 1][k], 0.1 * bk)
                 if k < nv:
-                    tb.add(T[j][k], T[j][k + 1], 0.1)
+                    tb.add(T[j][k], T[j][k + 1], 0.1 * bk)
                 if j < nt and k < nv:
-                    tb.add(T[j][k], T[j + 1][k + 1] if (j + k) % 2 == 0 else T[j + 1][k], 0.07)
+                    tb.add(T[j][k], T[j + 1][k + 1] if (j + k) % 2 == 0 else T[j + 1][k], 0.07 * bk)
         for j in range(nt):
             for k in range(nv):
                 b = Bn[j][k]
                 if j + 1 < nt:
-                    tb.add(b, Bn[j + 1][k], 0.11)
+                    tb.add(b, Bn[j + 1][k], 0.11 * bk)
                 if k + 1 < nv:
-                    tb.add(b, Bn[j][k + 1], 0.11)
+                    tb.add(b, Bn[j][k + 1], 0.11 * bk)
                 for c in (T[j][k], T[j + 1][k], T[j][k + 1], T[j + 1][k + 1]):
-                    tb.add(b, c, 0.075)
+                    tb.add(b, c, 0.075 * bk)
         # poutre de rive (anneau intérieur) et poutre arrière
         for j in range(nt):
             tb.add(T[j][0], T[j + 1][0], 0.45)
@@ -650,11 +672,30 @@ def spaceframe(t, roof, pieces, M, col, parent, props, render=True):
             tb.add(fb[0], fb[1], 0.3)
             tb.add(T[j][0], fb[0], 0.12)
             tb.add(T[j][nv], T[j + 1][nv], 0.3)
+        # grandes membrures courbes (arcs concentriques à l'ouverture) : poutres primaires plus épaisses et plus basses
+        for kk in sf.get("chords", []):
+            k = min(nv - 1, max(0, int(round(kk * (nv - 1)))))
+            for j in range(nt):
+                a0 = Bn[j][k] - Vector((0, 0, D * 0.35))
+                a1 = Bn[j + 1][k] - Vector((0, 0, D * 0.35)) if j + 1 < nt else None
+                if a1 is not None:
+                    tb.add(a0, a1, 0.32)
+                tb.add(a0, Bn[j][k], 0.12)
+        # spots : rangée continue et serrée le long de la rive intérieure, puis semis clairsemé vers l'arrière
+        ne = sf.get("edgeSpots", 2)
+        for j in range(nt):
+            for q in range(ne):
+                f_ = (q + 0.5) / ne
+                tt = (j + f_) / nt
+                spots.append(P(p, tt, fv + 0.6, H(i, tt, fv + 0.6) - D * 0.55))
+        rs_ = random.Random(sum(map(ord, t["id"])))
         for fr in spot_rows:
+            if fr == 0:
+                continue
             k = min(nv - 1, int(round(fr * (nv - 1))))
-            step = 1 if fr == 0 else 2
-            for j in range(0, nt, step):
-                spots.append(Bn[j][k])
+            for j in range(0, nt):
+                if rs_.random() < sf.get("spotDensity", 0.5):
+                    spots.append(Bn[j][k])
     # poteaux tubulaires géants (paires en V) : de l'arrière de la tribune jusqu'à la nappe inférieure
     st_ = sf.get("struts")
     if st_:
@@ -680,8 +721,9 @@ def spaceframe(t, roof, pieces, M, col, parent, props, render=True):
         hm = M.color("Spot_corps", "#3a3d42", 0.5, 0.6)
         sb = MB()
         for c in spots:
-            sb.cyl(c - Vector((0, 0, 0.55)), 0.4, 0.28, hm, 10)
-            sb.cyl(c - Vector((0, 0, 0.6)), 0.06, 0.22, sm, 10)
+            sz = sf.get("spotSize", 1.0)
+            sb.cyl(c - Vector((0, 0, 0.55)), 0.4, 0.28 * sz, hm, 10)
+            sb.cyl(c - Vector((0, 0, 0.6)), 0.06, 0.22 * sz, sm, 10)
         sb.build(f"Spots_{t['id']}", col, parent, {**props, "kind": "light"})
     return spots
 
@@ -756,15 +798,8 @@ def build_stand(t, M, col, root):
     fac = t.get("facade", {})
     if roof:
         rb = MB()
-        und = roof.get("undulation")
-
-        def hfun(s, v):
-            if not und:
-                return 0.0
-            k = und.get("waves", 1)
-            # l'ondulation s'accentue vers l'avant du toit
-            w = (v - roof["backV"]) / ((roof["frontV"] - roof["backV"]) or 1)
-            return und["amp"] * math.sin(math.pi * ((s * k) % 1.0)) * max(0.0, min(1.0, w))
+        und = roof.get("undulation") or roof.get("ring")
+        hfun = roof_hfun(roof)
 
         rcol = M.color("Toiture", roof.get("color", "#e4e7ea"), 0.5, 0.25, alpha=0.55 if roof.get("translucent") else 1.0)
         fv, fh, bv, bh, th, fa = roof["frontV"], roof["frontH"], roof["backV"], roof["backH"], roof["thickness"], roof["fascia"]
