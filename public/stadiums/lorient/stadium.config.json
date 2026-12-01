@@ -14,11 +14,12 @@
   "#f37021",
   "#151515"
  ],
- "notes": "Quatre tribunes proches du terrain ; la tribune côté est (réel) se prolonge par deux ailes d'angle obliques ; tribune côté ouest (réel) à toiture claire et sièges orange visibles sur l'imagerie. Sièges orange et noirs. La pelouse apparaît beige sur l'imagerie (revêtement) ; rendue en gazon. Dénomination des tribunes incertaine selon les sources (+X vers l'ONO).",
+ "notes": "Axe du terrain ONO–ESE (+X vers l'ONO). Dénomination Wikipédia : Présidentielle « est » (côté long NNE, 1998, loges), Honneur « ouest » (côté long SSO, la plus ancienne, ~2 500 places, toit sombre à fermes apparentes), Nord (bout ONO, kop, reconstruite 1999, ~5 000 places, toit clair, premiers rangs à découvert), Sud (bout ESE, 2010, 4 500 places : 2 700 basse + 1 800 haute, ailes d'angle arrondies, bardage bois, panneaux photovoltaïques en toiture, reliée à la Présidentielle). Sièges orange. Deux écrans de 12 m² en angles (Sud/Honneur et Nord/Présidentielle). Profondeur hors tout mesurée sur l'imagerie (Honneur ~27 m, Présidentielle ~35 m, Sud ~37 m, Nord ~32 m) : coursives et locaux arrière couverts par le toit.",
  "sources": [
   "Imagerie Esri World Imagery (zoom 18, image redressée et mesurée)",
+  "Wikipédia FR — Stade du Moustoir (tribunes, capacités, écrans)",
+  "Wikipedia EN — Stade du Moustoir",
   "StadiumDB — Stade Yves Allainmat",
-  "info.fr — tribune du Moustoir (juin 2026)",
   "OpenStreetMap way/28305037"
  ],
  "pitch": {
@@ -49,8 +50,8 @@
  },
  "stands": [
   {
-   "id": "SUD",
-   "name": "Tribune Sud (2010)",
+   "id": "HON",
+   "name": "Tribune d'Honneur (Ouest)",
    "pieces": [
     {
      "piece": "north",
@@ -61,44 +62,56 @@
    "tiers": [
     {
      "name": "Tribune",
-     "rows": 26,
-     "blockPrefix": "S",
-     "firstRowHeight": 1.2,
+     "rows": 17,
+     "blockPrefix": "H",
+     "firstRowHeight": 1.0,
      "vomitory": {
-      "fromRow": 12,
+      "fromRow": 8,
       "rows": 3,
       "width": 2.4,
       "everyBlocks": 2
-     }
+     },
+     "tread": 0.85
     }
    ],
    "seats": {
     "colors": [
      "#f37021",
-     "#151515"
+     "#e2621b"
     ],
     "pattern": "mix",
     "weights": [
-     0.94,
-     0.06
+     0.88,
+     0.12
     ]
    },
    "roof": {
     "type": "cantilever",
-    "frontV": -1,
-    "rise": 0.4,
-    "clearance": 3.2,
-    "color": "#2d3236",
-    "underside": "#7d838a"
+    "frontV": -1.5,
+    "rise": 0.3,
+    "clearance": 3.0,
+    "thickness": 0.5,
+    "color": "#33383d",
+    "underside": "#8c9196",
+    "ribs": {
+     "spacing": 13,
+     "depth": 1.4,
+     "purlins": 4
+    },
+    "truss": {
+     "height": 2.6,
+     "panel": 3.2
+    },
+    "backV": 25
    },
    "facade": {
-    "material": "metal",
-    "color": "#8f969d"
+    "material": "concrete",
+    "color": "#a29d93"
    }
   },
   {
-   "id": "NOR",
-   "name": "Tribune Nord",
+   "id": "PRE",
+   "name": "Tribune Présidentielle (Est)",
    "pieces": [
     {
      "piece": "south",
@@ -109,44 +122,54 @@
    "tiers": [
     {
      "name": "Tribune",
-     "rows": 23,
-     "blockPrefix": "N",
-     "firstRowHeight": 1.1,
+     "rows": 28,
+     "blockPrefix": "P",
+     "firstRowHeight": 1.2,
      "vomitory": {
-      "fromRow": 11,
+      "fromRow": 13,
       "rows": 3,
       "width": 2.4,
       "everyBlocks": 2
+     },
+     "boxes": {
+      "height": 3.0
      }
     }
    ],
    "seats": {
     "colors": [
      "#f37021",
-     "#151515"
+     "#e2621b"
     ],
     "pattern": "mix",
     "weights": [
-     0.94,
-     0.06
+     0.88,
+     0.12
     ]
    },
    "roof": {
     "type": "cantilever",
-    "frontV": -1,
-    "rise": 0.4,
+    "frontV": -1.5,
+    "rise": 0.6,
     "clearance": 3.2,
-    "color": "#4a4f55",
-    "underside": "#7d838a"
+    "thickness": 0.7,
+    "color": "#5a5047",
+    "underside": "#9a9fa4",
+    "ribs": {
+     "spacing": 12,
+     "depth": 1.8,
+     "purlins": 5
+    },
+    "backV": 33
    },
    "facade": {
-    "material": "metal",
+    "material": "glass",
     "color": "#8f969d"
    }
   },
   {
-   "id": "EST",
-   "name": "Tribune Est (avec ailes d'angle)",
+   "id": "SUD",
+   "name": "Tribune Sud (2010)",
    "pieces": [
     {
      "piece": "corner:nw"
@@ -160,48 +183,66 @@
    ],
    "tiers": [
     {
-     "name": "Tribune",
-     "rows": 26,
-     "blockPrefix": "E",
+     "name": "Sud basse",
+     "rows": 17,
+     "blockPrefix": "SB",
      "firstRowHeight": 1.1,
      "vomitory": {
-      "fromRow": 12,
+      "fromRow": 9,
       "rows": 3,
       "width": 2.4,
       "everyBlocks": 2
-     },
-     "boxes": {
-      "height": 3.0
      }
+    },
+    {
+     "name": "Sud haute",
+     "rows": 11,
+     "blockPrefix": "SH",
+     "overhang": 2.5,
+     "clearance": 4.0,
+     "fasciaColor": "#151515",
+     "boxes": {
+      "height": 2.8
+     },
+     "pieces": [
+      1
+     ]
     }
    ],
    "seats": {
     "colors": [
      "#f37021",
-     "#151515"
+     "#e2621b"
     ],
     "pattern": "mix",
     "weights": [
-     0.94,
-     0.06
+     0.88,
+     0.12
     ]
    },
    "roof": {
     "type": "cantilever",
-    "frontV": -1,
-    "rise": 0.4,
+    "frontV": -1.5,
+    "rise": 0.5,
     "clearance": 3.2,
-    "color": "#3b4046",
-    "underside": "#7d838a"
+    "thickness": 0.6,
+    "color": "#2b3340",
+    "underside": "#8c9298",
+    "ribs": {
+     "spacing": 10,
+     "depth": 1.6,
+     "purlins": 5
+    },
+    "backV": 34
    },
    "facade": {
-    "material": "metal",
-    "color": "#8f969d"
+    "material": "concrete",
+    "color": "#8a6243"
    }
   },
   {
-   "id": "OUE",
-   "name": "Tribune Ouest",
+   "id": "NOR",
+   "name": "Tribune Nord (kop)",
    "pieces": [
     {
      "piece": "east",
@@ -212,11 +253,11 @@
    "tiers": [
     {
      "name": "Tribune",
-     "rows": 28,
-     "blockPrefix": "O",
-     "firstRowHeight": 1.2,
+     "rows": 30,
+     "blockPrefix": "N",
+     "firstRowHeight": 1.0,
      "vomitory": {
-      "fromRow": 13,
+      "fromRow": 14,
       "rows": 3,
       "width": 2.4,
       "everyBlocks": 2
@@ -226,25 +267,32 @@
    "seats": {
     "colors": [
      "#f37021",
-     "#151515"
+     "#e2621b"
     ],
     "pattern": "mix",
     "weights": [
-     0.94,
-     0.06
+     0.88,
+     0.12
     ]
    },
    "roof": {
     "type": "cantilever",
-    "frontV": -1,
-    "rise": 0.4,
-    "clearance": 3.2,
-    "color": "#eceeef",
-    "underside": "#7d838a"
+    "frontV": 7.0,
+    "rise": 0.5,
+    "clearance": 3.0,
+    "thickness": 0.5,
+    "color": "#e8eaeb",
+    "underside": "#b9bec2",
+    "ribs": {
+     "spacing": 9,
+     "depth": 1.4,
+     "purlins": 4
+    },
+    "backV": 30
    },
    "facade": {
     "material": "metal",
-    "color": "#8f969d"
+    "color": "#b5babd"
    }
   }
  ],
@@ -256,8 +304,49 @@
    "distance": 3.0,
    "color": "#151515"
   },
-  "boardText": "FC LORIENT"
+  "boardText": "FC LORIENT",
+  "mowing": "stripes",
+  "boardTexts": [
+   "FC LORIENT",
+   "LES MERLUS",
+   "LORIENT",
+   "LIGUE 1"
+  ],
+  "boardColors": [
+   "#f37021",
+   "#151515",
+   "#f37021",
+   "#151515"
+  ]
  },
- "screens": [],
- "kit": null
+ "screens": [
+  {
+   "x": -60,
+   "y": 13,
+   "z": -43,
+   "w": 4.6,
+   "h": 2.6,
+   "yaw": 55.9,
+   "text": "FC LORIENT",
+   "color": "#f37021"
+  },
+  {
+   "x": 61,
+   "y": 12,
+   "z": 43,
+   "w": 4.6,
+   "h": 2.6,
+   "yaw": -124.1,
+   "text": "FC LORIENT",
+   "color": "#f37021"
+  }
+ ],
+ "kit": {
+  "home": "#f37021",
+  "alt": "#151515"
+ },
+ "crowd": {
+  "jerseys": 0.6,
+  "flags": 0.05
+ }
 }
