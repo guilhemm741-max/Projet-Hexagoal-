@@ -576,7 +576,15 @@ def ring_delta(roof, p, t, v):
     else:
         (x, z), _ = piece_at(p, t, 0.0)
     phi = math.atan2(z / b, x / a)
-    ws = abs(math.sin(phi)) ** rg.get("pow", 1.5)
+    if rg.get("flat") is not None:
+        # vague longue : creux plat sur toute la largeur du virage, puis remontée progressive (smoothstep)
+        # étalée jusqu'au milieu des côtés
+        ang = math.degrees(abs(math.atan2(abs(math.sin(phi)), abs(math.cos(phi)))))
+        f0 = rg["flat"]
+        u = max(0.0, min(1.0, (ang - f0) / ((rg.get("crest", 90.0) - f0) or 1)))
+        ws = u * u * (3 - 2 * u)
+    else:
+        ws = abs(math.sin(phi)) ** rg.get("pow", 1.5)
 
     def lvl(d):
         side = d["side"][0] if z < 0 else d["side"][1]

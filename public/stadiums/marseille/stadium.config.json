@@ -201,7 +201,9 @@
               55
             ],
             "end": 40
-          }
+          },
+          "flat": 15,
+          "crest": 70
         },
         "opening": {
           "semi": [
@@ -380,7 +382,9 @@
               55
             ],
             "end": 40
-          }
+          },
+          "flat": 15,
+          "crest": 70
         },
         "opening": {
           "semi": [
@@ -559,7 +563,9 @@
               55
             ],
             "end": 40
-          }
+          },
+          "flat": 15,
+          "crest": 70
         },
         "opening": {
           "semi": [
@@ -739,7 +745,9 @@
               55
             ],
             "end": 40
-          }
+          },
+          "flat": 15,
+          "crest": 70
         },
         "opening": {
           "semi": [
