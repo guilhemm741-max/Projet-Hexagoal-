@@ -14,12 +14,14 @@
   "#0b2a5a",
   "#d0112b"
  ],
- "notes": "Bol elliptique continu à deux anneaux (bas rouge, haut bleu), toit annulaire porté par une couronne de consoles en béton précontraint (R. Taillibert, 1972). Mesures sur imagerie satellite Esri (zoom 18) : terrain centré, fronts de tribunes à ~14,5 m des touches et ~27 m des lignes de but, virages arrondis (~22 m), emprise extérieure ~245 × 190 m.",
+ "notes": "Bol elliptique continu à deux anneaux (bas rouge, haut bleu), toit annulaire porté par une couronne de consoles en béton précontraint (R. Taillibert, 1972). Mesures sur imagerie satellite Esri (zoom 18) : terrain centré, fronts de tribunes à ~14,5 m des touches et ~27 m des lignes de but, virages arrondis (~22 m), emprise extérieure ~245 × 190 m. Révision agent : sièges bleu marine dans les virages (bas et haut, vue satellite), lettrage PARIS en sièges blancs au bas d'Auteuil, consoles en porte-à-faux passant au-dessus de la couverture jusqu'à ~3 m de la rive, couverture gris moyen, pas de bannières suspendues.",
  "sources": [
   "Imagerie Esri World Imagery",
   "OpenStreetMap way/53559935",
   "paris.fr — Les grands stades",
-  "Wikipédia — Parc des Princes"
+  "Wikipédia — Parc des Princes",
+  "Structurae — Parc des Princes",
+  "IESF — Stades en France (50 portiques en béton précontraint)"
  ],
  "pitch": {
   "length": 105,
@@ -99,10 +101,10 @@
     "type": "cantilever",
     "frontV": -1,
     "frontH": 24.5,
-    "backV": 31.5,
+    "backV": 33.5,
     "backH": 23.0,
     "thickness": 0.8,
-    "color": "#d9dbdc",
+    "color": "#a9adaf",
     "underside": "#c2beb5",
     "ring": {
      "semi": [
@@ -115,14 +117,14 @@
        27,
        27
       ],
-      "end": 23
+      "end": 24.5
      },
      "back": {
       "side": [
        25,
        25
       ],
-      "end": 22
+      "end": 23
      }
     },
     "ribs": {
@@ -142,9 +144,9 @@
      "spacing": 12.5,
      "width": 1.2,
      "depth": 7,
-     "reach": 8,
+     "reach": 3,
      "color": "#d2ccbf",
-     "top": 27.5
+     "top": 29.5
     }
    },
    "standing": 0.15
@@ -197,10 +199,10 @@
     "type": "cantilever",
     "frontV": -1,
     "frontH": 24.5,
-    "backV": 31.5,
+    "backV": 33.5,
     "backH": 23.0,
     "thickness": 0.8,
-    "color": "#d9dbdc",
+    "color": "#a9adaf",
     "underside": "#c2beb5",
     "ring": {
      "semi": [
@@ -213,14 +215,14 @@
        27,
        27
       ],
-      "end": 23
+      "end": 24.5
      },
      "back": {
       "side": [
        25,
        25
       ],
-      "end": 22
+      "end": 23
      }
     },
     "ribs": {
@@ -240,9 +242,9 @@
      "spacing": 12.5,
      "width": 1.2,
      "depth": 7,
-     "reach": 8,
+     "reach": 3,
      "color": "#d2ccbf",
-     "top": 27.5
+     "top": 29.5
     }
    },
    "standing": 0.15
@@ -286,19 +288,40 @@
    ],
    "seats": {
     "colors": [
+     "#0b2a5a",
      "#c8102e",
-     "#0b2a5a"
+     "#f2f2f2"
     ],
-    "pattern": "tiers"
+    "pattern": "mix",
+    "tierWeights": [
+     [
+      1,
+      0,
+      0
+     ],
+     [
+      1,
+      0,
+      0
+     ]
+    ],
+    "lettering": {
+     "text": "PARIS",
+     "tier": 0,
+     "color": 2,
+     "pixel": 1.5,
+     "rowsPerPixel": 2,
+     "fromTop": 8
+    }
    },
    "roof": {
     "type": "cantilever",
     "frontV": -1,
     "frontH": 24.5,
-    "backV": 31.5,
+    "backV": 33.5,
     "backH": 23.0,
     "thickness": 0.8,
-    "color": "#d9dbdc",
+    "color": "#a9adaf",
     "underside": "#c2beb5",
     "ring": {
      "semi": [
@@ -311,14 +334,14 @@
        27,
        27
       ],
-      "end": 23
+      "end": 24.5
      },
      "back": {
       "side": [
        25,
        25
       ],
-      "end": 22
+      "end": 23
      }
     },
     "ribs": {
@@ -338,9 +361,9 @@
      "spacing": 12.5,
      "width": 1.2,
      "depth": 7,
-     "reach": 8,
+     "reach": 3,
      "color": "#d2ccbf",
-     "top": 27.5
+     "top": 29.5
     }
    },
    "standing": 0.8
@@ -384,19 +407,32 @@
    ],
    "seats": {
     "colors": [
+     "#0b2a5a",
      "#c8102e",
-     "#0b2a5a"
+     "#f2f2f2"
     ],
-    "pattern": "tiers"
+    "pattern": "mix",
+    "tierWeights": [
+     [
+      1,
+      0,
+      0
+     ],
+     [
+      1,
+      0,
+      0
+     ]
+    ]
    },
    "roof": {
     "type": "cantilever",
     "frontV": -1,
     "frontH": 24.5,
-    "backV": 31.5,
+    "backV": 33.5,
     "backH": 23.0,
     "thickness": 0.8,
-    "color": "#d9dbdc",
+    "color": "#a9adaf",
     "underside": "#c2beb5",
     "ring": {
      "semi": [
@@ -409,14 +445,14 @@
        27,
        27
       ],
-      "end": 23
+      "end": 24.5
      },
      "back": {
       "side": [
        25,
        25
       ],
-      "end": 22
+      "end": 23
      }
     },
     "ribs": {
@@ -436,9 +472,9 @@
      "spacing": 12.5,
      "width": 1.2,
      "depth": 7,
-     "reach": 8,
+     "reach": 3,
      "color": "#d2ccbf",
-     "top": 27.5
+     "top": 29.5
     }
    },
    "standing": 0.8
@@ -457,11 +493,29 @@
    "x": 0
   },
   "boardText": "PARIS SAINT-GERMAIN",
-  "ribbonText": "PARIS SAINT-GERMAIN"
+  "ribbonText": "PARIS SAINT-GERMAIN",
+  "banners": false,
+  "mowing": "stripes",
+  "boardTexts": [
+   "PARIS SAINT-GERMAIN",
+   "ICI C'EST PARIS",
+   "PARC DES PRINCES",
+   "LIGUE 1"
+  ],
+  "boardColors": [
+   "#0b2a5a",
+   "#d0112b",
+   "#0b2a5a",
+   "#14161a"
+  ]
  },
  "kit": {
   "home": "#0b1f4b",
   "band": "#d6001c",
   "alt": "#f2f2f2"
+ },
+ "crowd": {
+  "jerseys": 0.75,
+  "flags": 0.06
  }
 }
