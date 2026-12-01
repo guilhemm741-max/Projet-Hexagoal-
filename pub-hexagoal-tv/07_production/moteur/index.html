@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Hexagoal TV — moteur de rendu</title>
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+</head><body><canvas id="c"></canvas>
+<script type="module">
+import { Stage, loadFonts, FPS } from './common.js';
+const q = new URLSearchParams(location.search);
+const film = q.get('film') || 'A', scale = parseFloat(q.get('scale') || '1');
+window.__ready = (async () => {
+  await loadFonts();
+  const stage = new Stage(document.getElementById('c'), scale);
+  const mod = await import(`./film${film}.js`);
+  const f = await mod.build(stage);
+  window.__render = async (frame) => { if (f.prepare) await f.prepare(frame / FPS); stage.renderFrame(f, frame); return true; };
+  window.__frames = Math.round(f.duration * FPS);
+  if (q.has('play')) { let n = 0; const tick = () => { window.__render(n++ % window.__frames); requestAnimationFrame(tick); }; tick(); }
+  return window.__frames;
+})();
+</script></body></html>
