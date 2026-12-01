@@ -104,7 +104,14 @@
     "thickness": 0.9,
     "fascia": 1.2,
     "color": "#eef0f1",
-    "underside": "#c9d1d8"
+    "underside": "#dde3e8",
+    "ribs": {
+     "color": "#cfd5da",
+     "spacing": 8,
+     "depth": 2.2,
+     "width": 0.45,
+     "purlins": 5
+    }
    },
    "facade": {
     "material": "metal",
@@ -164,7 +171,14 @@
     "thickness": 0.9,
     "fascia": 1.2,
     "color": "#eef0f1",
-    "underside": "#c9d1d8"
+    "underside": "#dde3e8",
+    "ribs": {
+     "color": "#cfd5da",
+     "spacing": 8,
+     "depth": 2.2,
+     "width": 0.45,
+     "purlins": 5
+    }
    },
    "facade": {
     "material": "metal",
@@ -235,7 +249,14 @@
     "thickness": 0.9,
     "fascia": 1.2,
     "color": "#eef0f1",
-    "underside": "#c9d1d8"
+    "underside": "#dde3e8",
+    "ribs": {
+     "color": "#cfd5da",
+     "spacing": 8,
+     "depth": 2.2,
+     "width": 0.45,
+     "purlins": 5
+    }
    },
    "facade": {
     "material": "metal",
@@ -295,7 +316,14 @@
     "thickness": 0.9,
     "fascia": 1.2,
     "color": "#eef0f1",
-    "underside": "#c9d1d8"
+    "underside": "#dde3e8",
+    "ribs": {
+     "color": "#cfd5da",
+     "spacing": 8,
+     "depth": 2.2,
+     "width": 0.45,
+     "purlins": 5
+    }
    },
    "facade": {
     "material": "metal",

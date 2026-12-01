@@ -97,8 +97,8 @@
     ],
     "pattern": "mix",
     "weights": [
-     0.6,
-     0.4
+     0.94,
+     0.06
     ]
    },
    "roof": {
@@ -110,7 +110,20 @@
     "thickness": 1.2,
     "fascia": 1.4,
     "color": "#f4f4f2",
-    "underside": "#cfd3d6"
+    "underside": "#ebe6dc",
+    "structure": {
+     "module": 4.2,
+     "depth": 1.8,
+     "color": "#b9946a",
+     "bar": 1.5,
+     "spotRows": [
+      0,
+      0.5
+     ],
+     "spotDensity": 0.25,
+     "edgeSpots": 1,
+     "chords": []
+    }
    },
    "facade": {
     "material": "mesh",
@@ -163,8 +176,8 @@
     ],
     "pattern": "mix",
     "weights": [
-     0.6,
-     0.4
+     0.94,
+     0.06
     ]
    },
    "roof": {
@@ -176,7 +189,20 @@
     "thickness": 1.2,
     "fascia": 1.4,
     "color": "#f4f4f2",
-    "underside": "#cfd3d6"
+    "underside": "#ebe6dc",
+    "structure": {
+     "module": 4.2,
+     "depth": 1.8,
+     "color": "#b9946a",
+     "bar": 1.5,
+     "spotRows": [
+      0,
+      0.5
+     ],
+     "spotDensity": 0.25,
+     "edgeSpots": 1,
+     "chords": []
+    }
    },
    "facade": {
     "material": "mesh",
@@ -229,8 +255,8 @@
     ],
     "pattern": "mix",
     "weights": [
-     0.6,
-     0.4
+     0.94,
+     0.06
     ]
    },
    "roof": {
@@ -242,7 +268,20 @@
     "thickness": 1.2,
     "fascia": 1.4,
     "color": "#f4f4f2",
-    "underside": "#cfd3d6"
+    "underside": "#ebe6dc",
+    "structure": {
+     "module": 4.2,
+     "depth": 1.8,
+     "color": "#b9946a",
+     "bar": 1.5,
+     "spotRows": [
+      0,
+      0.5
+     ],
+     "spotDensity": 0.25,
+     "edgeSpots": 1,
+     "chords": []
+    }
    },
    "facade": {
     "material": "mesh",
@@ -295,8 +334,8 @@
     ],
     "pattern": "mix",
     "weights": [
-     0.6,
-     0.4
+     0.94,
+     0.06
     ]
    },
    "roof": {
@@ -308,7 +347,20 @@
     "thickness": 1.2,
     "fascia": 1.4,
     "color": "#f4f4f2",
-    "underside": "#cfd3d6"
+    "underside": "#ebe6dc",
+    "structure": {
+     "module": 4.2,
+     "depth": 1.8,
+     "color": "#b9946a",
+     "bar": 1.5,
+     "spotRows": [
+      0,
+      0.5
+     ],
+     "spotDensity": 0.25,
+     "edgeSpots": 1,
+     "chords": []
+    }
    },
    "facade": {
     "material": "mesh",

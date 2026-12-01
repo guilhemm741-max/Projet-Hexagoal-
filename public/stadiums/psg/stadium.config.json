@@ -1,347 +1,467 @@
 {
-  "version": 2,
-  "id": "psg",
-  "name": "Parc des Princes",
-  "city": "Paris",
-  "club": "PARIS SAINT-GERMAIN",
-  "capacity": 47929,
-  "location": {
-    "lat": 48.84136,
-    "lon": 2.25307
-  },
-  "bearing": 214.2,
-  "clubColors": [
-    "#0b2a5a",
-    "#d0112b"
-  ],
-  "notes": "Bol elliptique continu à deux anneaux (bas rouge, haut bleu), toit annulaire porté par une couronne de consoles en béton précontraint (R. Taillibert, 1972). Mesures sur imagerie satellite Esri (zoom 18) : terrain centré, fronts de tribunes à ~14,5 m des touches et ~27 m des lignes de but, virages arrondis (~22 m), emprise extérieure ~245 × 190 m.",
-  "sources": [
-    "Imagerie Esri World Imagery",
-    "OpenStreetMap way/53559935",
-    "paris.fr — Les grands stades",
-    "Wikipédia — Parc des Princes"
-  ],
-  "pitch": {
-    "length": 105,
-    "width": 68
-  },
-  "front": {
-    "north": 15,
-    "south": 14.5,
-    "east": 27,
-    "west": 27
-  },
-  "corners": {
-    "ne": 24,
-    "nw": 24,
-    "se": 24,
-    "sw": 24
-  },
-  "defaults": {
-    "tier": {
-      "tread": 0.8,
-      "cValue": 0.09,
-      "aisleWidth": 1.1,
-      "seatWidth": 0.5,
-      "rowLabels": "letters",
-      "blockLength": 14
-    }
-  },
-  "stands": [
-    {
-      "id": "BOR",
-      "name": "Tribune Borelli (présidentielle)",
-      "pieces": [
-        {
-          "piece": "corner:sw",
-          "from": 0.5
-        },
-        "south",
-        {
-          "piece": "corner:se",
-          "to": 0.5
-        }
-      ],
-      "tiers": [
-        {
-          "name": "Anneau inférieur",
-          "rows": 24,
-          "firstRowHeight": 1.2,
-          "blockPrefix": "B",
-          "boxes": {
-            "height": 3.0
-          },
-          "vomitory": {
-            "fromRow": 11,
-            "rows": 3,
-            "width": 2.4,
-            "everyBlocks": 2
-          }
-        },
-        {
-          "name": "Anneau supérieur",
-          "rows": 22,
-          "overhang": 4,
-          "clearance": 4.0,
-          "blockPrefix": "BH",
-          "rowLabels": "numbers",
-          "fasciaColor": "#0b2a5a"
-        }
-      ],
-      "seats": {
-        "colors": [
-          "#c8102e",
-          "#0b2a5a"
-        ],
-        "pattern": "tiers"
-      },
-      "roof": {
-        "type": "cantilever",
-        "frontV": -1,
-        "frontH": 24.5,
-        "backV": 31.5,
-        "backH": 23.0,
-        "thickness": 0.8,
-        "color": "#d9dbdc",
-        "underside": "#a9adb1"
-      },
-      "facade": {
-        "material": "concrete",
-        "color": "#c9c3b6",
-        "ribs": {
-          "spacing": 12.5,
-          "width": 1.2,
-          "depth": 7,
-          "reach": 8,
-          "color": "#d2ccbf",
-          "top": 27.5
-        }
-      },
-      "standing": 0.15
-    },
-    {
-      "id": "PAR",
-      "name": "Tribune Paris",
-      "pieces": [
-        {
-          "piece": "corner:ne",
-          "from": 0.5
-        },
-        "north",
-        {
-          "piece": "corner:nw",
-          "to": 0.5
-        }
-      ],
-      "tiers": [
-        {
-          "name": "Anneau inférieur",
-          "rows": 24,
-          "firstRowHeight": 1.2,
-          "blockPrefix": "P",
-          "vomitory": {
-            "fromRow": 11,
-            "rows": 3,
-            "width": 2.4,
-            "everyBlocks": 2
-          }
-        },
-        {
-          "name": "Anneau supérieur",
-          "rows": 22,
-          "overhang": 4,
-          "clearance": 4.0,
-          "blockPrefix": "PH",
-          "rowLabels": "numbers",
-          "fasciaColor": "#0b2a5a"
-        }
-      ],
-      "seats": {
-        "colors": [
-          "#c8102e",
-          "#0b2a5a"
-        ],
-        "pattern": "tiers"
-      },
-      "roof": {
-        "type": "cantilever",
-        "frontV": -1,
-        "frontH": 24.5,
-        "backV": 31.5,
-        "backH": 23.0,
-        "thickness": 0.8,
-        "color": "#d9dbdc",
-        "underside": "#a9adb1"
-      },
-      "facade": {
-        "material": "concrete",
-        "color": "#c9c3b6",
-        "ribs": {
-          "spacing": 12.5,
-          "width": 1.2,
-          "depth": 7,
-          "reach": 8,
-          "color": "#d2ccbf",
-          "top": 27.5
-        }
-      },
-      "standing": 0.15
-    },
-    {
-      "id": "AUT",
-      "name": "Tribune Auteuil",
-      "pieces": [
-        {
-          "piece": "corner:nw",
-          "from": 0.5
-        },
-        "west",
-        {
-          "piece": "corner:sw",
-          "to": 0.5
-        }
-      ],
-      "tiers": [
-        {
-          "name": "Auteuil bas",
-          "rows": 24,
-          "firstRowHeight": 1.1,
-          "blockPrefix": "A",
-          "vomitory": {
-            "fromRow": 11,
-            "rows": 3,
-            "width": 2.4,
-            "everyBlocks": 2
-          }
-        },
-        {
-          "name": "Auteuil haut",
-          "rows": 22,
-          "overhang": 4,
-          "clearance": 4.0,
-          "blockPrefix": "AH",
-          "rowLabels": "numbers",
-          "fasciaColor": "#0b2a5a"
-        }
-      ],
-      "seats": {
-        "colors": [
-          "#c8102e",
-          "#0b2a5a"
-        ],
-        "pattern": "tiers"
-      },
-      "roof": {
-        "type": "cantilever",
-        "frontV": -1,
-        "frontH": 24.5,
-        "backV": 31.5,
-        "backH": 23.0,
-        "thickness": 0.8,
-        "color": "#d9dbdc",
-        "underside": "#a9adb1"
-      },
-      "facade": {
-        "material": "concrete",
-        "color": "#c9c3b6",
-        "ribs": {
-          "spacing": 12.5,
-          "width": 1.2,
-          "depth": 7,
-          "reach": 8,
-          "color": "#d2ccbf",
-          "top": 27.5
-        }
-      },
-      "standing": 0.8
-    },
-    {
-      "id": "BOU",
-      "name": "Tribune Boulogne",
-      "pieces": [
-        {
-          "piece": "corner:se",
-          "from": 0.5
-        },
-        "east",
-        {
-          "piece": "corner:ne",
-          "to": 0.5
-        }
-      ],
-      "tiers": [
-        {
-          "name": "Boulogne bas",
-          "rows": 24,
-          "firstRowHeight": 1.1,
-          "blockPrefix": "K",
-          "vomitory": {
-            "fromRow": 11,
-            "rows": 3,
-            "width": 2.4,
-            "everyBlocks": 2
-          }
-        },
-        {
-          "name": "Boulogne haut",
-          "rows": 22,
-          "overhang": 4,
-          "clearance": 4.0,
-          "blockPrefix": "KH",
-          "rowLabels": "numbers",
-          "fasciaColor": "#0b2a5a"
-        }
-      ],
-      "seats": {
-        "colors": [
-          "#c8102e",
-          "#0b2a5a"
-        ],
-        "pattern": "tiers"
-      },
-      "roof": {
-        "type": "cantilever",
-        "frontV": -1,
-        "frontH": 24.5,
-        "backV": 31.5,
-        "backH": 23.0,
-        "thickness": 0.8,
-        "color": "#d9dbdc",
-        "underside": "#a9adb1"
-      },
-      "facade": {
-        "material": "concrete",
-        "color": "#c9c3b6",
-        "ribs": {
-          "spacing": 12.5,
-          "width": 1.2,
-          "depth": 7,
-          "reach": 8,
-          "color": "#d2ccbf",
-          "top": 27.5
-        }
-      },
-      "standing": 0.8
-    }
-  ],
-  "field": {
-    "dugouts": {
-      "side": "south",
-      "gap": 12,
-      "length": 11,
-      "distance": 4.5,
-      "color": "#0b2a5a"
-    },
-    "tunnel": {
-      "side": "south",
-      "x": 0
-    },
-    "boardText": "PARIS SAINT-GERMAIN",
-    "ribbonText": "PARIS SAINT-GERMAIN"
-  },
-  "kit": {
-    "home": "#0b1f4b",
-    "band": "#d6001c",
-    "alt": "#f2f2f2"
+ "version": 2,
+ "id": "psg",
+ "name": "Parc des Princes",
+ "city": "Paris",
+ "club": "PARIS SAINT-GERMAIN",
+ "capacity": 47929,
+ "location": {
+  "lat": 48.84136,
+  "lon": 2.25307
+ },
+ "bearing": 214.2,
+ "clubColors": [
+  "#0b2a5a",
+  "#d0112b"
+ ],
+ "notes": "Bol elliptique continu à deux anneaux (bas rouge, haut bleu), toit annulaire porté par une couronne de consoles en béton précontraint (R. Taillibert, 1972). Mesures sur imagerie satellite Esri (zoom 18) : terrain centré, fronts de tribunes à ~14,5 m des touches et ~27 m des lignes de but, virages arrondis (~22 m), emprise extérieure ~245 × 190 m.",
+ "sources": [
+  "Imagerie Esri World Imagery",
+  "OpenStreetMap way/53559935",
+  "paris.fr — Les grands stades",
+  "Wikipédia — Parc des Princes"
+ ],
+ "pitch": {
+  "length": 105,
+  "width": 68
+ },
+ "front": {
+  "north": 15,
+  "south": 14.5,
+  "east": 27,
+  "west": 27
+ },
+ "corners": {
+  "ne": 24,
+  "nw": 24,
+  "se": 24,
+  "sw": 24
+ },
+ "defaults": {
+  "tier": {
+   "tread": 0.8,
+   "cValue": 0.09,
+   "aisleWidth": 1.1,
+   "seatWidth": 0.5,
+   "rowLabels": "letters",
+   "blockLength": 14
   }
+ },
+ "stands": [
+  {
+   "id": "BOR",
+   "name": "Tribune Borelli (présidentielle)",
+   "pieces": [
+    {
+     "piece": "corner:sw",
+     "from": 0.5
+    },
+    "south",
+    {
+     "piece": "corner:se",
+     "to": 0.5
+    }
+   ],
+   "tiers": [
+    {
+     "name": "Anneau inférieur",
+     "rows": 24,
+     "firstRowHeight": 1.2,
+     "blockPrefix": "B",
+     "boxes": {
+      "height": 3.0
+     },
+     "vomitory": {
+      "fromRow": 11,
+      "rows": 3,
+      "width": 2.4,
+      "everyBlocks": 2
+     }
+    },
+    {
+     "name": "Anneau supérieur",
+     "rows": 22,
+     "overhang": 4,
+     "clearance": 4.0,
+     "blockPrefix": "BH",
+     "rowLabels": "numbers",
+     "fasciaColor": "#0b2a5a"
+    }
+   ],
+   "seats": {
+    "colors": [
+     "#c8102e",
+     "#0b2a5a"
+    ],
+    "pattern": "tiers"
+   },
+   "roof": {
+    "type": "cantilever",
+    "frontV": -1,
+    "frontH": 24.5,
+    "backV": 31.5,
+    "backH": 23.0,
+    "thickness": 0.8,
+    "color": "#d9dbdc",
+    "underside": "#c2beb5",
+    "ring": {
+     "semi": [
+      79.5,
+      48.5
+     ],
+     "pow": 1.6,
+     "front": {
+      "side": [
+       27,
+       27
+      ],
+      "end": 23
+     },
+     "back": {
+      "side": [
+       25,
+       25
+      ],
+      "end": 22
+     }
+    },
+    "ribs": {
+     "color": "#b3afa6",
+     "spacing": 11.5,
+     "depth": 2.4,
+     "width": 0.9,
+     "metal": 0.0,
+     "rough": 0.85,
+     "purlins": 3
+    }
+   },
+   "facade": {
+    "material": "concrete",
+    "color": "#c9c3b6",
+    "ribs": {
+     "spacing": 12.5,
+     "width": 1.2,
+     "depth": 7,
+     "reach": 8,
+     "color": "#d2ccbf",
+     "top": 27.5
+    }
+   },
+   "standing": 0.15
+  },
+  {
+   "id": "PAR",
+   "name": "Tribune Paris",
+   "pieces": [
+    {
+     "piece": "corner:ne",
+     "from": 0.5
+    },
+    "north",
+    {
+     "piece": "corner:nw",
+     "to": 0.5
+    }
+   ],
+   "tiers": [
+    {
+     "name": "Anneau inférieur",
+     "rows": 24,
+     "firstRowHeight": 1.2,
+     "blockPrefix": "P",
+     "vomitory": {
+      "fromRow": 11,
+      "rows": 3,
+      "width": 2.4,
+      "everyBlocks": 2
+     }
+    },
+    {
+     "name": "Anneau supérieur",
+     "rows": 22,
+     "overhang": 4,
+     "clearance": 4.0,
+     "blockPrefix": "PH",
+     "rowLabels": "numbers",
+     "fasciaColor": "#0b2a5a"
+    }
+   ],
+   "seats": {
+    "colors": [
+     "#c8102e",
+     "#0b2a5a"
+    ],
+    "pattern": "tiers"
+   },
+   "roof": {
+    "type": "cantilever",
+    "frontV": -1,
+    "frontH": 24.5,
+    "backV": 31.5,
+    "backH": 23.0,
+    "thickness": 0.8,
+    "color": "#d9dbdc",
+    "underside": "#c2beb5",
+    "ring": {
+     "semi": [
+      79.5,
+      48.5
+     ],
+     "pow": 1.6,
+     "front": {
+      "side": [
+       27,
+       27
+      ],
+      "end": 23
+     },
+     "back": {
+      "side": [
+       25,
+       25
+      ],
+      "end": 22
+     }
+    },
+    "ribs": {
+     "color": "#b3afa6",
+     "spacing": 11.5,
+     "depth": 2.4,
+     "width": 0.9,
+     "metal": 0.0,
+     "rough": 0.85,
+     "purlins": 3
+    }
+   },
+   "facade": {
+    "material": "concrete",
+    "color": "#c9c3b6",
+    "ribs": {
+     "spacing": 12.5,
+     "width": 1.2,
+     "depth": 7,
+     "reach": 8,
+     "color": "#d2ccbf",
+     "top": 27.5
+    }
+   },
+   "standing": 0.15
+  },
+  {
+   "id": "AUT",
+   "name": "Tribune Auteuil",
+   "pieces": [
+    {
+     "piece": "corner:nw",
+     "from": 0.5
+    },
+    "west",
+    {
+     "piece": "corner:sw",
+     "to": 0.5
+    }
+   ],
+   "tiers": [
+    {
+     "name": "Auteuil bas",
+     "rows": 24,
+     "firstRowHeight": 1.1,
+     "blockPrefix": "A",
+     "vomitory": {
+      "fromRow": 11,
+      "rows": 3,
+      "width": 2.4,
+      "everyBlocks": 2
+     }
+    },
+    {
+     "name": "Auteuil haut",
+     "rows": 22,
+     "overhang": 4,
+     "clearance": 4.0,
+     "blockPrefix": "AH",
+     "rowLabels": "numbers",
+     "fasciaColor": "#0b2a5a"
+    }
+   ],
+   "seats": {
+    "colors": [
+     "#c8102e",
+     "#0b2a5a"
+    ],
+    "pattern": "tiers"
+   },
+   "roof": {
+    "type": "cantilever",
+    "frontV": -1,
+    "frontH": 24.5,
+    "backV": 31.5,
+    "backH": 23.0,
+    "thickness": 0.8,
+    "color": "#d9dbdc",
+    "underside": "#c2beb5",
+    "ring": {
+     "semi": [
+      79.5,
+      48.5
+     ],
+     "pow": 1.6,
+     "front": {
+      "side": [
+       27,
+       27
+      ],
+      "end": 23
+     },
+     "back": {
+      "side": [
+       25,
+       25
+      ],
+      "end": 22
+     }
+    },
+    "ribs": {
+     "color": "#b3afa6",
+     "spacing": 11.5,
+     "depth": 2.4,
+     "width": 0.9,
+     "metal": 0.0,
+     "rough": 0.85,
+     "purlins": 3
+    }
+   },
+   "facade": {
+    "material": "concrete",
+    "color": "#c9c3b6",
+    "ribs": {
+     "spacing": 12.5,
+     "width": 1.2,
+     "depth": 7,
+     "reach": 8,
+     "color": "#d2ccbf",
+     "top": 27.5
+    }
+   },
+   "standing": 0.8
+  },
+  {
+   "id": "BOU",
+   "name": "Tribune Boulogne",
+   "pieces": [
+    {
+     "piece": "corner:se",
+     "from": 0.5
+    },
+    "east",
+    {
+     "piece": "corner:ne",
+     "to": 0.5
+    }
+   ],
+   "tiers": [
+    {
+     "name": "Boulogne bas",
+     "rows": 24,
+     "firstRowHeight": 1.1,
+     "blockPrefix": "K",
+     "vomitory": {
+      "fromRow": 11,
+      "rows": 3,
+      "width": 2.4,
+      "everyBlocks": 2
+     }
+    },
+    {
+     "name": "Boulogne haut",
+     "rows": 22,
+     "overhang": 4,
+     "clearance": 4.0,
+     "blockPrefix": "KH",
+     "rowLabels": "numbers",
+     "fasciaColor": "#0b2a5a"
+    }
+   ],
+   "seats": {
+    "colors": [
+     "#c8102e",
+     "#0b2a5a"
+    ],
+    "pattern": "tiers"
+   },
+   "roof": {
+    "type": "cantilever",
+    "frontV": -1,
+    "frontH": 24.5,
+    "backV": 31.5,
+    "backH": 23.0,
+    "thickness": 0.8,
+    "color": "#d9dbdc",
+    "underside": "#c2beb5",
+    "ring": {
+     "semi": [
+      79.5,
+      48.5
+     ],
+     "pow": 1.6,
+     "front": {
+      "side": [
+       27,
+       27
+      ],
+      "end": 23
+     },
+     "back": {
+      "side": [
+       25,
+       25
+      ],
+      "end": 22
+     }
+    },
+    "ribs": {
+     "color": "#b3afa6",
+     "spacing": 11.5,
+     "depth": 2.4,
+     "width": 0.9,
+     "metal": 0.0,
+     "rough": 0.85,
+     "purlins": 3
+    }
+   },
+   "facade": {
+    "material": "concrete",
+    "color": "#c9c3b6",
+    "ribs": {
+     "spacing": 12.5,
+     "width": 1.2,
+     "depth": 7,
+     "reach": 8,
+     "color": "#d2ccbf",
+     "top": 27.5
+    }
+   },
+   "standing": 0.8
+  }
+ ],
+ "field": {
+  "dugouts": {
+   "side": "south",
+   "gap": 12,
+   "length": 11,
+   "distance": 4.5,
+   "color": "#0b2a5a"
+  },
+  "tunnel": {
+   "side": "south",
+   "x": 0
+  },
+  "boardText": "PARIS SAINT-GERMAIN",
+  "ribbonText": "PARIS SAINT-GERMAIN"
+ },
+ "kit": {
+  "home": "#0b1f4b",
+  "band": "#d6001c",
+  "alt": "#f2f2f2"
+ }
 }

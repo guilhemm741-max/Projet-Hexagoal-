@@ -1235,7 +1235,7 @@ def human_mesh(kind):
     return me
 
 
-def attr_material(name, attr, rough=0.6, sheen=0.0, bump=0.0, bump_scale=120.0):
+def attr_material(name, attr, rough=0.6, sheen=0.0, bump=0.0, bump_scale=120.0, indirect_sat=None):
     m = bpy.data.materials.new(name)
     m.use_nodes = True
     nt = m.node_tree
@@ -1251,7 +1251,20 @@ def attr_material(name, attr, rough=0.6, sheen=0.0, bump=0.0, bump_scale=120.0):
     a = nt.nodes.new("ShaderNodeAttribute")
     a.attribute_type = "INSTANCER"
     a.attribute_name = attr
-    nt.links.new(a.outputs["Color"], b.inputs["Base Color"])
+    if indirect_sat is None:
+        nt.links.new(a.outputs["Color"], b.inputs["Base Color"])
+    else:
+        # lumière renvoyée par les sièges moins saturée : évite que les sous-faces blanches virent à la couleur des sièges
+        lp = nt.nodes.new("ShaderNodeLightPath")
+        hs = nt.nodes.new("ShaderNodeHueSaturation")
+        hs.inputs["Saturation"].default_value = indirect_sat
+        nt.links.new(a.outputs["Color"], hs.inputs["Color"])
+        mx = nt.nodes.new("ShaderNodeMix")
+        mx.data_type = "RGBA"
+        nt.links.new(lp.outputs["Is Camera Ray"], mx.inputs["Factor"])
+        nt.links.new(hs.outputs["Color"], mx.inputs[6])
+        nt.links.new(a.outputs["Color"], mx.inputs[7])
+        nt.links.new(mx.outputs[2], b.inputs["Base Color"])
     b.inputs["Roughness"].default_value = rough
     if sheen and "Sheen Weight" in b.inputs:
         b.inputs["Sheen Weight"].default_value = sheen
@@ -1359,7 +1372,7 @@ def build_seats_and_crowd(layout, col, cam_seat=None, fill=0.93, standing=0.12, 
     seat_lib = bpy.data.collections.new("_Siege")
     lib.children.link(seat_lib)
     so = bpy.data.objects.new("Siege_modele", seat_mesh())
-    so.data.materials.append(attr_material("Siege_plastique", "seat_color", 0.45))
+    so.data.materials.append(attr_material("Siege_plastique", "seat_color", 0.45, indirect_sat=0.35))
     seat_lib.objects.link(so)
     sp = point_cloud("Sieges", seats_pts, {"rot": ("FLOAT_VECTOR", seats_rot), "seat_color": ("FLOAT_COLOR", seats_col),
                                           "variant": ("INT", [0] * len(seats_pts))}, col)

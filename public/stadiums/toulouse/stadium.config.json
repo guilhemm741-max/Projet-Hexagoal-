@@ -97,8 +97,8 @@
     ],
     "pattern": "mix",
     "weights": [
-     0.85,
-     0.15
+     0.94,
+     0.06
     ]
    },
    "roof": {
@@ -110,8 +110,15 @@
     "thickness": 0.8,
     "fascia": 1.6,
     "color": "#f6f6f4",
-    "underside": "#e2e2df",
-    "translucent": false
+    "underside": "#eeeeec",
+    "translucent": false,
+    "ribs": {
+     "color": "#d7d9db",
+     "spacing": 8,
+     "depth": 2.4,
+     "width": 0.45,
+     "purlins": 5
+    }
    },
    "facade": {
     "material": "concrete",
@@ -165,8 +172,8 @@
     ],
     "pattern": "mix",
     "weights": [
-     0.85,
-     0.15
+     0.94,
+     0.06
     ]
    },
    "roof": {
@@ -178,8 +185,15 @@
     "thickness": 0.8,
     "fascia": 1.6,
     "color": "#f6f6f4",
-    "underside": "#e2e2df",
-    "translucent": false
+    "underside": "#eeeeec",
+    "translucent": false,
+    "ribs": {
+     "color": "#d7d9db",
+     "spacing": 8,
+     "depth": 2.4,
+     "width": 0.45,
+     "purlins": 5
+    }
    },
    "facade": {
     "material": "concrete",
@@ -222,8 +236,8 @@
     ],
     "pattern": "mix",
     "weights": [
-     0.85,
-     0.15
+     0.94,
+     0.06
     ]
    },
    "roof": {
@@ -235,8 +249,15 @@
     "thickness": 0.8,
     "fascia": 1.6,
     "color": "#f6f6f4",
-    "underside": "#e2e2df",
-    "translucent": false
+    "underside": "#eeeeec",
+    "translucent": false,
+    "ribs": {
+     "color": "#d7d9db",
+     "spacing": 8,
+     "depth": 2.4,
+     "width": 0.45,
+     "purlins": 5
+    }
    },
    "facade": {
     "material": "concrete",
@@ -279,8 +300,8 @@
     ],
     "pattern": "mix",
     "weights": [
-     0.85,
-     0.15
+     0.94,
+     0.06
     ]
    },
    "roof": {
@@ -292,8 +313,15 @@
     "thickness": 0.8,
     "fascia": 1.6,
     "color": "#f6f6f4",
-    "underside": "#e2e2df",
-    "translucent": false
+    "underside": "#eeeeec",
+    "translucent": false,
+    "ribs": {
+     "color": "#d7d9db",
+     "spacing": 8,
+     "depth": 2.4,
+     "width": 0.45,
+     "purlins": 5
+    }
    },
    "facade": {
     "material": "concrete",

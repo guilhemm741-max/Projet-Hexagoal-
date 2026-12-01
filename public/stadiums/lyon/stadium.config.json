@@ -97,8 +97,8 @@
     ],
     "pattern": "mix",
     "weights": [
-     0.9,
-     0.1
+     0.94,
+     0.06
     ]
    },
    "roof": {
@@ -109,8 +109,15 @@
     "backH": 38,
     "thickness": 2.0,
     "color": "#f3f1ec",
-    "underside": "#d9dde0",
-    "translucent": false
+    "underside": "#eceeef",
+    "translucent": false,
+    "ribs": {
+     "color": "#dcdfe2",
+     "spacing": 9,
+     "depth": 3.6,
+     "width": 0.5,
+     "purlins": 5
+    }
    },
    "facade": {
     "material": "mesh",
@@ -167,8 +174,8 @@
     ],
     "pattern": "mix",
     "weights": [
-     0.9,
-     0.1
+     0.94,
+     0.06
     ]
    },
    "roof": {
@@ -179,8 +186,15 @@
     "backH": 38,
     "thickness": 2.0,
     "color": "#f3f1ec",
-    "underside": "#d9dde0",
-    "translucent": false
+    "underside": "#eceeef",
+    "translucent": false,
+    "ribs": {
+     "color": "#dcdfe2",
+     "spacing": 9,
+     "depth": 3.6,
+     "width": 0.5,
+     "purlins": 5
+    }
    },
    "facade": {
     "material": "mesh",
@@ -234,8 +248,8 @@
     ],
     "pattern": "mix",
     "weights": [
-     0.9,
-     0.1
+     0.94,
+     0.06
     ]
    },
    "roof": {
@@ -246,8 +260,15 @@
     "backH": 38,
     "thickness": 2.0,
     "color": "#f3f1ec",
-    "underside": "#d9dde0",
-    "translucent": false
+    "underside": "#eceeef",
+    "translucent": false,
+    "ribs": {
+     "color": "#dcdfe2",
+     "spacing": 9,
+     "depth": 3.6,
+     "width": 0.5,
+     "purlins": 5
+    }
    },
    "facade": {
     "material": "mesh",
@@ -301,8 +322,8 @@
     ],
     "pattern": "mix",
     "weights": [
-     0.9,
-     0.1
+     0.94,
+     0.06
     ]
    },
    "roof": {
@@ -313,8 +334,15 @@
     "backH": 38,
     "thickness": 2.0,
     "color": "#f3f1ec",
-    "underside": "#d9dde0",
-    "translucent": false
+    "underside": "#eceeef",
+    "translucent": false,
+    "ribs": {
+     "color": "#dcdfe2",
+     "spacing": 9,
+     "depth": 3.6,
+     "width": 0.5,
+     "purlins": 5
+    }
    },
    "facade": {
     "material": "mesh",

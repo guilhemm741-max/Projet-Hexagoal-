@@ -100,8 +100,8 @@
     ],
     "pattern": "mix",
     "weights": [
-     0.7,
-     0.3
+     0.94,
+     0.06
     ]
    },
    "roof": {
@@ -113,7 +113,14 @@
     "thickness": 0.9,
     "fascia": 1.5,
     "color": "#1f45b8",
-    "underside": "#dfe6ee"
+    "underside": "#dfe6ee",
+    "ribs": {
+     "color": "#c9d3dd",
+     "spacing": 8,
+     "depth": 2.2,
+     "width": 0.45,
+     "purlins": 5
+    }
    },
    "facade": {
     "material": "mesh",
@@ -158,8 +165,8 @@
     ],
     "pattern": "mix",
     "weights": [
-     0.7,
-     0.3
+     0.94,
+     0.06
     ]
    },
    "roof": {
@@ -171,7 +178,14 @@
     "thickness": 0.9,
     "fascia": 1.5,
     "color": "#1f45b8",
-    "underside": "#dfe6ee"
+    "underside": "#dfe6ee",
+    "ribs": {
+     "color": "#c9d3dd",
+     "spacing": 8,
+     "depth": 2.2,
+     "width": 0.45,
+     "purlins": 5
+    }
    },
    "facade": {
     "material": "mesh",
@@ -216,8 +230,8 @@
     ],
     "pattern": "mix",
     "weights": [
-     0.7,
-     0.3
+     0.94,
+     0.06
     ]
    },
    "roof": {
@@ -229,7 +243,14 @@
     "thickness": 0.9,
     "fascia": 1.5,
     "color": "#1f45b8",
-    "underside": "#dfe6ee"
+    "underside": "#dfe6ee",
+    "ribs": {
+     "color": "#c9d3dd",
+     "spacing": 8,
+     "depth": 2.2,
+     "width": 0.45,
+     "purlins": 5
+    }
    },
    "facade": {
     "material": "mesh",
@@ -274,8 +295,8 @@
     ],
     "pattern": "mix",
     "weights": [
-     0.7,
-     0.3
+     0.94,
+     0.06
     ]
    },
    "roof": {
@@ -287,7 +308,14 @@
     "thickness": 0.9,
     "fascia": 1.5,
     "color": "#1f45b8",
-    "underside": "#dfe6ee"
+    "underside": "#dfe6ee",
+    "ribs": {
+     "color": "#c9d3dd",
+     "spacing": 8,
+     "depth": 2.2,
+     "width": 0.45,
+     "purlins": 5
+    }
    },
    "facade": {
     "material": "mesh",

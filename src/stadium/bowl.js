@@ -135,9 +135,40 @@ function floorAt(rows, v) {
   return h;
 }
 
+const FONT5x7 = {"A": ["01110", "10001", "10001", "11111", "10001", "10001", "10001"], "B": ["11110", "10001", "10001", "11110", "10001", "10001", "11110"], "C": ["01111", "10000", "10000", "10000", "10000", "10000", "01111"], "D": ["11110", "10001", "10001", "10001", "10001", "10001", "11110"], "E": ["11111", "10000", "10000", "11110", "10000", "10000", "11111"], "F": ["11111", "10000", "10000", "11110", "10000", "10000", "10000"], "G": ["01111", "10000", "10000", "10011", "10001", "10001", "01111"], "H": ["10001", "10001", "10001", "11111", "10001", "10001", "10001"], "I": ["11111", "00100", "00100", "00100", "00100", "00100", "11111"], "J": ["00111", "00010", "00010", "00010", "00010", "10010", "01100"], "K": ["10001", "10010", "10100", "11000", "10100", "10010", "10001"], "L": ["10000", "10000", "10000", "10000", "10000", "10000", "11111"], "M": ["10001", "11011", "10101", "10101", "10001", "10001", "10001"], "N": ["10001", "11001", "10101", "10011", "10001", "10001", "10001"], "O": ["01110", "10001", "10001", "10001", "10001", "10001", "01110"], "P": ["11110", "10001", "10001", "11110", "10000", "10000", "10000"], "Q": ["01110", "10001", "10001", "10001", "10101", "10010", "01101"], "R": ["11110", "10001", "10001", "11110", "10100", "10010", "10001"], "S": ["01111", "10000", "10000", "01110", "00001", "00001", "11110"], "T": ["11111", "00100", "00100", "00100", "00100", "00100", "00100"], "U": ["10001", "10001", "10001", "10001", "10001", "10001", "01110"], "V": ["10001", "10001", "10001", "10001", "10001", "01010", "00100"], "W": ["10001", "10001", "10001", "10101", "10101", "10101", "01010"], "X": ["10001", "10001", "01010", "00100", "01010", "10001", "10001"], "Y": ["10001", "10001", "01010", "00100", "00100", "00100", "00100"], "Z": ["11111", "00001", "00010", "00100", "01000", "10000", "11111"], "0": ["01110", "10001", "10011", "10101", "11001", "10001", "01110"], "1": ["00100", "01100", "00100", "00100", "00100", "00100", "01110"], "2": ["01110", "10001", "00001", "00010", "00100", "01000", "11111"], "9": ["01110", "10001", "10001", "01111", "00001", "00001", "01110"], "-": ["00000", "00000", "00000", "11111", "00000", "00000", "00000"], " ": ["00000", "00000", "00000", "00000", "00000", "00000", "00000"]};
+
+/** Lettrage en sièges : le texte est dessiné, centré, sur la pièce droite de la tribune. */
+function letterPixel(seats, ctx) {
+  const L = seats.lettering;
+  if (!L || ctx.pieceType !== 'line' || ctx.tier !== (L.tier ?? ctx.nTiers - 1)) return false;
+  const text = String(L.text).toUpperCase();
+  const px = L.pixel ?? 1.0; // largeur d'un pixel de police (m)
+  const glyphs = [...text].map((c) => FONT5x7[c] ?? FONT5x7[' ']);
+  const totalW = glyphs.reduce((a, g) => a + g[0].length + 1, -1) * px;
+  let x = (ctx.t - 0.5) * ctx.len + totalW / 2;
+  if (x < 0 || x >= totalW) return false;
+  const rowsN = ctx.nRows;
+  const top = L.fromTop ?? Math.max(1, Math.round((rowsN - 7 * (L.rowsPerPixel ?? 1)) / 2));
+  const yy = Math.floor((rowsN - 1 - ctx.row - top) / (L.rowsPerPixel ?? 1)); // rang 0 = haut de la lettre
+  if (yy < 0 || yy > 6) return false;
+  for (const g of glyphs) {
+    const w = (g[0].length + 1) * px;
+    if (x < w) {
+      const col = Math.floor(x / px);
+      return col < g[0].length && g[yy][col] === '1';
+    }
+    x -= w;
+  }
+  return false;
+}
+
 /** Couleur d'un siège selon le motif de la tribune. */
 function seatColorIndex(seats, ctx, hash) {
   const n = seats.colors.length;
+  if (seats.lettering) {
+    if (letterPixel(seats, ctx)) return seats.lettering.color ?? 1;
+    if (seats.pattern !== 'mix') return 0;
+  }
   switch (seats.pattern ?? 'solid') {
     case 'mix': {
       const w = seats.weights ?? seats.colors.map(() => 1);
@@ -230,7 +261,7 @@ function buildStand(st, outline, cfg, palette, standIndex) {
             const t = t0 + (d / segLen) * (t1 - t0);
             const q = pieceAt(p, t, vSeat);
             const facing = [-q.n[0], -q.n[1]];
-            const ci = seatColorIndex(seatsCfg, { tier: ti, block: blockCounter - 1, row: ri }, hash32(seatSerial++));
+            const ci = seatColorIndex(seatsCfg, { tier: ti, block: blockCounter - 1, row: ri, t, len, pieceType: p.type, nRows: tier.rows, nTiers: st.tiers.length }, hash32(seatSerial++));
             seats.push({ n: num++, p: [r3(q.x), r3(row.floor + SEAT_HEIGHT), r3(q.z)], y: r3(Math.atan2(facing[0], facing[1])), c: paletteIdx[ci] });
           }
           if (seats.length) block.rows.push({ label: row.label, floor: row.floor, seats });
