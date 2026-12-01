@@ -8,8 +8,8 @@ Mesures brutes : `mesures.txt` (produit par `07_production/qc.py`). Planches des
 |---|---|---|---|
 | Durée | 30,000 s · 750 images | 30,000 s · 750 images | ffprobe, comptage réel des images |
 | Image | 1920 × 1080, 25 i/s progressif, BT.709 | idem | ffprobe |
-| Loudness master TV | -23,0 LUFS · LRA 6,4 LU · pic vrai -10,9 dBTP | -23,0 LUFS · LRA 5,7 LU · pic vrai -10,3 dBTP | EBU R128 (ffmpeg `ebur128`) |
-| Loudness version web | -16,0 LUFS · pic vrai -4,2 dBTP | -16,1 LUFS · pic vrai -3,6 dBTP | idem |
+| Loudness master TV | -23,0 LUFS · LRA 10,2 LU · pic vrai -12,9 dBTP | -23,0 LUFS · LRA 5,4 LU · pic vrai -10,8 dBTP | EBU R128 (ffmpeg `ebur128`) |
+| Loudness version web | -16,0 LUFS · pic vrai -5,7 dBTP | -16,1 LUFS · pic vrai -3,9 dBTP | idem |
 | Écrêtage audio | aucun | aucun | pic vrai |
 | Noirs ≥ 0,2 s, gels ≥ 1 s | aucun | aucun | `blackdetect`, `freezedetect` |
 | Première image | noir | noir | extraction |
@@ -20,7 +20,7 @@ Mesures brutes : `mesures.txt` (produit par `07_production/qc.py`). Planches des
 
 ## Limites de ce contrôle — à lire
 
-1. **Je ne peux pas écouter.** La bande-son a été vérifiée par mesures (loudness, équilibre par bandes de fréquences, corrélation stéréo, pics), pas à l'oreille. C'est une musique de synthèse : rythmiquement calée sur l'image, mais son timbre et sa qualité musicale doivent être jugés par une écoute humaine. C'est le point le plus incertain de la livraison.
+1. **Je ne peux pas écouter.** La bande-son v2 (musique générée, clameur, voix de commentateur et de signature, bruitages) a été vérifiée par mesures : tempo de la musique 120,2 BPM, attaques principales relevées à 3,0 s, 7,0 s, 11,0 s et 22,5 s (les temps forts de l'image), loudness, pics. Les voix ont été retranscrites automatiquement pour vérifier qu'elles disent bien le texte en français. En revanche, le timbre, l'accent des voix (ce sont des voix prédéfinies anglophones parlant français), l'équilibre voix/musique et les raccords entre les segments musicaux doivent être jugés à l'oreille.
 2. **Je n'ai pas visionné les films en lecture continue**, mais par planches (2 images/s sur les 30 s, plus des séries serrées sur les transitions). Un défaut de fluidité qui ne se voit qu'en mouvement peut m'avoir échappé.
 3. **Dépassements isolés** : après compression, quelques pixels montent à 250–255 (master H.264) ; le master ProRes atteint 965–975 sur 1023 (limite légale 940). À écrêter lors de la fabrication du PAD.
 4. **Images de matchs** (film A, 11–18 s) : elles viennent du film modèle, déjà compressé et déjà étalonné, puis recadrées de la 4K vers la HD. Leur texture diffère du reste du film, et des sponsors et panneaux publicitaires y sont lisibles.

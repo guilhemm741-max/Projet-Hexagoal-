@@ -22,3 +22,10 @@ Sans voix off : le film doit fonctionner son coupé (réseaux) comme à plein vo
 
 **Trois premières secondes.** Noir, un son sec, une seule lampe : on ne sait pas encore ce qu'on regarde, et la réponse arrive au rythme des claquements.
 **Fin.** Le logo reste 7,5 s à l'écran, la signature 5,5 s, le bouton 4 s.
+
+## Bande-son v2
+- Musique : pièce générée (120 BPM), décalée pour que son entrée en puissance tombe à 11,0 s et son coup final à 22,5 s.
+- Clameur de stade réelle à 11,0 s et sur le but (15,5 s).
+- Commentateur : « Il s'avance… il frappe ! » (11,0 s) · « Ils montent ! Ils montent ! » (13,7 s) · « BUT ! Oh, quel but ! » (15,5 s).
+- Voix de signature : « Hexagoal TV. Tout le football français. Une seule destination. » (24,4 s).
+- La musique s'efface automatiquement sous les voix.

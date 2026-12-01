@@ -11,14 +11,16 @@
 | Archivo (variable) | `fonts/` | github.com/google/fonts | SIL Open Font License 1.1 (`OFL-Archivo.txt`) |
 | Inter (variable) | `fonts/` | github.com/google/fonts | SIL Open Font License 1.1 (`OFL-Inter.txt`) |
 | three.js | `node_modules/three` | npm | MIT |
-| Musique et bruitages | `07_production/audio/synth.py` | **Création originale**, synthèse procédurale (numpy/scipy), aucun échantillon | Propriété du projet |
+| Musique (v2), clameur de stade, voix | `audio_genere/` | Générées avec ElevenLabs (text-to-sound et synthèse vocale `eleven_v3`, voix prédéfinies « Charlie » et « Brian »), compte du client en **offre gratuite** | Usage **non commercial uniquement**, avec mention d'ElevenLabs. Convient au projet fictif ; une diffusion réelle exige une offre payante (ou un comédien et une musique sous licence). Aucune voix réelle n'est imitée. |
+| Bruitages synchronisés, signature sonore | `07_production/audio/synth.py`, `mix.py` | **Création originale**, synthèse procédurale (numpy/scipy), aucun échantillon | Propriété du projet |
 
 ## Ce qui n'a pas été utilisé, et pourquoi
 - **Les trois vidéos YouTube indiquées en cours de production** (chaînes officielles Ligue 1 McDonald's, Ligue 2 BKT, Ligue 3 Betclic) : YouTube exige une connexion et change de serveur à chaque requête ; le téléchargement n'a pas abouti. Pour les intégrer, déposer les fichiers sur le Drive.
 - **Rendus 3D des tribunes** (première version) : retirés à la demande du client.
 - **Photos Wikimedia Commons** de stades : recherche faite (41 candidates sous licence libre), téléchargement refusé par la limite de débit de Wikimedia ; abandonné.
 - **Logo CANAL+** (visible sur la fiche App Store) : le site indique « partenariat envisagé, pas encore ouvert ».
-- **ElevenLabs** (compte connecté) : offre gratuite, sans licence commerciale. Utilisé une seule fois, pour transcrire la voix off du modèle à des fins d'analyse.
+- **« Storm II » (GENER8ION, Yung Lean)**, demandé pour le film A : impossible à récupérer (YouTube bloque le téléchargement ; Spotify ne fournit que des liens d'écoute). À fournir en fichier ; titre commercial, licence nécessaire pour toute publication.
+- **Générateur de musique ElevenLabs** : réservé aux offres payantes.
 - **Références YouTube** (`02_references/`) : consultées par recherche, rien n'a été téléchargé ni intégré.
 
 ## Points de droit à faire valider avant diffusion

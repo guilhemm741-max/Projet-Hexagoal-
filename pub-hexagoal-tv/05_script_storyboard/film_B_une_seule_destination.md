@@ -16,3 +16,7 @@ Film produit. Même univers, même signature que le film A. Sans voix off.
 
 **Accroche.** Elle pose le problème du supporter en trois secondes et avec humour : la Ligue 3, personne ne sait où la regarder.
 **Mention légale.** « *12,99 €/mois : offre étudiante, sur justificatif. Offre avec engagement de 12 mois : 19,99 €/mois. Voir conditions sur Hexagoal TV. » — rédigée d'après la grille tarifaire du site ; **à faire valider** (voir rapport de contrôle).
+
+## Bande-son v2
+- Musique : rythme électro-orchestral généré (120 BPM), dont l'entrée tombe à 3,0 s ; il se referme à 19 s (filtre) et se rouvre jusqu'à l'impact ; même coup final que le film A.
+- Voix : « Et la Ligue 3… où ça ? » (1,6 s) · « Enfin réunies. » (3,7 s) · « Toutes les affiches. » (7,5 s) · « Chaque journée, tous les classements. » (11,5 s) · « Trois championnats, dans votre poche. » (15,5 s) · « Dès douze euros quatre-vingt-dix-neuf par mois. » (19,5 s) · signature (24,4 s).

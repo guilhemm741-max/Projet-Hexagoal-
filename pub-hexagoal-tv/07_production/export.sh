@@ -4,7 +4,7 @@
 set -e
 X=$1; cd "$(dirname "$0")"; OUT=../08_exports; mkdir -p $OUT rendu
 NAME=$([ "$X" = A ] && echo "HEXAGOAL_TV_A_L-Hexagone-s-allume_30s" || echo "HEXAGOAL_TV_B_Une-seule-destination_30s")
-python3 audio/synth.py $X rendu/${X}_mix.wav
+python3 audio/mix.py $X rendu/${X}_mix.wav
 lufs() { ffmpeg -nostats -i "$1" -af ebur128=peak=true -f null - 2>&1 | awk '/Integrated loudness:/{f=1} f&&/I:/{print $2; exit}'; }
 norm() { # $1 cible LUFS  $2 plafond dBTP  $3 sortie
   I=$(lufs rendu/${X}_mix.wav); G=$(python3 -c "print(round($1-($I),2))")
