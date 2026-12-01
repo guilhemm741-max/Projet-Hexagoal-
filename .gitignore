@@ -7,3 +7,4 @@ renders/*.png
 __pycache__/
 renders/**/*.png
 renders/**/*.json
+renders/**/.v2
