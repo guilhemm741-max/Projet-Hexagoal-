@@ -6,21 +6,22 @@
  "club": "LE MANS FC",
  "capacity": 25064,
  "location": {
-  "lat": 47.9573,
-  "lon": 0.2246
+  "lat": 47.9592,
+  "lon": 0.2231
  },
  "bearing": 342.8,
  "clubColors": [
   "#d71920",
   "#f2c200"
  ],
- "notes": "Bol continu à angles arrondis (2011, ex-MMArena), toiture claire avec anneau intérieur translucide ; l'extrémité côté sud réel présente une toiture plus profonde, modélisée avec un niveau supérieur. Couleurs des sièges non confirmées par les sources (rouge dominant supposé, couleurs du club). +X vers le NNO réel.",
+ "notes": "Bol continu à angles arrondis (2011, ex-MMArena, Cardete Huet Architectes). Pièce « north » = tribune Ouest réelle (Présidentielle, loges), pièce « west » = tribune Sud réelle, plus profonde (vue satellite : ~14 m de plus que les latérales) et à toiture entièrement translucide (polycarbonate, Wikipédia) ; ailleurs toiture opaque claire sur fermes de 27 m. Couleurs des sièges non confirmées par les sources (rouge dominant supposé, couleurs du club). +X vers le NNO réel.",
  "sources": [
   "Imagerie Esri World Imagery (zoom 18, image redressée et mesurée)",
   "StadiumDB — Stade Marie-Marvingt",
   "PSS-Archi — fiche FR-72181-15710",
   "Culture.gouv.fr — DRAC Pays de la Loire",
-  "OpenStreetMap way/482284852"
+  "OpenStreetMap way/482284852",
+  "Wikipédia FR — Stade Marie-Marvingt (couverture 11 000 m², fermes de 27 m, 32 loges, 2 écrans de 45 m²)"
  ],
  "pitch": {
   "length": 105,
@@ -50,8 +51,8 @@
  },
  "stands": [
   {
-   "id": "EST",
-   "name": "Tribune Est",
+   "id": "OUE",
+   "name": "Tribune Ouest (Présidentielle)",
    "pieces": [
     {
      "piece": "corner:ne",
@@ -69,7 +70,7 @@
     {
      "name": "Bas",
      "rows": 29,
-     "blockPrefix": "E",
+     "blockPrefix": "O",
      "firstRowHeight": 1.2,
      "vomitory": {
       "fromRow": 12,
@@ -90,9 +91,9 @@
     ],
     "pattern": "mix",
     "weights": [
-     0.7,
-     0.2,
-     0.1
+     0.86,
+     0.1,
+     0.04
     ]
    },
    "roof": {
@@ -120,8 +121,8 @@
    }
   },
   {
-   "id": "OUE",
-   "name": "Tribune Ouest",
+   "id": "EST",
+   "name": "Tribune Est",
    "pieces": [
     {
      "piece": "corner:sw",
@@ -139,7 +140,7 @@
     {
      "name": "Bas",
      "rows": 29,
-     "blockPrefix": "O",
+     "blockPrefix": "E",
      "firstRowHeight": 1.2,
      "vomitory": {
       "fromRow": 12,
@@ -157,9 +158,9 @@
     ],
     "pattern": "mix",
     "weights": [
-     0.7,
-     0.2,
-     0.1
+     0.86,
+     0.1,
+     0.04
     ]
    },
    "roof": {
@@ -188,7 +189,7 @@
   },
   {
    "id": "SUD",
-   "name": "Tribune Sud (principale)",
+   "name": "Tribune Sud",
    "pieces": [
     {
      "piece": "corner:nw",
@@ -205,26 +206,15 @@
    "tiers": [
     {
      "name": "Bas",
-     "rows": 27,
+     "rows": 38,
      "blockPrefix": "S",
      "firstRowHeight": 1.2,
      "vomitory": {
-      "fromRow": 12,
+      "fromRow": 14,
       "rows": 3,
       "width": 2.4,
       "everyBlocks": 2
      }
-    },
-    {
-     "name": "Haut",
-     "rows": 16,
-     "blockPrefix": "SH",
-     "pieces": [
-      1
-     ],
-     "overhang": 3,
-     "clearance": 4.0,
-     "fasciaColor": "#d71920"
     }
    ],
    "seats": {
@@ -235,20 +225,20 @@
     ],
     "pattern": "mix",
     "weights": [
-     0.7,
-     0.2,
-     0.1
+     0.86,
+     0.1,
+     0.04
     ]
    },
    "roof": {
     "type": "cantilever",
     "frontV": -3,
-    "frontH": 21,
-    "backV": 30,
-    "backH": 19.5,
+    "frontH": 22.5,
+    "backV": 42,
+    "backH": 25,
     "thickness": 0.9,
     "fascia": 1.2,
-    "color": "#eef0f1",
+    "color": "#cfe3ee",
     "underside": "#dde3e8",
     "ribs": {
      "color": "#cfd5da",
@@ -256,7 +246,8 @@
      "depth": 2.2,
      "width": 0.45,
      "purlins": 5
-    }
+    },
+    "translucent": true
    },
    "facade": {
     "material": "metal",
@@ -302,9 +293,9 @@
     ],
     "pattern": "mix",
     "weights": [
-     0.7,
-     0.2,
-     0.1
+     0.86,
+     0.1,
+     0.04
     ]
    },
    "roof": {

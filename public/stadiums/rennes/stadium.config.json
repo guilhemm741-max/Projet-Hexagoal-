@@ -14,10 +14,11 @@
   "#e2001a",
   "#111111"
  ],
- "notes": "Stade « à l'anglaise » : quatre tribunes indépendantes très proches du terrain (~6 m), angles ouverts (coursives courbes visibles derrière la tribune Vilaine). Tribune Lorient la plus grande, à deux niveaux, avec poutre treillis extérieure à l'arrière de la toiture. Noms : Vilaine (honneur, côté rivière), Lorient (route de Lorient), Mordelles et Rennes aux extrémités. Sièges rouges et noirs (identité du club).",
+ "notes": "Stade « à l'anglaise » de Bruno Gaudin (rénovation 1999-2004), quatre tribunes rectangulaires proches du terrain. Tribune Lorient (nord, route de Lorient) : la plus grande, deux niveaux de gradins séparés par une rangée de loges, toiture d'environ 200 m portée sans poteau par une grande poutre treillis à l'arrière (visible sur l'imagerie) et deux pylônes ; lettrage SRFC en sièges noirs. Tribune Vilaine (sud, rivière) : officielle, la plus basse, deux niveaux, bancs de touche (depuis 2011) ; deux virages bas non couverts la relient aux tribunes d'extrémité. Tribunes Mordelles (ouest, Roazhon Celtic Kop) et Rennes (est, parcage visiteurs) : deux niveaux, toiture plate en retrait des premiers rangs, écran géant de 48 m² dans la partie haute de chacune. Angles côté Lorient fermés (les tribunes d'extrémité butent sur la tribune Lorient). Sièges rouges et noirs depuis 2015. +Z vers la tribune Lorient, +X vers la tribune Mordelles.",
  "sources": [
   "Imagerie Esri World Imagery (zoom 18, image redressée et mesurée)",
-  "StadiumDB — Roazhon Park",
+  "Wikipédia FR — Roazhon Park (tribunes, niveaux, écrans, bancs, lettrage SRFC)",
+  "Wikipédia EN — Roazhon Park",
   "areq.net — Roazhon Park (noms de tribunes)",
   "OpenStreetMap way/1313073237"
  ],
@@ -27,13 +28,13 @@
  },
  "front": {
   "north": 6,
-  "south": 6,
+  "south": 5,
   "east": 6.5,
   "west": 6.5
  },
  "corners": {
-  "ne": 0,
-  "nw": 0,
+  "ne": 2,
+  "nw": 2,
   "se": 0,
   "sw": 0
  },
@@ -54,14 +55,14 @@
    "pieces": [
     {
      "piece": "south",
-     "from": -68,
-     "to": 62
+     "from": -76,
+     "to": 70
     }
    ],
    "tiers": [
     {
      "name": "Bas",
-     "rows": 22,
+     "rows": 20,
      "blockPrefix": "L",
      "firstRowHeight": 1.0,
      "vomitory": {
@@ -76,88 +77,123 @@
     },
     {
      "name": "Haut",
-     "rows": 24,
+     "rows": 22,
      "blockPrefix": "LH",
      "overhang": 4,
-     "clearance": 4.0,
-     "fasciaColor": "#e2001a"
+     "clearance": 4.2,
+     "fasciaColor": "#d7001b"
     }
    ],
    "seats": {
     "colors": [
-     "#e2001a",
+     "#d7001b",
      "#111111"
     ],
     "pattern": "mix",
     "weights": [
-     0.94,
-     0.06
+     0.95,
+     0.05
     ]
    },
    "roof": {
     "type": "cantilever",
-    "frontV": -1.0,
-    "rise": 0.6,
+    "thickness": 0.9,
+    "fascia": 1.2,
+    "color": "#eceeef",
+    "underside": "#c9ccd0",
+    "ribs": {
+     "spacing": 7.5,
+     "depth": 1.4,
+     "color": "#b4b9be",
+     "purlins": 5
+    },
+    "frontV": -1.5,
+    "backV": 34,
+    "rise": 0.4,
     "clearance": 3.5,
-    "color": "#e8eaeb",
-    "underside": "#9aa0a6",
     "truss": {
-     "height": 5,
-     "at": "back"
+     "height": 9,
+     "panel": 6,
+     "at": "back",
+     "pylons": true,
+     "pylonExtra": 7
     }
    },
    "facade": {
     "material": "metal",
-    "color": "#c9cdd1"
-   }
+    "color": "#bfc4c9"
+   },
+   "focal": 6
   },
   {
    "id": "VIL",
-   "name": "Tribune Vilaine (honneur)",
+   "name": "Tribune Vilaine (officielle)",
    "pieces": [
     {
      "piece": "north",
-     "from": -53,
-     "to": 63
+     "from": -55,
+     "to": 57
     }
    ],
    "tiers": [
     {
-     "name": "Vilaine",
-     "rows": 30,
+     "name": "Vilaine bas",
+     "rows": 18,
      "blockPrefix": "V",
-     "firstRowHeight": 1.1,
+     "firstRowHeight": 1.3,
      "vomitory": {
-      "fromRow": 14,
+      "fromRow": 9,
       "rows": 3,
       "width": 2.4,
       "everyBlocks": 2
+     },
+     "boxes": {
+      "height": 3.0
      }
+    },
+    {
+     "name": "Vilaine haut",
+     "rows": 12,
+     "blockPrefix": "VH",
+     "overhang": 2,
+     "clearance": 3.6,
+     "fasciaColor": "#111111"
     }
    ],
    "seats": {
     "colors": [
-     "#e2001a",
+     "#d7001b",
      "#111111"
     ],
     "pattern": "mix",
     "weights": [
-     0.94,
-     0.06
+     0.95,
+     0.05
     ]
    },
    "roof": {
     "type": "cantilever",
+    "thickness": 0.9,
+    "fascia": 1.2,
+    "color": "#eceeef",
+    "underside": "#c9ccd0",
+    "ribs": {
+     "spacing": 7.5,
+     "depth": 1.4,
+     "color": "#b4b9be",
+     "purlins": 5
+    },
     "frontV": -1.0,
-    "rise": 0.6,
-    "clearance": 3.5,
-    "color": "#e8eaeb",
-    "underside": "#9aa0a6"
+    "backV": 28,
+    "rise": 0.4,
+    "clearance": 3.2
    },
    "facade": {
     "material": "metal",
-    "color": "#c9cdd1"
-   }
+    "color": "#c9cdd1",
+    "gables": false
+   },
+   "focal": 6
   },
   {
    "id": "REN",
@@ -165,14 +201,14 @@
    "pieces": [
     {
      "piece": "west",
-     "from": -42,
-     "to": 30
+     "from": -38,
+     "to": 40
     }
    ],
    "tiers": [
     {
      "name": "Bas",
-     "rows": 26,
+     "rows": 24,
      "blockPrefix": "R",
      "firstRowHeight": 1.0,
      "vomitory": {
@@ -180,40 +216,54 @@
       "rows": 3,
       "width": 2.4,
       "everyBlocks": 2
+     },
+     "boxes": {
+      "height": 3.0
      }
     },
     {
      "name": "Haut",
-     "rows": 22,
+     "rows": 20,
      "blockPrefix": "RH",
-     "overhang": 4,
+     "overhang": 3,
      "clearance": 4.0,
-     "fasciaColor": "#e2001a"
+     "fasciaColor": "#d7001b"
     }
    ],
    "seats": {
     "colors": [
-     "#e2001a",
+     "#d7001b",
      "#111111"
     ],
     "pattern": "mix",
     "weights": [
-     0.94,
-     0.06
+     0.95,
+     0.05
     ]
    },
    "roof": {
     "type": "cantilever",
-    "frontV": -1.0,
-    "rise": 0.6,
+    "thickness": 0.9,
+    "fascia": 1.2,
+    "color": "#eceeef",
+    "underside": "#c9ccd0",
+    "ribs": {
+     "spacing": 7.5,
+     "depth": 1.4,
+     "color": "#b4b9be",
+     "purlins": 5
+    },
+    "frontV": 5.0,
+    "rise": 0.3,
     "clearance": 3.5,
-    "color": "#e8eaeb",
-    "underside": "#9aa0a6"
+    "backV": 38
    },
    "facade": {
     "material": "metal",
-    "color": "#c9cdd1"
-   }
+    "color": "#c3c8cd",
+    "gables": false
+   },
+   "focal": 6
   },
   {
    "id": "MOR",
@@ -221,14 +271,14 @@
    "pieces": [
     {
      "piece": "east",
-     "from": -30,
-     "to": 42
+     "from": -40,
+     "to": 38
     }
    ],
    "tiers": [
     {
      "name": "Bas",
-     "rows": 26,
+     "rows": 24,
      "blockPrefix": "M",
      "firstRowHeight": 1.0,
      "vomitory": {
@@ -236,52 +286,186 @@
       "rows": 3,
       "width": 2.4,
       "everyBlocks": 2
+     },
+     "boxes": {
+      "height": 3.0
      }
     },
     {
      "name": "Haut",
      "rows": 20,
      "blockPrefix": "MH",
-     "overhang": 4,
+     "overhang": 3,
      "clearance": 4.0,
-     "fasciaColor": "#e2001a"
+     "fasciaColor": "#d7001b"
     }
    ],
    "seats": {
     "colors": [
-     "#e2001a",
+     "#d7001b",
      "#111111"
     ],
     "pattern": "mix",
     "weights": [
-     0.94,
-     0.06
+     0.95,
+     0.05
     ]
    },
    "roof": {
     "type": "cantilever",
-    "frontV": -1.0,
-    "rise": 0.6,
+    "thickness": 0.9,
+    "fascia": 1.2,
+    "color": "#eceeef",
+    "underside": "#c9ccd0",
+    "ribs": {
+     "spacing": 7.5,
+     "depth": 1.4,
+     "color": "#b4b9be",
+     "purlins": 5
+    },
+    "frontV": 5.0,
+    "rise": 0.3,
     "clearance": 3.5,
-    "color": "#e8eaeb",
-    "underside": "#9aa0a6"
+    "backV": 38
    },
    "facade": {
     "material": "metal",
-    "color": "#c9cdd1"
+    "color": "#c3c8cd",
+    "gables": false
+   },
+   "focal": 6
+  },
+  {
+   "id": "VNE",
+   "name": "Virage Vilaine-Mordelles",
+   "pieces": [
+    {
+     "piece": "corner:ne"
+    }
+   ],
+   "focal": 6,
+   "tiers": [
+    {
+     "name": "Virage",
+     "rows": 20,
+     "blockPrefix": "VNE",
+     "firstRowHeight": 1.0,
+     "blocksPerCorner": 2,
+     "setback": 3
+    }
+   ],
+   "seats": {
+    "colors": [
+     "#111111",
+     "#d7001b"
+    ],
+    "pattern": "mix",
+    "weights": [
+     0.8,
+     0.2
+    ]
+   },
+   "roof": {
+    "type": "none"
+   },
+   "facade": {
+    "material": "concrete",
+    "color": "#8e9196",
+    "gables": false
+   }
+  },
+  {
+   "id": "VNO",
+   "name": "Virage Vilaine-Rennes",
+   "pieces": [
+    {
+     "piece": "corner:nw"
+    }
+   ],
+   "focal": 6,
+   "tiers": [
+    {
+     "name": "Virage",
+     "rows": 20,
+     "blockPrefix": "VNO",
+     "firstRowHeight": 1.0,
+     "blocksPerCorner": 2,
+     "setback": 3
+    }
+   ],
+   "seats": {
+    "colors": [
+     "#111111",
+     "#d7001b"
+    ],
+    "pattern": "mix",
+    "weights": [
+     0.8,
+     0.2
+    ]
+   },
+   "roof": {
+    "type": "none"
+   },
+   "facade": {
+    "material": "concrete",
+    "color": "#8e9196",
+    "gables": false
    }
   }
  ],
  "field": {
   "dugouts": {
-   "side": "south",
+   "side": "north",
    "gap": 12,
    "length": 10,
    "distance": 3.0,
    "color": "#111111"
   },
-  "boardText": "STADE RENNAIS"
+  "boardText": "STADE RENNAIS",
+  "boardTexts": [
+   "STADE RENNAIS FC",
+   "ROAZHON PARK",
+   "RENNES",
+   "LIGUE 1"
+  ],
+  "boardColors": [
+   "#c8001a",
+   "#141414",
+   "#c8001a",
+   "#141414"
+  ],
+  "mowing": "stripes",
+  "banners": false
  },
- "screens": [],
- "kit": null
+ "screens": [
+  {
+   "x": -64.2,
+   "y": 25.6,
+   "z": 4.5,
+   "w": 10,
+   "h": 4.8,
+   "yaw": 90,
+   "text": "STADE RENNAIS FC",
+   "color": "#b80018"
+  },
+  {
+   "x": 64.2,
+   "y": 25.6,
+   "z": -4.5,
+   "w": 10,
+   "h": 4.8,
+   "yaw": -90,
+   "text": "ROAZHON PARK",
+   "color": "#b80018"
+  }
+ ],
+ "kit": {
+  "home": "#d7001b",
+  "alt": "#111111"
+ },
+ "crowd": {
+  "jerseys": 0.75,
+  "flags": 0.05
+ }
 }

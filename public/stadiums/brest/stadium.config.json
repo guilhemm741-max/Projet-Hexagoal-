@@ -14,11 +14,12 @@
   "#e30613",
   "#f4f4f4"
  ],
- "notes": "Quatre tribunes rectangulaires indépendantes, très proches du terrain, aux toitures de teintes différentes (brun-rouge, grise, rouge, blanche) mesurées sur l'imagerie ; tribune sud en structure tubulaire. Sièges rouges et blancs. Tribune Foucauld dite « RDK » (route de Kemper) ; attribution exacte des noms aux côtés à confirmer (+X vers le sud réel).",
+ "notes": "Quatre tribunes rectangulaires indépendantes, très proches du terrain (terrain orienté nord-sud). Ouest : tribune Foucauld (1982, rénovée 2010), tribune d'honneur avec loges, toit gris, 4 850 places, bancs de touche. Est : tribune Crédit Mutuel Arkéa (ex-Pen Huel, reconstruite en 2010 sur structure tubulaire), toit brun-rouge, 6 548 places. Nord : tribune Plein Ciel (ex-Eurodif, 2010), tubulaire, seule tribune non couverte, 2 717 places dont parcage visiteurs ; sièges rouges visibles sur la vue satellite. Sud : tribune Route de Quimper « RDK » (kop, reconstruite en 2022), petite tribune couverte d'un toit blanc, 1 105 places. Attribution est/ouest Arkéa/Foucauld déduite de la profondeur des tribunes sur l'imagerie (la plus profonde = la plus grande), à confirmer.",
  "sources": [
   "Imagerie Esri World Imagery (zoom 18, image redressée et mesurée)",
-  "StadiumDB — Stade Francis-Le Blé",
-  "structurae — Stade Francis-Le Blé",
+  "Wikipédia FR — Stade Francis-Le Blé (capacités par tribune, dates, Plein Ciel non couverte)",
+  "Billetterie SB29 — présentation du stade (Foucauld tribune d'honneur, RDK reconstruite en 2022)",
+  "brest.fr — travaux de charpente de la tribune Foucauld (2025)",
   "OpenStreetMap way/5184294"
  ],
  "pitch": {
@@ -50,7 +51,7 @@
  "stands": [
   {
    "id": "EST",
-   "name": "Tribune côté est (toit brun-rouge)",
+   "name": "Tribune Crédit Mutuel Arkéa (est, toit brun-rouge)",
    "pieces": [
     {
      "piece": "north",
@@ -61,7 +62,7 @@
    "tiers": [
     {
      "name": "Tribune",
-     "rows": 27,
+     "rows": 34,
      "blockPrefix": "E",
      "firstRowHeight": 1.1,
      "vomitory": {
@@ -69,9 +70,6 @@
       "rows": 3,
       "width": 2.4,
       "everyBlocks": 2
-     },
-     "boxes": {
-      "height": 3.0
      }
     }
    ],
@@ -101,7 +99,7 @@
   },
   {
    "id": "OUE",
-   "name": "Tribune côté ouest (toit gris)",
+   "name": "Tribune Foucauld (ouest, tribune d'honneur, toit gris)",
    "pieces": [
     {
      "piece": "south",
@@ -112,7 +110,7 @@
    "tiers": [
     {
      "name": "Tribune",
-     "rows": 25,
+     "rows": 24,
      "blockPrefix": "O",
      "firstRowHeight": 1.0,
      "vomitory": {
@@ -120,6 +118,9 @@
       "rows": 3,
       "width": 2.4,
       "everyBlocks": 2
+     },
+     "boxes": {
+      "height": 3.0
      }
     }
    ],
@@ -149,7 +150,7 @@
   },
   {
    "id": "NOR",
-   "name": "Tribune côté nord (toit rouge)",
+   "name": "Tribune Plein Ciel (nord, tubulaire, non couverte)",
    "pieces": [
     {
      "piece": "west",
@@ -177,21 +178,16 @@
     ]
    },
    "roof": {
-    "type": "cantilever",
-    "frontV": -1,
-    "rise": 0.3,
-    "clearance": 3.0,
-    "color": "#e2534a",
-    "underside": "#7c8187"
+    "type": "none"
    },
    "facade": {
     "material": "metal",
-    "color": "#a3a8ad"
+    "color": "#9aa0a6"
    }
   },
   {
    "id": "SUD",
-   "name": "Tribune côté sud (tubulaire)",
+   "name": "Tribune Route de Quimper « RDK » (sud, reconstruite en 2022)",
    "pieces": [
     {
      "piece": "east",
@@ -202,11 +198,11 @@
    "tiers": [
     {
      "name": "Tribune",
-     "rows": 16,
+     "rows": 10,
      "blockPrefix": "S",
      "firstRowHeight": 0.9,
-     "riser": 0.38,
-     "tread": 0.75
+     "riser": 0.42,
+     "tread": 0.8
     }
    ],
    "seats": {
@@ -230,14 +226,13 @@
    },
    "facade": {
     "material": "metal",
-    "color": "#bfc3c7",
-    "gables": true
+    "color": "#bfc3c7"
    }
   }
  ],
  "field": {
   "dugouts": {
-   "side": "north",
+   "side": "south",
    "gap": 12,
    "length": 8,
    "distance": 2.5,

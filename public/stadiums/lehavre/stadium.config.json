@@ -14,13 +14,14 @@
   "#6ec1e4",
   "#0f2a5c"
  ],
- "notes": "Bol continu à angles arrondis enveloppé d'une peau de coussins ETFE bleus (façade et toiture, ~32 000 m²), toiture photovoltaïque, tribune d'honneur plus profonde avec loges. Sièges bleu ciel et marine (couleurs du HAC). +X vers le sud réel.",
+ "notes": "Bol continu à angles arrondis enveloppé d'une peau de coussins ETFE bleus (façade et toiture, ~32 000 m²), toiture photovoltaïque, tribune d'honneur plus profonde avec loges. Sièges bleu ciel et marine (couleurs du HAC). +X vers le sud réel. Hauteur 31 m (Wikipédia). Deux écrans géants de 46 m² (Sony), placés ici dans les virages.",
  "sources": [
   "Imagerie Esri World Imagery (zoom 18, image redressée et mesurée)",
   "structurae — Stade Océane",
   "architizer — Stade Océane (SCAU / KSS)",
   "StadiumDB — Stade Océane",
-  "OpenStreetMap way/238067304"
+  "OpenStreetMap way/238067304",
+  "Wikipédia FR — Stade Océane (hauteur 31 m, 2 écrans 46 m², 16 loges, peau polymère bleue 32 500 m²)"
  ],
  "pitch": {
   "length": 105,
@@ -107,25 +108,47 @@
    "roof": {
     "type": "cantilever",
     "frontV": -2,
-    "frontH": 22,
-    "backV": 32,
-    "backH": 21,
-    "thickness": 0.9,
-    "fascia": 1.5,
-    "color": "#1f45b8",
-    "underside": "#dfe6ee",
+    "frontH": 27,
+    "backV": 40,
+    "backH": 24.5,
+    "thickness": 1.0,
+    "fascia": 1.8,
+    "color": "#1d3fae",
+    "underside": "#e8edf2",
     "ribs": {
-     "color": "#c9d3dd",
-     "spacing": 8,
-     "depth": 2.2,
-     "width": 0.45,
-     "purlins": 5
+     "color": "#eef1f4",
+     "spacing": 7.5,
+     "depth": 2.4,
+     "width": 0.5,
+     "purlins": 6
+    },
+    "skirt": true,
+    "ring": {
+     "semi": [
+      59.5,
+      44.0
+     ],
+     "pow": 2.0,
+     "front": {
+      "end": 26.5,
+      "side": [
+       26.5,
+       30.5
+      ]
+     },
+     "back": {
+      "end": 24.0,
+      "side": [
+       24.0,
+       28.8
+      ]
+     }
     }
    },
    "facade": {
     "material": "mesh",
-    "color": "#2147c2",
-    "height": 21
+    "color": "#2349c8",
+    "height": 27
    }
   },
   {
@@ -172,25 +195,47 @@
    "roof": {
     "type": "cantilever",
     "frontV": -2,
-    "frontH": 22,
-    "backV": 32,
-    "backH": 21,
-    "thickness": 0.9,
-    "fascia": 1.5,
-    "color": "#1f45b8",
-    "underside": "#dfe6ee",
+    "frontH": 27,
+    "backV": 40,
+    "backH": 24.5,
+    "thickness": 1.0,
+    "fascia": 1.8,
+    "color": "#1d3fae",
+    "underside": "#e8edf2",
     "ribs": {
-     "color": "#c9d3dd",
-     "spacing": 8,
-     "depth": 2.2,
-     "width": 0.45,
-     "purlins": 5
+     "color": "#eef1f4",
+     "spacing": 7.5,
+     "depth": 2.4,
+     "width": 0.5,
+     "purlins": 6
+    },
+    "skirt": true,
+    "ring": {
+     "semi": [
+      59.5,
+      44.0
+     ],
+     "pow": 2.0,
+     "front": {
+      "end": 26.5,
+      "side": [
+       26.5,
+       30.5
+      ]
+     },
+     "back": {
+      "end": 24.0,
+      "side": [
+       24.0,
+       28.8
+      ]
+     }
     }
    },
    "facade": {
     "material": "mesh",
-    "color": "#2147c2",
-    "height": 21
+    "color": "#2349c8",
+    "height": 17
    }
   },
   {
@@ -237,25 +282,47 @@
    "roof": {
     "type": "cantilever",
     "frontV": -2,
-    "frontH": 22,
-    "backV": 32,
-    "backH": 21,
-    "thickness": 0.9,
-    "fascia": 1.5,
-    "color": "#1f45b8",
-    "underside": "#dfe6ee",
+    "frontH": 27,
+    "backV": 40,
+    "backH": 24.5,
+    "thickness": 1.0,
+    "fascia": 1.8,
+    "color": "#1d3fae",
+    "underside": "#e8edf2",
     "ribs": {
-     "color": "#c9d3dd",
-     "spacing": 8,
-     "depth": 2.2,
-     "width": 0.45,
-     "purlins": 5
+     "color": "#eef1f4",
+     "spacing": 7.5,
+     "depth": 2.4,
+     "width": 0.5,
+     "purlins": 6
+    },
+    "skirt": true,
+    "ring": {
+     "semi": [
+      59.5,
+      44.0
+     ],
+     "pow": 2.0,
+     "front": {
+      "end": 26.5,
+      "side": [
+       26.5,
+       30.5
+      ]
+     },
+     "back": {
+      "end": 24.0,
+      "side": [
+       24.0,
+       28.8
+      ]
+     }
     }
    },
    "facade": {
     "material": "mesh",
-    "color": "#2147c2",
-    "height": 21
+    "color": "#2349c8",
+    "height": 17
    }
   },
   {
@@ -302,25 +369,47 @@
    "roof": {
     "type": "cantilever",
     "frontV": -2,
-    "frontH": 22,
-    "backV": 32,
-    "backH": 21,
-    "thickness": 0.9,
-    "fascia": 1.5,
-    "color": "#1f45b8",
-    "underside": "#dfe6ee",
+    "frontH": 27,
+    "backV": 40,
+    "backH": 24.5,
+    "thickness": 1.0,
+    "fascia": 1.8,
+    "color": "#1d3fae",
+    "underside": "#e8edf2",
     "ribs": {
-     "color": "#c9d3dd",
-     "spacing": 8,
-     "depth": 2.2,
-     "width": 0.45,
-     "purlins": 5
+     "color": "#eef1f4",
+     "spacing": 7.5,
+     "depth": 2.4,
+     "width": 0.5,
+     "purlins": 6
+    },
+    "skirt": true,
+    "ring": {
+     "semi": [
+      59.5,
+      44.0
+     ],
+     "pow": 2.0,
+     "front": {
+      "end": 26.5,
+      "side": [
+       26.5,
+       30.5
+      ]
+     },
+     "back": {
+      "end": 24.0,
+      "side": [
+       24.0,
+       28.8
+      ]
+     }
     }
    },
    "facade": {
     "material": "mesh",
-    "color": "#2147c2",
-    "height": 21
+    "color": "#2349c8",
+    "height": 17
    }
   }
  ],
@@ -332,8 +421,44 @@
    "distance": 4.5,
    "color": "#0f2a5c"
   },
-  "boardText": "HAVRE AC"
+  "boardText": "HAVRE AC",
+  "mowing": "stripes",
+  "boardTexts": [
+   "HAVRE AC",
+   "LE HAVRE",
+   "HAC",
+   "LIGUE 1"
+  ],
+  "boardColors": [
+   "#0f2a5c",
+   "#6ec1e4",
+   "#0f2a5c",
+   "#14161a"
+  ]
  },
- "screens": [],
- "kit": null
+ "screens": [
+  {
+   "x": 84.0,
+   "y": 19.5,
+   "z": 0.0,
+   "w": 9.6,
+   "h": 4.8,
+   "yaw": -90,
+   "text": "HAVRE AC"
+  },
+  {
+   "x": -84.0,
+   "y": 19.5,
+   "z": 0.0,
+   "w": 9.6,
+   "h": 4.8,
+   "yaw": 90,
+   "text": "HAVRE AC"
+  }
+ ],
+ "kit": null,
+ "crowd": {
+  "jerseys": 0.7,
+  "flags": 0.05
+ }
 }

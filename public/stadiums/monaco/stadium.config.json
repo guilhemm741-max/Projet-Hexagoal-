@@ -14,7 +14,7 @@
   "#e2001a",
   "#f4f4f4"
  ],
- "notes": "Stade-bâtiment construit sur dalle à Fontvieille (1985), piste d'athlétisme, toitures en croupes couvertes de tuiles terre cuite (pyramides) sur les deux tribunes latérales et la tribune ouest, virage est en arc découvert épousant la piste. Sièges rouges et blancs en mosaïque aléatoire (remplacement par phases 2025-2027). +X vers le virage est (SO réel).",
+ "notes": "Stade-bâtiment construit sur dalle à Fontvieille (1985), piste d'athlétisme, toitures en croupes couvertes de tuiles terre cuite (pyramides) sur les deux tribunes latérales et la tribune ouest, virage est en arc découvert épousant la piste. Sièges rouges et blancs en mosaïque aléatoire (remplacement par phases 2025-2027). +X vers le virage est (SO réel). Vue satellite : sièges du virage est jaunes (anciens sièges), coins ouest fermés par la tribune ouest (pas de pignon).",
  "sources": [
   "Imagerie Esri World Imagery (zoom 18, image redressée et mesurée)",
   "Gouvernement de Monaco — sièges rouges et blancs",
@@ -208,7 +208,8 @@
    },
    "facade": {
     "material": "concrete",
-    "color": "#dcae8c"
+    "color": "#dcae8c",
+    "gables": false
    }
   },
   {
@@ -235,13 +236,13 @@
    ],
    "seats": {
     "colors": [
-     "#e2001a",
-     "#f4f4f4"
+     "#e3c24a",
+     "#efe6c4"
     ],
     "pattern": "mix",
     "weights": [
-     0.6,
-     0.4
+     0.85,
+     0.15
     ]
    },
    "facade": {

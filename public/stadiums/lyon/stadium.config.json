@@ -14,11 +14,11 @@
   "#1e3d8f",
   "#d6001c"
  ],
- "notes": "Bol continu à deux niveaux, angles en pans coupés ; grande toiture en membrane blanche (polygone d'environ 310 × 280 m) dont l'anneau intérieur translucide couvre le bas des tribunes. Sièges majoritairement rouges. +X orienté vers le nord.",
+ "notes": "Bol continu à deux niveaux (bas ~30 rangs, haut ~30 rangs), loges entre les niveaux sur les côtés Est et Ouest (105 loges). Toiture d'environ 310 × 270 m (contour polygonal mesuré sur l'imagerie) : membrane textile tendue sur charpente acier, bande intérieure translucide en polycarbonate au-dessus des tribunes ; rive avant haute (~48 m) au droit des premiers rangs, pente vers l'extérieur et poteaux en périphérie. Ouverture ≈ 135 × 90 m. Sièges rouges. Bancs côté Ouest (imagerie). Tribunes Est (blanc/argent), Ouest (or), virage Nord (bleu), virage Sud (rouge). +X orienté vers le nord.",
  "sources": [
   "Imagerie Esri World Imagery (zoom 18, image redressée et mesurée)",
-  "StadiumDB — Groupama Stadium",
-  "auvergnerhonealpes-tourisme.com",
+  "Wikipédia FR « Parc Olympique lyonnais » (capacité, 105 loges, matériaux de toiture, noms des tribunes)",
+  "Wikipédia EN « Parc Olympique Lyonnais »",
   "OpenStreetMap way/353267337"
  ],
  "pitch": {
@@ -28,8 +28,8 @@
  "front": {
   "north": 8,
   "south": 8,
-  "east": 10,
-  "west": 10
+  "east": 9,
+  "west": 9
  },
  "corners": {
   "ne": 16,
@@ -86,44 +86,49 @@
      "blockPrefix": "EH",
      "overhang": 6,
      "clearance": 7.5,
-     "fasciaColor": "#c8102e",
+     "fasciaColor": "#2a2d33",
      "maxRakeDeg": 35
     }
    ],
    "seats": {
     "colors": [
      "#c8102e",
+     "#a50d24",
      "#55595f"
     ],
     "pattern": "mix",
     "weights": [
-     0.94,
-     0.06
+     0.86,
+     0.1,
+     0.04
     ]
    },
    "roof": {
     "type": "cantilever",
-    "frontV": -6,
-    "frontH": 41,
-    "backV": 48,
-    "backH": 38,
-    "thickness": 2.0,
-    "color": "#f3f1ec",
-    "underside": "#eceeef",
+    "frontV": 1,
+    "frontH": 49,
+    "backV": 83,
+    "backH": 31,
+    "thickness": 1.5,
+    "color": "#f4f2ec",
+    "underside": "#dfe2e4",
     "translucent": false,
     "ribs": {
-     "color": "#dcdfe2",
-     "spacing": 9,
-     "depth": 3.6,
-     "width": 0.5,
-     "purlins": 5
-    }
+     "color": "#c9ced3",
+     "spacing": 8,
+     "depth": 2.4,
+     "width": 0.45,
+     "purlins": 7,
+     "metal": 0.5
+    },
+    "fascia": 0.6
    },
    "facade": {
     "material": "mesh",
     "color": "#d8dcdf",
     "height": 36
-   }
+   },
+   "focal": 9
   },
   {
    "id": "OUE",
@@ -163,44 +168,49 @@
      "blockPrefix": "OH",
      "overhang": 6,
      "clearance": 7.5,
-     "fasciaColor": "#c8102e",
+     "fasciaColor": "#2a2d33",
      "maxRakeDeg": 35
     }
    ],
    "seats": {
     "colors": [
      "#c8102e",
+     "#a50d24",
      "#55595f"
     ],
     "pattern": "mix",
     "weights": [
-     0.94,
-     0.06
+     0.86,
+     0.1,
+     0.04
     ]
    },
    "roof": {
     "type": "cantilever",
-    "frontV": -6,
-    "frontH": 41,
-    "backV": 48,
-    "backH": 38,
-    "thickness": 2.0,
-    "color": "#f3f1ec",
-    "underside": "#eceeef",
+    "frontV": 1,
+    "frontH": 49,
+    "backV": 83,
+    "backH": 31,
+    "thickness": 1.5,
+    "color": "#f4f2ec",
+    "underside": "#dfe2e4",
     "translucent": false,
     "ribs": {
-     "color": "#dcdfe2",
-     "spacing": 9,
-     "depth": 3.6,
-     "width": 0.5,
-     "purlins": 5
-    }
+     "color": "#c9ced3",
+     "spacing": 8,
+     "depth": 2.4,
+     "width": 0.45,
+     "purlins": 7,
+     "metal": 0.5
+    },
+    "fascia": 0.6
    },
    "facade": {
     "material": "mesh",
     "color": "#d8dcdf",
     "height": 36
-   }
+   },
+   "focal": 9
   },
   {
    "id": "SUD",
@@ -237,44 +247,49 @@
      "blockPrefix": "SH",
      "overhang": 6,
      "clearance": 7.5,
-     "fasciaColor": "#c8102e",
+     "fasciaColor": "#2a2d33",
      "maxRakeDeg": 35
     }
    ],
    "seats": {
     "colors": [
      "#c8102e",
+     "#a50d24",
      "#55595f"
     ],
     "pattern": "mix",
     "weights": [
-     0.94,
-     0.06
+     0.86,
+     0.1,
+     0.04
     ]
    },
    "roof": {
     "type": "cantilever",
-    "frontV": -6,
-    "frontH": 41,
-    "backV": 48,
-    "backH": 38,
-    "thickness": 2.0,
-    "color": "#f3f1ec",
-    "underside": "#eceeef",
+    "frontV": 1,
+    "frontH": 49,
+    "backV": 83,
+    "backH": 31,
+    "thickness": 1.5,
+    "color": "#f4f2ec",
+    "underside": "#dfe2e4",
     "translucent": false,
     "ribs": {
-     "color": "#dcdfe2",
-     "spacing": 9,
-     "depth": 3.6,
-     "width": 0.5,
-     "purlins": 5
-    }
+     "color": "#c9ced3",
+     "spacing": 8,
+     "depth": 2.4,
+     "width": 0.45,
+     "purlins": 7,
+     "metal": 0.5
+    },
+    "fascia": 0.6
    },
    "facade": {
     "material": "mesh",
     "color": "#d8dcdf",
     "height": 36
-   }
+   },
+   "focal": 9
   },
   {
    "id": "NOR",
@@ -311,60 +326,105 @@
      "blockPrefix": "NH",
      "overhang": 6,
      "clearance": 7.5,
-     "fasciaColor": "#c8102e",
+     "fasciaColor": "#2a2d33",
      "maxRakeDeg": 35
     }
    ],
    "seats": {
     "colors": [
      "#c8102e",
+     "#a50d24",
      "#55595f"
     ],
     "pattern": "mix",
     "weights": [
-     0.94,
-     0.06
+     0.86,
+     0.1,
+     0.04
     ]
    },
    "roof": {
     "type": "cantilever",
-    "frontV": -6,
-    "frontH": 41,
-    "backV": 48,
-    "backH": 38,
-    "thickness": 2.0,
-    "color": "#f3f1ec",
-    "underside": "#eceeef",
+    "frontV": 1,
+    "frontH": 49,
+    "backV": 83,
+    "backH": 31,
+    "thickness": 1.5,
+    "color": "#f4f2ec",
+    "underside": "#dfe2e4",
     "translucent": false,
     "ribs": {
-     "color": "#dcdfe2",
-     "spacing": 9,
-     "depth": 3.6,
-     "width": 0.5,
-     "purlins": 5
-    }
+     "color": "#c9ced3",
+     "spacing": 8,
+     "depth": 2.4,
+     "width": 0.45,
+     "purlins": 7,
+     "metal": 0.5
+    },
+    "fascia": 0.6
    },
    "facade": {
     "material": "mesh",
     "color": "#d8dcdf",
     "height": 36
-   }
+   },
+   "focal": 9
   }
  ],
  "field": {
   "dugouts": {
-   "side": "south",
+   "side": "north",
    "gap": 12,
    "length": 11,
    "distance": 4.5,
    "color": "#1e3d8f"
   },
-  "boardText": "OLYMPIQUE LYONNAIS"
+  "boardText": "OLYMPIQUE LYONNAIS",
+  "mowing": "stripes",
+  "boardTexts": [
+   "OLYMPIQUE LYONNAIS",
+   "LYON",
+   "OL",
+   "LIGUE 1"
+  ],
+  "boardColors": [
+   "#1e3d8f",
+   "#d6001c",
+   "#1e3d8f",
+   "#14161a"
+  ]
  },
- "screens": [],
+ "screens": [
+  {
+   "x": 66.5,
+   "y": 38,
+   "z": 0,
+   "w": 22,
+   "h": 10,
+   "yaw": -90,
+   "text": "OL",
+   "color": "#1e3d8f",
+   "hang": 5
+  },
+  {
+   "x": -66.5,
+   "y": 38,
+   "z": 0,
+   "w": 22,
+   "h": 10,
+   "yaw": 90,
+   "text": "OL",
+   "color": "#1e3d8f",
+   "hang": 5
+  }
+ ],
  "kit": {
   "home": "#f4f4f4",
   "band": "#1e3d8f",
-  "alt": "#1e3d8f"
+  "alt": "#d6001c"
+ },
+ "crowd": {
+  "jerseys": 0.75,
+  "flags": 0.05
  }
 }

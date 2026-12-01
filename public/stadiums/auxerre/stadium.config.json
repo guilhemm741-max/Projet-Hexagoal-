@@ -6,18 +6,19 @@
  "club": "AJ AUXERRE",
  "capacity": 18541,
  "location": {
-  "lat": 47.7871,
-  "lon": 3.5885
+  "lat": 47.78675,
+  "lon": 3.58868
  },
  "bearing": 229.4,
  "clubColors": [
   "#003f8f",
   "#f4f4f4"
  ],
- "notes": "Quatre tribunes indépendantes au ras du terrain (piste recouverte en 2007), toitures beige-jaune sur trois tribunes et blanche sur la quatrième (imagerie). Tribunes Leclerc et Vaux derrière les buts (reconstruites en 1994). Sièges bleus et blancs. Attribution Honneur/Arquebuse aux côtés à confirmer (+X vers le SO réel).",
+ "notes": "Quatre tribunes indépendantes à angles ouverts, au ras du terrain. Tribune Guy-Roux (officielle, côté NO, +Z) à deux niveaux avec loges et toit beige ; tribune Louault (ex-Tennis, côté SE, -Z, le long des courts de tennis) à un niveau, toit blanc ; tribunes Leclerc (OAH, populaire nord, côté Yonne, -X) et Vaux (populaire sud, route de Vaux, +X), reconstruites en 1994, toits beiges. Sièges bleus (parcage visiteurs rééquipé en bleu en 2010). Emprise et toitures mesurées sur l'imagerie, centre du terrain recalé (+X vers le SO réel). Capacité officielle 18 541 (17 897 selon l'infobox Wikipédia).",
  "sources": [
   "Imagerie Esri World Imagery (zoom 18, image redressée et mesurée)",
-  "Wikipédia — Stade de l'Abbé-Deschamps (via moteurs de recherche)",
+  "Wikipédia FR — Stade de l'Abbé-Deschamps (noms des tribunes, historique 1994/2010/2015/2023, capacité)",
+  "Wikipédia EN — Stade de l'Abbé-Deschamps",
   "Livret visiteurs AJA 2025-2026"
  ],
  "pitch": {
@@ -49,7 +50,7 @@
  "stands": [
   {
    "id": "HON",
-   "name": "Tribune d'Honneur",
+   "name": "Tribune Guy-Roux (d'honneur)",
    "pieces": [
     {
      "piece": "south",
@@ -84,13 +85,13 @@
    ],
    "seats": {
     "colors": [
-     "#003f8f",
+     "#0a3f94",
      "#f4f4f4"
     ],
     "pattern": "mix",
     "weights": [
-     0.94,
-     0.06
+     0.985,
+     0.015
     ]
    },
    "roof": {
@@ -107,8 +108,8 @@
    }
   },
   {
-   "id": "ARQ",
-   "name": "Tribune Arquebuse",
+   "id": "LOU",
+   "name": "Tribune Louault (ex-Tennis)",
    "pieces": [
     {
      "piece": "north",
@@ -120,7 +121,7 @@
     {
      "name": "Tribune",
      "rows": 24,
-     "blockPrefix": "A",
+     "blockPrefix": "T",
      "firstRowHeight": 1.1,
      "vomitory": {
       "fromRow": 11,
@@ -132,13 +133,13 @@
    ],
    "seats": {
     "colors": [
-     "#003f8f",
+     "#0a3f94",
      "#f4f4f4"
     ],
     "pattern": "mix",
     "weights": [
-     0.94,
-     0.06
+     0.985,
+     0.015
     ]
    },
    "roof": {
@@ -156,7 +157,7 @@
   },
   {
    "id": "LEC",
-   "name": "Tribune Leclerc",
+   "name": "Tribune Leclerc (OAH)",
    "pieces": [
     {
      "piece": "west",
@@ -180,13 +181,13 @@
    ],
    "seats": {
     "colors": [
-     "#003f8f",
+     "#0a3f94",
      "#f4f4f4"
     ],
     "pattern": "mix",
     "weights": [
-     0.94,
-     0.06
+     0.985,
+     0.015
     ]
    },
    "roof": {
@@ -228,13 +229,13 @@
    ],
    "seats": {
     "colors": [
-     "#003f8f",
+     "#0a3f94",
      "#f4f4f4"
     ],
     "pattern": "mix",
     "weights": [
-     0.94,
-     0.06
+     0.985,
+     0.015
     ]
    },
    "roof": {
@@ -259,11 +260,28 @@
    "distance": 1.5,
    "color": "#003f8f"
   },
-  "boardText": "AJ AUXERRE"
+  "boardText": "AJ AUXERRE",
+  "mowing": "stripes",
+  "boardTexts": [
+   "AJ AUXERRE",
+   "ALLEZ L'AJA",
+   "AUXERRE",
+   "LIGUE 1"
+  ],
+  "boardColors": [
+   "#003f8f",
+   "#0a2a66",
+   "#003f8f",
+   "#14161a"
+  ]
  },
  "screens": [],
  "kit": {
   "home": "#f4f4f4",
   "alt": "#003f8f"
+ },
+ "crowd": {
+  "jerseys": 0.6,
+  "flags": 0.05
  }
 }
