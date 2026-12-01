@@ -354,6 +354,7 @@ function buildStand(st, outline, cfg, palette, standIndex) {
     facade: { color: '#6b7178', material: 'concrete', ...(st.facade ?? {}) },
     blocks,
     standing: st.standing ?? null,
+    cornerPier: st.cornerPier ?? null,
     geometryV2: true,
   };
 }

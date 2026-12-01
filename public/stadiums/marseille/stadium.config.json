@@ -55,22 +55,22 @@
         {
           "piece": "corner:ne",
           "from": 0.5,
-          "to": 0.55
+          "to": 0.5700000000000001
         },
         {
           "piece": "corner:ne",
-          "from": 0.55
+          "from": 0.5700000000000001
         },
         {
           "piece": "north"
         },
         {
           "piece": "corner:nw",
-          "to": 0.45
+          "to": 0.43
         },
         {
           "piece": "corner:nw",
-          "from": 0.45,
+          "from": 0.43,
           "to": 0.5
         }
       ],
@@ -143,17 +143,17 @@
         "backV": 58,
         "backH": 45,
         "thickness": 1.5,
-        "fascia": 0.6,
+        "fascia": 0.25,
         "color": "#f7f7f5",
-        "underside": "#5d6064",
+        "underside": "#c3c4bf",
         "translucent": false,
         "structure": {
           "module": 6.5,
-          "depth": 3.6,
-          "color": "#7d8287",
+          "depth": 2.2,
+          "color": "#8b8f93",
           "spotRows": [
             0,
-            0.32
+            0.45
           ],
           "struts": {
             "every": 26,
@@ -161,17 +161,26 @@
             "reach": 14,
             "radius": 0.6
           },
-          "spotDensity": 1.0,
-          "edgeSpots": 2,
+          "spotDensity": 0.25,
+          "edgeSpots": 3,
           "chords": [
             0.2,
             0.5,
             0.8
           ],
-          "bar": 2.0,
+          "bar": 2.4,
           "spotSize": 1.3,
           "spotStrength": 80,
-          "pattern": "diagrid"
+          "pattern": "diagrid",
+          "arches": true,
+          "edgeRail": true,
+          "edgeSpotOffset": 6.0,
+          "edgeSpotDensity": 0.8,
+          "primary": {
+            "every": 3,
+            "radius": 0.32,
+            "drop": 0.4
+          }
         },
         "ring": {
           "semi": [
@@ -207,7 +216,14 @@
         "color": "#e9eaea",
         "height": 30
       },
-      "focal": 9
+      "focal": 9,
+      "cornerPier": {
+        "setback": 11.0,
+        "panelColor": "#c8102e",
+        "panelHeight": 15.0,
+        "panelSize": 6.5,
+        "doorHeight": 4.2
+      }
     },
     {
       "id": "JBO",
@@ -216,22 +232,22 @@
         {
           "piece": "corner:sw",
           "from": 0.5,
-          "to": 0.55
+          "to": 0.5700000000000001
         },
         {
           "piece": "corner:sw",
-          "from": 0.55
+          "from": 0.5700000000000001
         },
         {
           "piece": "south"
         },
         {
           "piece": "corner:se",
-          "to": 0.45
+          "to": 0.43
         },
         {
           "piece": "corner:se",
-          "from": 0.45,
+          "from": 0.43,
           "to": 0.5
         }
       ],
@@ -304,17 +320,17 @@
         "backV": 58,
         "backH": 45,
         "thickness": 1.5,
-        "fascia": 0.6,
+        "fascia": 0.25,
         "color": "#f7f7f5",
-        "underside": "#5d6064",
+        "underside": "#c3c4bf",
         "translucent": false,
         "structure": {
           "module": 6.5,
-          "depth": 3.6,
-          "color": "#7d8287",
+          "depth": 2.2,
+          "color": "#8b8f93",
           "spotRows": [
             0,
-            0.32
+            0.45
           ],
           "struts": {
             "every": 26,
@@ -322,17 +338,26 @@
             "reach": 14,
             "radius": 0.6
           },
-          "spotDensity": 1.0,
-          "edgeSpots": 2,
+          "spotDensity": 0.25,
+          "edgeSpots": 3,
           "chords": [
             0.2,
             0.5,
             0.8
           ],
-          "bar": 2.0,
+          "bar": 2.4,
           "spotSize": 1.3,
           "spotStrength": 80,
-          "pattern": "diagrid"
+          "pattern": "diagrid",
+          "arches": true,
+          "edgeRail": true,
+          "edgeSpotOffset": 6.0,
+          "edgeSpotDensity": 0.8,
+          "primary": {
+            "every": 3,
+            "radius": 0.32,
+            "drop": 0.4
+          }
         },
         "ring": {
           "semi": [
@@ -368,7 +393,14 @@
         "color": "#e9eaea",
         "height": 30
       },
-      "focal": 9
+      "focal": 9,
+      "cornerPier": {
+        "setback": 11.0,
+        "panelColor": "#c8102e",
+        "panelHeight": 15.0,
+        "panelSize": 6.5,
+        "doorHeight": 4.2
+      }
     },
     {
       "id": "VNO",
@@ -377,22 +409,22 @@
         {
           "piece": "corner:nw",
           "from": 0.5,
-          "to": 0.55
+          "to": 0.5700000000000001
         },
         {
           "piece": "corner:nw",
-          "from": 0.55
+          "from": 0.5700000000000001
         },
         {
           "piece": "west"
         },
         {
           "piece": "corner:sw",
-          "to": 0.45
+          "to": 0.43
         },
         {
           "piece": "corner:sw",
-          "from": 0.45,
+          "from": 0.43,
           "to": 0.5
         }
       ],
@@ -465,17 +497,17 @@
         "backV": 58,
         "backH": 36,
         "thickness": 1.5,
-        "fascia": 0.6,
+        "fascia": 0.25,
         "color": "#f7f7f5",
-        "underside": "#5d6064",
+        "underside": "#c3c4bf",
         "translucent": false,
         "structure": {
           "module": 6.5,
-          "depth": 3.6,
-          "color": "#7d8287",
+          "depth": 2.2,
+          "color": "#8b8f93",
           "spotRows": [
             0,
-            0.32
+            0.45
           ],
           "struts": {
             "every": 26,
@@ -483,17 +515,26 @@
             "reach": 14,
             "radius": 0.6
           },
-          "spotDensity": 1.0,
-          "edgeSpots": 2,
+          "spotDensity": 0.25,
+          "edgeSpots": 3,
           "chords": [
             0.2,
             0.5,
             0.8
           ],
-          "bar": 2.0,
+          "bar": 2.4,
           "spotSize": 1.3,
           "spotStrength": 80,
-          "pattern": "diagrid"
+          "pattern": "diagrid",
+          "arches": true,
+          "edgeRail": true,
+          "edgeSpotOffset": 6.0,
+          "edgeSpotDensity": 0.8,
+          "primary": {
+            "every": 3,
+            "radius": 0.32,
+            "drop": 0.4
+          }
         },
         "ring": {
           "semi": [
@@ -530,7 +571,14 @@
         "height": 30
       },
       "standing": 0.8,
-      "focal": 9
+      "focal": 9,
+      "cornerPier": {
+        "setback": 11.0,
+        "panelColor": "#c8102e",
+        "panelHeight": 15.0,
+        "panelSize": 6.5,
+        "doorHeight": 4.2
+      }
     },
     {
       "id": "VSU",
@@ -539,22 +587,22 @@
         {
           "piece": "corner:se",
           "from": 0.5,
-          "to": 0.55
+          "to": 0.5700000000000001
         },
         {
           "piece": "corner:se",
-          "from": 0.55
+          "from": 0.5700000000000001
         },
         {
           "piece": "east"
         },
         {
           "piece": "corner:ne",
-          "to": 0.45
+          "to": 0.43
         },
         {
           "piece": "corner:ne",
-          "from": 0.45,
+          "from": 0.43,
           "to": 0.5
         }
       ],
@@ -627,17 +675,17 @@
         "backV": 58,
         "backH": 36,
         "thickness": 1.5,
-        "fascia": 0.6,
+        "fascia": 0.25,
         "color": "#f7f7f5",
-        "underside": "#5d6064",
+        "underside": "#c3c4bf",
         "translucent": false,
         "structure": {
           "module": 6.5,
-          "depth": 3.6,
-          "color": "#7d8287",
+          "depth": 2.2,
+          "color": "#8b8f93",
           "spotRows": [
             0,
-            0.32
+            0.45
           ],
           "struts": {
             "every": 26,
@@ -645,17 +693,26 @@
             "reach": 14,
             "radius": 0.6
           },
-          "spotDensity": 1.0,
-          "edgeSpots": 2,
+          "spotDensity": 0.25,
+          "edgeSpots": 3,
           "chords": [
             0.2,
             0.5,
             0.8
           ],
-          "bar": 2.0,
+          "bar": 2.4,
           "spotSize": 1.3,
           "spotStrength": 80,
-          "pattern": "diagrid"
+          "pattern": "diagrid",
+          "arches": true,
+          "edgeRail": true,
+          "edgeSpotOffset": 6.0,
+          "edgeSpotDensity": 0.8,
+          "primary": {
+            "every": 3,
+            "radius": 0.32,
+            "drop": 0.4
+          }
         },
         "ring": {
           "semi": [
@@ -692,7 +749,14 @@
         "height": 30
       },
       "standing": 0.8,
-      "focal": 9
+      "focal": 9,
+      "cornerPier": {
+        "setback": 11.0,
+        "panelColor": "#c8102e",
+        "panelHeight": 15.0,
+        "panelSize": 6.5,
+        "doorHeight": 4.2
+      }
     }
   ],
   "field": {

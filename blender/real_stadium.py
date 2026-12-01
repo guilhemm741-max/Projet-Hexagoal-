@@ -699,6 +699,48 @@ def spaceframe(t, roof, pieces, M, col, parent, props, render=True):
                     tb.add(b, Bn[j][k + 1], 0.11 * bk)
                 for c in (T[j][k], T[j + 1][k], T[j][k + 1], T[j + 1][k + 1]):
                     tb.add(b, c, 0.075 * bk)
+        # grandes diagonales primaires (losanges sur toute la profondeur, comme les fermes du Vélodrome)
+        pm = sf.get("primary")
+        if pm:
+            step = max(1, int(pm.get("every", 3)))
+            for j in range(0, nt + 1, step):
+                for jj, kk0, kk1 in ((j, 0, nv), (j, nv, 0)):
+                    j2 = min(nt, jj + step * 2) if kk0 == 0 else min(nt, jj + step * 2)
+                    a_, b_ = T[jj][kk0], T[j2][kk1]
+                    n_ = 8
+                    pts = []
+                    for q in range(n_ + 1):
+                        u = q / n_
+                        tt = (jj + (j2 - jj) * u) / nt
+                        vv = fv + (kk0 + (kk1 - kk0) * u) * dv
+                        pts.append(P(p, tt, vv, H(i, tt, vv) - D * pm.get("drop", 0.5)))
+                    for q in range(n_):
+                        tb.add(pts[q], pts[q + 1], pm.get("radius", 0.3))
+        # voûtains de la membrane : arcs bombés entre les nœuds, qui donnent le festonnage de la sous-face
+        if sf.get("arches"):
+            for j in range(nt):
+                for k in range(nv):
+                    a0, a1 = T[j][k], T[j + 1][k]
+                    pts = []
+                    for q in range(7):
+                        u = q / 6
+                        tt = (j + u) / nt
+                        vv = fv + (k + 0.42 * math.sin(math.pi * u)) * dv
+                        pts.append(P(p, tt, vv, H(i, tt, vv) - 0.12))
+                    for q in range(6):
+                        tb.add(pts[q], pts[q + 1], 0.045 * bk)
+        # garde-corps de la passerelle de rive (fin liseré visible le long de l'ouverture)
+        if sf.get("edgeRail"):
+            m_ = max(2, round(piece_len(p, fv) / 2.5))
+            prev = None
+            for jj in range(m_ + 1):
+                tt = jj / m_
+                base = P(p, tt, fv - 0.5, H(i, tt, fv) - 0.2)
+                top = base + Vector((0, 0, -1.1))
+                tb.add(base, top, 0.03)
+                if prev is not None:
+                    tb.add(prev, top, 0.04)
+                prev = top
         # poutre de rive (anneau intérieur) et poutre arrière
         for j in range(nt):
             tb.add(T[j][0], T[j + 1][0], 0.45)
@@ -717,11 +759,14 @@ def spaceframe(t, roof, pieces, M, col, parent, props, render=True):
                 tb.add(a0, Bn[j][k], 0.12)
         # spots : rangée continue et serrée le long de la rive intérieure, puis semis clairsemé vers l'arrière
         ne = sf.get("edgeSpots", 2)
+        rs_e = random.Random(sum(map(ord, t["id"])) + i)
         for j in range(nt):
             for q in range(ne):
                 f_ = (q + 0.5) / ne
                 tt = (j + f_) / nt
-                spots.append(P(p, tt, fv + 0.6, H(i, tt, fv + 0.6) - D * 0.55))
+                ev = fv + sf.get("edgeSpotOffset", 0.6)
+                if rs_e.random() < sf.get("edgeSpotDensity", 1.0):
+                    spots.append(P(p, tt, ev, H(i, tt, ev) - D * 0.55))
         rs_ = random.Random(sum(map(ord, t["id"])))
         for fr in spot_rows:
             if fr == 0:
@@ -824,9 +869,21 @@ def build_stand(t, M, col, root):
     props = {"tribune": t["id"]}
     # Angles ouverts entre tribunes séparées : pile en béton (cage d'escalier) au fond de la coupure
     used = {i for tier in t["tiers"] for i in tier["pieces"]}
+    gp = t.get("cornerPier") or {}
+    pv = gp.get("setback", 6.0)
+    red = M.color("Panneau_angle", gp.get("panelColor", "#c8102e"), 0.45)
     for i, p in enumerate(pieces):
         if i not in used:
-            stand.box_local(p, 0.0, 1.0, max_back - 4.0, max_back, 0.0, top_h + 1.0, M.concrete)
+            # pile pleine : face tournée vers le terrain, en retrait des premiers rangs
+            stand.box_local(p, 0.0, 1.0, pv, max_back, 0.0, top_h + 1.0, M.concrete)
+            stand.box_local(p, 0.0, 1.0, 0.0, pv, -0.05, 0.05, M.concrete)
+            # moitié de la coupure côté centre de l'angle : t=0 pour la 1re pièce, t=1 pour la dernière
+            first = i == 0
+            ta, tb_ = (0.0, 0.7) if first else (0.3, 1.0)
+            stand.box_local(p, ta, tb_, pv - 0.08, pv, 0.0, gp.get("doorHeight", 3.6), M.black)  # passage d'accès
+            if gp.get("panel", True):
+                h0 = gp.get("panelHeight", 11.0)
+                stand.box_local(p, ta, tb_, pv - 0.15, pv - 0.05, h0, h0 + gp.get("panelSize", 5.0), red)
     stand.build(f"Gradins_{t['id']}", tc, trib, {**props, "kind": "stand"})
     stairs.build(f"Escaliers_{t['id']}", tc, trib, {**props, "kind": "stand"})
     vom.build(f"Vomitoires_{t['id']}", tc, trib, {**props, "kind": "stand"})
