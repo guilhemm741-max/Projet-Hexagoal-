@@ -6,19 +6,21 @@
  "club": "RC STRASBOURG ALSACE",
  "capacity": 32000,
  "location": {
-  "lat": 48.5602,
-  "lon": 7.7553
+  "lat": 48.56005,
+  "lon": 7.75514
  },
  "bearing": 90.0,
  "clubColors": [
   "#0055a5",
   "#f4f6f8"
  ],
- "notes": "Imagerie antérieure à la restructuration 2023-2026 (Populous) : l'emprise et la position du terrain sont mesurées, la configuration modélisée suit le projet livré (tribunes nord, est, ouest reconstruites, tribune sud étendue, angles nord comblés, ~32 000 places, nouvelle enveloppe claire). Sièges bleus. Détails de façade et de toiture à affiner avec des photos récentes.",
+ "notes": "État fin 2026 : restructuration Populous / Rey-de Crécy (2023-2026). Nouvelle tribune Sud (honneur, inaugurée le 12/09/2025) : ~13 000 places dont ~3 600 à prestations, 160 m × 60 m, 33 m de haut, toiture plate claire en porte-à-faux de 55 m (fermes treillis, panneaux photovoltaïques), façade en brise-soleil tirés de fuselages d'A340. Tribunes Nord, Est et Ouest restructurées (gradins rapprochés du terrain, angles nord comblés) sous l'ancienne toiture haubanée conservée (mâts arrière, bac acier gris foncé, bandeau blanc). Kop Ouest ~5 900 places debout, parcage visiteurs ~1 600 en Est. Répartition (DCE cité par Alsa'Sports) : Sud 13 034, Nord 7 073, Ouest 5 904, Est 4 331, visiteurs 1 596. Mesures sur imagerie récente (tribune Sud livrée), corrigées du dévers des toits (~5 m vers l'est, ~4 m vers le nord). Sièges bleus.",
  "sources": [
-  "Imagerie Esri World Imagery (zoom 18, image redressée et mesurée)",
-  "strasbourg.eu — Destination Meinau",
-  "Populous — Strasbourg Stade de la Meinau Renovation",
+  "Imagerie Esri World Imagery (zoom 18, 2025, tribune Sud livrée), mesurée",
+  "Wikipédia FR — Stade de la Meinau (toiture : 60 mâts, fermes de 28 m)",
+  "Le Moniteur / Région Grand Est — inauguration de la tribune Sud (160 × 60 × 33 m, porte-à-faux 55 m)",
+  "Alsa'Sports — nouvelle jauge et nouveau kop (répartition par tribune)",
+  "Populous / Designboom — façade en fuselages d'A340",
   "OpenStreetMap relation/3856635"
  ],
  "pitch": {
@@ -28,8 +30,8 @@
  "front": {
   "north": 5,
   "south": 8,
-  "east": 6.5,
-  "west": 6.5
+  "east": 7,
+  "west": 6
  },
  "corners": {
   "ne": 18,
@@ -54,8 +56,8 @@
    "pieces": [
     {
      "piece": "south",
-     "from": -57,
-     "to": 62
+     "from": -58,
+     "to": 70
     }
    ],
    "tiers": [
@@ -76,42 +78,49 @@
     },
     {
      "name": "Haut",
-     "rows": 22,
+     "rows": 30,
      "blockPrefix": "SH",
-     "overhang": 4,
-     "clearance": 4.2,
-     "fasciaColor": "#0055a5"
+     "overhang": 5,
+     "clearance": 4.6,
+     "fasciaColor": "#0055a5",
+     "boxes": {
+      "height": 3.0
+     }
     }
    ],
    "seats": {
     "colors": [
      "#0055a5",
+     "#1d6cc0",
      "#f4f6f8"
     ],
     "pattern": "mix",
     "weights": [
-     0.94,
-     0.06
+     0.86,
+     0.11,
+     0.03
     ]
    },
    "roof": {
     "type": "cantilever",
-    "frontV": -2,
-    "rise": 1.2,
-    "clearance": 4,
-    "color": "#f2f3f4",
-    "underside": "#dde2e6",
+    "frontV": -6,
+    "rise": 0.6,
+    "clearance": 2.6,
+    "thickness": 1.2,
+    "fascia": 2.2,
+    "color": "#eceef0",
+    "underside": "#cfd4d9",
     "ribs": {
-     "color": "#d0d5da",
-     "spacing": 8,
-     "depth": 2.4,
-     "width": 0.45,
-     "purlins": 5
+     "color": "#b7bdc3",
+     "spacing": 11,
+     "depth": 3.6,
+     "width": 0.6,
+     "purlins": 7
     }
    },
    "facade": {
     "material": "mesh",
-    "color": "#eef2f6"
+    "color": "#f3f5f7"
    }
   },
   {
@@ -131,7 +140,7 @@
    "tiers": [
     {
      "name": "Bas",
-     "rows": 22,
+     "rows": 15,
      "blockPrefix": "N",
      "firstRowHeight": 1.1,
      "vomitory": {
@@ -143,42 +152,47 @@
     },
     {
      "name": "Haut",
-     "rows": 18,
+     "rows": 22,
      "blockPrefix": "NH",
-     "overhang": 4,
-     "clearance": 4.2,
+     "overhang": 3,
+     "clearance": 3.6,
      "fasciaColor": "#0055a5"
     }
    ],
    "seats": {
     "colors": [
      "#0055a5",
+     "#1d6cc0",
      "#f4f6f8"
     ],
     "pattern": "mix",
     "weights": [
-     0.94,
-     0.06
+     0.86,
+     0.11,
+     0.03
     ]
    },
    "roof": {
     "type": "cantilever",
-    "frontV": -2,
-    "rise": 1.2,
-    "clearance": 4,
-    "color": "#f2f3f4",
-    "underside": "#dde2e6",
+    "frontV": 1,
+    "rise": 0.6,
+    "clearance": 3.0,
+    "thickness": 0.8,
+    "fascia": 1.2,
+    "color": "#5c5853",
+    "underside": "#e4e6e8",
     "ribs": {
-     "color": "#d0d5da",
-     "spacing": 8,
-     "depth": 2.4,
-     "width": 0.45,
-     "purlins": 5
-    }
+     "color": "#5d6166",
+     "spacing": 7,
+     "depth": 1.8,
+     "width": 0.4,
+     "purlins": 6
+    },
+    "backV": 36
    },
    "facade": {
-    "material": "mesh",
-    "color": "#eef2f6"
+    "material": "metal",
+    "color": "#e9ecef"
    }
   },
   {
@@ -191,13 +205,13 @@
     },
     {
      "piece": "west",
-     "to": 32
+     "to": 40
     }
    ],
    "tiers": [
     {
      "name": "Kop",
-     "rows": 44,
+     "rows": 40,
      "blockPrefix": "O",
      "firstRowHeight": 1.0,
      "maxRakeDeg": 34,
@@ -212,41 +226,46 @@
    "seats": {
     "colors": [
      "#0055a5",
+     "#1d6cc0",
      "#f4f6f8"
     ],
     "pattern": "mix",
     "weights": [
-     0.94,
-     0.06
+     0.86,
+     0.11,
+     0.03
     ]
    },
    "roof": {
     "type": "cantilever",
-    "frontV": -2,
-    "rise": 1.2,
-    "clearance": 4,
-    "color": "#f2f3f4",
-    "underside": "#dde2e6",
+    "frontV": 1,
+    "rise": 0.6,
+    "clearance": 3.0,
+    "thickness": 0.8,
+    "fascia": 1.2,
+    "color": "#5c5853",
+    "underside": "#e4e6e8",
     "ribs": {
-     "color": "#d0d5da",
-     "spacing": 8,
-     "depth": 2.4,
-     "width": 0.45,
-     "purlins": 5
-    }
+     "color": "#5d6166",
+     "spacing": 7,
+     "depth": 1.8,
+     "width": 0.4,
+     "purlins": 6
+    },
+    "backV": 33.5
    },
    "facade": {
-    "material": "mesh",
-    "color": "#eef2f6"
+    "material": "metal",
+    "color": "#e9ecef"
    }
   },
   {
    "id": "EST",
-   "name": "Tribune Est",
+   "name": "Tribune Est (et parcage visiteurs)",
    "pieces": [
     {
      "piece": "east",
-     "from": -32
+     "from": -40
     },
     {
      "piece": "corner:ne",
@@ -256,7 +275,7 @@
    "tiers": [
     {
      "name": "Est",
-     "rows": 42,
+     "rows": 36,
      "blockPrefix": "E",
      "firstRowHeight": 1.0,
      "maxRakeDeg": 34,
@@ -271,32 +290,37 @@
    "seats": {
     "colors": [
      "#0055a5",
+     "#1d6cc0",
      "#f4f6f8"
     ],
     "pattern": "mix",
     "weights": [
-     0.94,
-     0.06
+     0.86,
+     0.11,
+     0.03
     ]
    },
    "roof": {
     "type": "cantilever",
-    "frontV": -2,
-    "rise": 1.2,
-    "clearance": 4,
-    "color": "#f2f3f4",
-    "underside": "#dde2e6",
+    "frontV": 2,
+    "rise": 0.6,
+    "clearance": 3.0,
+    "thickness": 0.8,
+    "fascia": 1.2,
+    "color": "#5c5853",
+    "underside": "#e4e6e8",
     "ribs": {
-     "color": "#d0d5da",
-     "spacing": 8,
-     "depth": 2.4,
-     "width": 0.45,
-     "purlins": 5
-    }
+     "color": "#5d6166",
+     "spacing": 7,
+     "depth": 1.8,
+     "width": 0.4,
+     "purlins": 6
+    },
+    "backV": 33
    },
    "facade": {
-    "material": "mesh",
-    "color": "#eef2f6"
+    "material": "metal",
+    "color": "#e9ecef"
    }
   }
  ],
