@@ -80,11 +80,14 @@ def film_A_long():
     def seg(a, d):
         raw = subprocess.run(['ffmpeg', '-v', 'error', '-ss', f'{a:.4f}', '-t', f'{d:.4f}', '-i', os.path.join(G, '../musique/storm_ii.wav'), '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True).stdout
         return np.frombuffer(raw, np.float32).reshape(-1, 2).astype(np.float64)
-    A = seg(0, TD); B = seg(DROP - 0.34, D - TD + 0.34 + 0.2); pk = max(np.abs(A).max(), np.abs(B).max()); A /= pk; B /= pk
-    f = n_(0.06); A[-f:] *= np.linspace(1, 0, f)[:, None]; A[: n_(0.02)] *= np.linspace(0, 1, n_(0.02))[:, None]
-    f = n_(0.03); B[:f] *= np.linspace(0, 1, f)[:, None]                                         # l'appel de basse juste avant le drop passe sous la fin de l'intro
-    tb = np.arange(len(B)) / SR + TD - 0.34; B *= np.interp(tb, [0, beat(65) + 0.1, D], [1, 1, 0])[:, None] ** 1.5   # fin sur la respiration du morceau
-    mu.add(A, 0, 0.9); mu.add(B, TD - 0.34, 0.9)
+    # Raccord intro → drop : on reprend les deux derniers temps de la montée d'origine du morceau, en fondu enchaîné
+    # à puissance constante (0,4 s), pour que le drop arrive avec son propre élan ; un souffle montant lie le tout.
+    XF = 0.4; TJ = TD - 2 * P
+    A = seg(0, TJ + XF / 2); B = seg(DROP - 2 * P - XF / 2, D - TJ + XF / 2 + 0.2); pk = max(np.abs(A).max(), np.abs(B).max()); A /= pk; B /= pk
+    f = n_(XF); w = np.linspace(0, 1, f); A[-f:] *= np.cos(w * np.pi / 2)[:, None]; B[:f] *= np.sin(w * np.pi / 2)[:, None]; A[: n_(0.02)] *= np.linspace(0, 1, n_(0.02))[:, None]
+    tb = np.arange(len(B)) / SR + TJ - XF / 2; B *= np.interp(tb, [0, beat(65) + 0.1, D], [1, 1, 0])[:, None] ** 1.5   # fin sur la respiration du morceau
+    mu.add(A, 0, 0.9); mu.add(B, TJ - XF / 2, 0.9)
+    m = sy.Mix(D); m.add(sy.riser(1.9, 350, 9000, (160, 1300)), TD - 1.95, 0.2, rev=0.4); m.add(sy.crash(1.5)[::-1].copy(), TD - 1.5, 0.16, rev=0.3); fx.add(m.render(), 0, 0.6)
     # supporters : présents dès que la carte s'allume, pleins sur les matchs, clameurs sur le drop et sur les buts
     ch = load('supporters_chants'); ch /= np.abs(ch).max(); ro = load('supporters_roar'); ro /= np.abs(ro).max()
     t0, t1 = R0 + 12 * P, beat(47.5); L = t1 - t0; c = np.concatenate([cut(ch, 0.5, 21.0, 0.3), cut(ch, 1.0, 21.0, 0.3)])[: n_(L)]

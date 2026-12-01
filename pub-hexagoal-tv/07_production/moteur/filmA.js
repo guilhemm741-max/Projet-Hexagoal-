@@ -10,7 +10,8 @@ import { buildEndcard } from './endcard.js';
 const LONG = new URLSearchParams(location.search).has('long');
 const EXT = LONG ? 11 : 0;                 // secondes de film ajoutées à la séquence d'images réelles
 export const DURATION = LONG ? 46.52 : 30;    // durée réelle
-const SEQ = LONG ? 'sequence_A_longue' : 'sequence_A', SEQ_N = Math.round((7 + EXT) * 25);
+const SEQ = LONG ? 'sequence_A_longue' : 'sequence_A', SEQ_N = LONG ? Math.round(36 * 60 / 137 * 25) : 175;
+const SEQ_RATE = LONG ? 25 * 120 / 137 : 25;   // version longue : séquence montée à vitesse réelle (une image de film = une image source)
 export const MUSIC_BPM = 137; // tempo de la musique retenue ; 120 = aucun recalage
 // Repères temporels (s) — partagés avec la bande-son (07_production/audio/synth.py)
 export const CUE = { lamps: [0.5, 1.0, 1.5, 2.0, 2.5], flash1: 3.0, l1: 3.5, l2: 5.5, l3: 7.5, all: 9.5, dive: 10.3, plates: [11, 12.5, 13.5, 14.5, 15.5, 16.25, 17, 17.5], asm: 18, impact: 22.5 };
@@ -26,7 +27,7 @@ export async function build(stage) {
   async function prepare(t) {
     if (t < CUE.plates[0]) return;
     if (t >= CUE.asm + EXT) return;
-    const i = Math.min(SEQ_N - 1, Math.max(0, Math.round((t - CUE.plates[0]) * 25))); if (i === seqIdx) return;
+    const i = Math.min(SEQ_N - 1, Math.max(0, Math.round((t - CUE.plates[0]) * SEQ_RATE))); if (i === seqIdx) return;
     const img = new Image(); img.src = `${RES}images_reelles/${SEQ}/${String(i).padStart(4, '0')}.jpg`; await img.decode();
     seqTex.image = img; seqTex.needsUpdate = true; seqIdx = i;
   }
@@ -237,10 +238,8 @@ export async function build(stage) {
       L.forEach(([a, b], i) => {
         if (t < a - 0.1 || t > b + 0.05) return;
         const e = io(t, a - 0.08, b, 0.5, 0.28);
-        const bar = E.out5(seg(t, a - 0.08, a + 0.35)) * (1 - seg(t, b - 0.25, b));
-        ctx.fillStyle = LEAGUE_CSS[i]; ctx.fillRect(X, 868 - 76 * bar, 5, 76 * bar);
-        txt(ctx, `LIGUE ${i + 1}`, X + 34, 868, { size: 92, weight: 800, stretch: 125, track: -0.5, ...e });
-        txt(ctx, '18 CLUBS  ·  18 STADES', X + 38, 926, { size: 24, weight: 600, stretch: 112, track: 7, color: '#b9c6de', reveal: seg(t, a + 0.12, a + 0.6), out: e.out });
+        txt(ctx, `LIGUE ${i + 1}`, X, 868, { size: 92, weight: 800, stretch: 125, track: -0.5, ...e });
+        txt(ctx, '18 CLUBS  ·  18 STADES', X + 4, 926, { size: 24, weight: 600, stretch: 112, track: 7, color: '#b9c6de', reveal: seg(t, a + 0.12, a + 0.6), out: e.out });
       });
       if (t >= CUE.all - 0.05) {
         const e = io(t, CUE.all - 0.04, 10.75, 0.45, 0.3);
@@ -254,12 +253,10 @@ export async function build(stage) {
       let wi = i; while (wi > 0 && !SHOTS[wi].word) wi--;
       const ws = SHOTS[wi]; let wEnd = CUE.asm + EXT - 0.15; for (let j = wi + 1; j < SHOTS.length; j++) if (SHOTS[j].word) { wEnd = SHOTS[j].t; break; }
       wEnd = Math.min(wEnd, ws.t + (LONG ? 3.0 : wi === 4 ? 1.5 : 9));
-      if (t < wEnd) {   // titre discret, en pied d'image : fondu, légère montée, interlettrage qui se resserre ; sortie en fondu
-        const aIn = E.out3(seg(t, ws.t + 0.04, ws.t + 0.5)), aOut = 1 - smooth(seg(t, wEnd - 0.32, wEnd - 0.02)), a = aIn * aOut;
-        const Y = 950, sz = 84, tr = lerp(9, 2.2, E.out5(seg(t, ws.t + 0.04, ws.t + 0.9)));
-        ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = '#c8f53a'; ctx.fillRect(X + 2, Y - sz - 8 + (1 - aIn) * 10, 46 * E.out5(seg(t, ws.t + 0.04, ws.t + 0.6)), 3); ctx.restore();
+      if (t < wEnd) {   // titre discret, fixe, en pied d'image : simple fondu à l'entrée et à la sortie, aucun mouvement
+        const a = smooth(seg(t, ws.t + 0.03, ws.t + 0.38)) * (1 - smooth(seg(t, wEnd - 0.3, wEnd - 0.02)));
         ctx.save(); ctx.shadowColor = 'rgba(0,0,0,0.6)'; ctx.shadowBlur = 22; ctx.shadowOffsetY = 2;
-        txt(ctx, ws.word, X, Y + (1 - aIn) * 12, { size: sz, weight: 700, stretch: 112, track: tr, alpha: a, color: '#f4f6fb' });
+        txt(ctx, ws.word, X, 950, { size: 84, weight: 700, stretch: 112, track: 2.2, alpha: a, color: '#f4f6fb' });
         ctx.restore();
       }
     } else if (t >= CUE.asm && t < CUE.impact) {

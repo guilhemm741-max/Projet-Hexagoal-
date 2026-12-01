@@ -199,8 +199,7 @@ export async function build(stage) {
     const X = 150, e = io(t, a, b, 0.55, 0.28), e2 = io(t, a + 0.1, b, 0.55, 0.28), e3 = io(t, a + 0.22, b, 0.55, 0.28);
     const y = l2 ? 470 : 520;
     const ka = seg(t, a, a + 0.35) * (1 - seg(t, b - 0.28, b));
-    ctx.fillStyle = kcol; ctx.globalAlpha = ka; ctx.fillRect(X, y - 132, 34, 3); ctx.globalAlpha = 1;
-    txt(ctx, kicker, X + 50, y - 123, { size: 21, weight: 700, stretch: 112, track: 6, color: '#dbe4f5', alpha: ka });
+    txt(ctx, kicker, X + 3, y - 123, { size: 21, weight: 700, stretch: 112, track: 6, color: '#dbe4f5', alpha: ka });
     txt(ctx, l1, X, y, { ...HL, size, ...e });
     if (l2) txt(ctx, l2, X, y + size * 1.08, { ...HL, size, ...e2 });
     if (sub) txt(ctx, sub, X + 3, y + (l2 ? 172 : 68), { size: 30, weight: 500, stretch: 100, family: 'Inter', color: '#aebbd4', reveal: e3.reveal, out: e3.out });

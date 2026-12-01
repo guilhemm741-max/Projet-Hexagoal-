@@ -87,7 +87,6 @@ export async function buildEndcard(opts = {}) {
         ctx.save(); ctx.globalAlpha = b.alpha; ctx.fillStyle = LEAGUE_CSS[i]; ctx.beginPath(); ctx.arc(x + 4, 622 - 6.5, 4, 0, 7); ctx.fill(); ctx.restore();
         txt(ctx, s, x + 18, 622, { ...o, color: '#aab6cf', alpha: b.alpha }); x += 18 + ws[i] + gap; });
     }
-    a = soft(t, 2.75, 0.6); ctx.save(); ctx.globalAlpha = a.alpha * 0.5; ctx.fillStyle = '#5d6f92'; const lw = 220 * E.out5(seg(t, 2.75, 3.5)); ctx.fillRect(cx - lw / 2, 668, lw, 1.5); ctx.restore();
     // prix : lisible d'emblée, sans concurrencer le logo
     a = soft(t, 2.9, 0.6);
     {
