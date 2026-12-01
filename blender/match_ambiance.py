@@ -31,6 +31,12 @@ def _is_skin(rgb):
 def jersey_image(body_path, mask_path, base_hex, trim_hex, name, band=None):
     """Recolore le haut du corps d'un avatar aux couleurs du club en conservant plis et ombrages."""
     from PIL import Image, ImageFilter
+    # bibliothèque déplacée (autre machine) : textures cherchées à côté du .blend, dans textures_supporters/
+    lib_dir = os.environ.get("CROWD_TEX_DIR") or os.path.join(os.path.dirname(os.environ.get("CROWD_LIB", "")), "textures_supporters")
+    if not os.path.exists(body_path):
+        body_path = os.path.join(lib_dir, os.path.basename(body_path))
+    if not os.path.exists(mask_path):
+        mask_path = os.path.join(lib_dir, os.path.basename(mask_path))
     body = Image.open(body_path).convert("RGB")
     mask = Image.open(mask_path).convert("L").resize(body.size).filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(2))
     a = np.asarray(body).astype(np.float32) / 255
