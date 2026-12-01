@@ -4,21 +4,23 @@
  "name": "Stade de l'Aube",
  "city": "Troyes",
  "club": "ESTAC TROYES",
- "capacity": 21877,
+ "capacity": 20420,
  "location": {
-  "lat": 48.3076,
-  "lon": 4.0988
+  "lat": 48.30753,
+  "lon": 4.09848
  },
  "bearing": 196.2,
  "clubColors": [
   "#0a4fa3",
   "#f4f4f4"
  ],
- "notes": "Tribune d'honneur à toiture blanche se prolongeant par deux ailes courbes dans les angles ; trois autres tribunes rectangulaires à toitures grises, très proches du terrain. Tribune Seine (ex-tribune Nord, 3 860 places) rouverte pour la saison 2026-2027. Sièges bleus visibles sur l'imagerie. Noms Champagne / Sud attribués par hypothèse (+X vers le SSO réel).",
+ "notes": "Tribune d'Honneur (ouest réel, reconstruite 2002-2004, 7 070 places) à deux niveaux avec loges, toiture blanche plate se prolongeant par deux ailes arrondies dans les angles ; en face la tribune Marcel-Vitoux (ex-Est, 6 636 places), la plus longue, toit gris ; virages Seine (ex-Nord, 3 860 places, rouverte en 2026-2027) et Champagne (ex-Sud, 2 854 places), plus courte, avec un petit angle découvert de sièges bleus entre Champagne et Vitoux (non modélisé : les pignons voisins masqueraient la vue). Tribunes très proches du terrain, sièges bleus. +X vers le SSO réel (virage Champagne), +Z vers la tribune d'Honneur. Emprises mesurées sur l'imagerie recentrée.",
  "sources": [
   "Imagerie Esri World Imagery (zoom 18, image redressée et mesurée)",
-  "info.fr — réouverture de la tribune Seine (2026)",
-  "info.fr — campagne d'abonnements ESTAC 2026-27",
+  "Structurae — Stade de l'Aube (capacités par tribune, travaux 2002-2004)",
+  "Wikipédia — Stade de l'Aube",
+  "Football Ground Guide — Stade de l'Aube (niveaux des tribunes)",
+  "info.fr — réouverture de la tribune Seine (2026), travaux d'éclairage",
   "OpenStreetMap"
  ],
  "pitch": {
@@ -65,7 +67,7 @@
    "tiers": [
     {
      "name": "Bas",
-     "rows": 22,
+     "rows": 19,
      "blockPrefix": "H",
      "firstRowHeight": 1.2,
      "vomitory": {
@@ -77,7 +79,7 @@
     },
     {
      "name": "Haut",
-     "rows": 18,
+     "rows": 11,
      "blockPrefix": "HH",
      "pieces": [
       1
@@ -115,20 +117,20 @@
    }
   },
   {
-   "id": "CHA",
-   "name": "Tribune Champagne",
+   "id": "VIT",
+   "name": "Tribune Marcel-Vitoux",
    "pieces": [
     {
      "piece": "north",
-     "from": -60,
+     "from": -57,
      "to": 63
     }
    ],
    "tiers": [
     {
      "name": "Tribune",
-     "rows": 27,
-     "blockPrefix": "C",
+     "rows": 30,
+     "blockPrefix": "V",
      "firstRowHeight": 1.1,
      "vomitory": {
       "fromRow": 12,
@@ -168,7 +170,7 @@
    "pieces": [
     {
      "piece": "west",
-     "from": -38,
+     "from": -39,
      "to": 37
     }
    ],
@@ -211,20 +213,20 @@
    }
   },
   {
-   "id": "SUD",
-   "name": "Tribune Sud",
+   "id": "CHA",
+   "name": "Tribune Champagne (ex-Sud)",
    "pieces": [
     {
      "piece": "east",
-     "from": -30,
-     "to": 27
+     "from": -28,
+     "to": 30
     }
    ],
    "tiers": [
     {
      "name": "Tribune",
-     "rows": 26,
-     "blockPrefix": "U",
+     "rows": 28,
+     "blockPrefix": "C",
      "firstRowHeight": 1.0,
      "vomitory": {
       "fromRow": 11,
