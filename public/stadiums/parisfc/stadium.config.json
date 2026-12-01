@@ -14,13 +14,15 @@
   "#1f4a8a",
   "#ffffff"
  ],
- "notes": "Bol continu à un niveau et angles arrondis, enveloppe et toiture continues en résille ondulée de béton fibré ultra-performant (R. Ricciotti, 2013), avec une bande de panneaux solaires en rive intérieure. Enceinte au gabarit rugby : fronts à ~18 m des lignes de but. Couleur des sièges non confirmée par les sources (anthracite / bleu supposés).",
+ "notes": "Bol continu à un niveau et angles arrondis, gradins raides, toutes places couvertes. Enveloppe et toiture continues en résille de BFUP (R. Ricciotti, 2013) : 3 450 panneaux triangulaires sur 78 fléaux métalliques (jusqu'à 40 m de porte-à-faux), alvéoles de toiture fermées par des pastilles de verre ; la couverture redescend en façade jusqu'au sol. Latérales : Présidentielle-Francis-Borelli (nord, loges, caméras TV, bancs) et Parc des Princes (sud, face au Parc). Virages Paris / Gilardi (attribution est/ouest non confirmée, noms génériques). Couleur des sièges non confirmée par les sources (anthracite supposé).",
  "sources": [
   "Imagerie Esri World Imagery (zoom 18, image redressée et mesurée)",
   "paris.fr — Le stade Jean-Bouin",
   "ArchDaily — panneaux BFUP Ductal",
   "Inventaire Île-de-France — stade Jean-Bouin",
-  "OpenStreetMap way/403524549"
+  "OpenStreetMap way/403524549",
+  "Wikipédia FR/EN — Stade Jean-Bouin (Paris)",
+  "Paris FC — livret d'accueil supporters visiteurs 2025-2026 (capacité commerciale 19 600)"
  ],
  "pitch": {
   "length": 105,
@@ -33,15 +35,15 @@
   "west": 18
  },
  "corners": {
-  "ne": 15,
-  "nw": 15,
-  "se": 15,
-  "sw": 15
+  "ne": 20,
+  "nw": 20,
+  "se": 20,
+  "sw": 20
  },
  "defaults": {
   "tier": {
    "tread": 0.8,
-   "cValue": 0.09,
+   "cValue": 0.12,
    "aisleWidth": 1.1,
    "seatWidth": 0.5,
    "rowLabels": "numbers",
@@ -51,7 +53,7 @@
  "stands": [
   {
    "id": "NOR",
-   "name": "Tribune Nord",
+   "name": "Tribune Présidentielle Francis-Borelli",
    "pieces": [
     {
      "piece": "corner:ne",
@@ -76,47 +78,82 @@
       "rows": 3,
       "width": 2.4,
       "everyBlocks": 2
+     },
+     "boxes": {
+      "height": 3.0
      }
     }
    ],
    "seats": {
     "colors": [
-     "#2e3236",
-     "#1f4a8a"
+     "#34383c",
+     "#4a4f54"
     ],
     "pattern": "mix",
     "weights": [
-     0.94,
-     0.06
+     0.9,
+     0.1
     ]
    },
    "roof": {
     "type": "cantilever",
-    "frontV": -2,
-    "frontH": 15.5,
-    "backV": 30,
-    "backH": 16.5,
-    "thickness": 0.9,
-    "fascia": 1.2,
-    "color": "#e8e4dc",
-    "underside": "#e4e0d8",
+    "frontV": -1.5,
+    "frontH": 20,
+    "backV": 33,
+    "backH": 16,
+    "thickness": 0.8,
+    "fascia": 1.0,
+    "color": "#cfcdc6",
+    "underside": "#bdbbb4",
     "ribs": {
-     "color": "#d6d1c7",
-     "spacing": 6,
-     "depth": 1.4,
-     "width": 0.45,
-     "purlins": 5
-    }
+     "color": "#8f9399",
+     "spacing": 7.2,
+     "depth": 1.8,
+     "width": 0.5,
+     "purlins": 6,
+     "metal": 0.5
+    },
+    "ring": {
+     "semi": [
+      70.5,
+      45
+     ],
+     "front": {
+      "side": [
+       22,
+       21
+      ],
+      "end": 19.5
+     },
+     "back": {
+      "side": [
+       17,
+       16.5
+      ],
+      "end": 15.5
+     },
+     "flat": 12,
+     "crest": 75
+    },
+    "opening": {
+     "semi": [
+      71,
+      46
+     ],
+     "exp": 4
+    },
+    "skirt": true
    },
    "facade": {
     "material": "mesh",
-    "color": "#e8e4dc",
+    "color": "#cfcdc6",
     "height": 16
-   }
+   },
+   "focal": 4
   },
   {
    "id": "SUD",
-   "name": "Tribune Sud",
+   "name": "Tribune Parc des Princes",
    "pieces": [
     {
      "piece": "corner:sw",
@@ -141,50 +178,79 @@
       "rows": 3,
       "width": 2.4,
       "everyBlocks": 2
-     },
-     "boxes": {
-      "height": 3.2
      }
     }
    ],
    "seats": {
     "colors": [
-     "#2e3236",
-     "#1f4a8a"
+     "#34383c",
+     "#4a4f54"
     ],
     "pattern": "mix",
     "weights": [
-     0.94,
-     0.06
+     0.9,
+     0.1
     ]
    },
    "roof": {
     "type": "cantilever",
-    "frontV": -2,
-    "frontH": 15.5,
-    "backV": 30,
-    "backH": 16.5,
-    "thickness": 0.9,
-    "fascia": 1.2,
-    "color": "#e8e4dc",
-    "underside": "#e4e0d8",
+    "frontV": -1.5,
+    "frontH": 20,
+    "backV": 33,
+    "backH": 16,
+    "thickness": 0.8,
+    "fascia": 1.0,
+    "color": "#cfcdc6",
+    "underside": "#bdbbb4",
     "ribs": {
-     "color": "#d6d1c7",
-     "spacing": 6,
-     "depth": 1.4,
-     "width": 0.45,
-     "purlins": 5
-    }
+     "color": "#8f9399",
+     "spacing": 7.2,
+     "depth": 1.8,
+     "width": 0.5,
+     "purlins": 6,
+     "metal": 0.5
+    },
+    "ring": {
+     "semi": [
+      70.5,
+      45
+     ],
+     "front": {
+      "side": [
+       22,
+       21
+      ],
+      "end": 19.5
+     },
+     "back": {
+      "side": [
+       17,
+       16.5
+      ],
+      "end": 15.5
+     },
+     "flat": 12,
+     "crest": 75
+    },
+    "opening": {
+     "semi": [
+      71,
+      46
+     ],
+     "exp": 4
+    },
+    "skirt": true
    },
    "facade": {
     "material": "mesh",
-    "color": "#e8e4dc",
+    "color": "#cfcdc6",
     "height": 16
-   }
+   },
+   "focal": 4
   },
   {
    "id": "OUE",
-   "name": "Tribune Ouest",
+   "name": "Virage Ouest",
    "pieces": [
     {
      "piece": "corner:nw",
@@ -201,7 +267,7 @@
    "tiers": [
     {
      "name": "Tribune",
-     "rows": 20,
+     "rows": 22,
      "blockPrefix": "O",
      "firstRowHeight": 1.5,
      "vomitory": {
@@ -214,42 +280,74 @@
    ],
    "seats": {
     "colors": [
-     "#2e3236",
-     "#1f4a8a"
+     "#34383c",
+     "#4a4f54"
     ],
     "pattern": "mix",
     "weights": [
-     0.94,
-     0.06
+     0.9,
+     0.1
     ]
    },
    "roof": {
     "type": "cantilever",
-    "frontV": -2,
-    "frontH": 15.5,
-    "backV": 30,
-    "backH": 16.5,
-    "thickness": 0.9,
-    "fascia": 1.2,
-    "color": "#e8e4dc",
-    "underside": "#e4e0d8",
+    "frontV": -1.5,
+    "frontH": 20,
+    "backV": 33,
+    "backH": 16,
+    "thickness": 0.8,
+    "fascia": 1.0,
+    "color": "#cfcdc6",
+    "underside": "#bdbbb4",
     "ribs": {
-     "color": "#d6d1c7",
-     "spacing": 6,
-     "depth": 1.4,
-     "width": 0.45,
-     "purlins": 5
-    }
+     "color": "#8f9399",
+     "spacing": 7.2,
+     "depth": 1.8,
+     "width": 0.5,
+     "purlins": 6,
+     "metal": 0.5
+    },
+    "ring": {
+     "semi": [
+      70.5,
+      45
+     ],
+     "front": {
+      "side": [
+       22,
+       21
+      ],
+      "end": 19.5
+     },
+     "back": {
+      "side": [
+       17,
+       16.5
+      ],
+      "end": 15.5
+     },
+     "flat": 12,
+     "crest": 75
+    },
+    "opening": {
+     "semi": [
+      71,
+      46
+     ],
+     "exp": 4
+    },
+    "skirt": true
    },
    "facade": {
     "material": "mesh",
-    "color": "#e8e4dc",
+    "color": "#cfcdc6",
     "height": 16
-   }
+   },
+   "focal": 4
   },
   {
    "id": "EST",
-   "name": "Tribune Est",
+   "name": "Virage Est",
    "pieces": [
     {
      "piece": "corner:se",
@@ -266,7 +364,7 @@
    "tiers": [
     {
      "name": "Tribune",
-     "rows": 20,
+     "rows": 22,
      "blockPrefix": "E",
      "firstRowHeight": 1.5,
      "vomitory": {
@@ -279,50 +377,99 @@
    ],
    "seats": {
     "colors": [
-     "#2e3236",
-     "#1f4a8a"
+     "#34383c",
+     "#4a4f54"
     ],
     "pattern": "mix",
     "weights": [
-     0.94,
-     0.06
+     0.9,
+     0.1
     ]
    },
    "roof": {
     "type": "cantilever",
-    "frontV": -2,
-    "frontH": 15.5,
-    "backV": 30,
-    "backH": 16.5,
-    "thickness": 0.9,
-    "fascia": 1.2,
-    "color": "#e8e4dc",
-    "underside": "#e4e0d8",
+    "frontV": -1.5,
+    "frontH": 20,
+    "backV": 33,
+    "backH": 16,
+    "thickness": 0.8,
+    "fascia": 1.0,
+    "color": "#cfcdc6",
+    "underside": "#bdbbb4",
     "ribs": {
-     "color": "#d6d1c7",
-     "spacing": 6,
-     "depth": 1.4,
-     "width": 0.45,
-     "purlins": 5
-    }
+     "color": "#8f9399",
+     "spacing": 7.2,
+     "depth": 1.8,
+     "width": 0.5,
+     "purlins": 6,
+     "metal": 0.5
+    },
+    "ring": {
+     "semi": [
+      70.5,
+      45
+     ],
+     "front": {
+      "side": [
+       22,
+       21
+      ],
+      "end": 19.5
+     },
+     "back": {
+      "side": [
+       17,
+       16.5
+      ],
+      "end": 15.5
+     },
+     "flat": 12,
+     "crest": 75
+    },
+    "opening": {
+     "semi": [
+      71,
+      46
+     ],
+     "exp": 4
+    },
+    "skirt": true
    },
    "facade": {
     "material": "mesh",
-    "color": "#e8e4dc",
+    "color": "#cfcdc6",
     "height": 16
-   }
+   },
+   "focal": 4
   }
  ],
  "field": {
   "dugouts": {
-   "side": "south",
+   "side": "north",
    "gap": 12,
    "length": 10,
    "distance": 5.0,
    "color": "#1f4a8a"
   },
-  "boardText": "PARIS FC"
+  "boardText": "PARIS FC",
+  "boardTexts": [
+   "PARIS FC",
+   "PARIS FC",
+   "PARIS",
+   "PARIS FC"
+  ],
+  "boardColors": [
+   "#1f4a8a",
+   "#14161a",
+   "#1f4a8a",
+   "#ffffff"
+  ],
+  "mowing": "stripes"
  },
  "screens": [],
- "kit": null
+ "kit": null,
+ "crowd": {
+  "jerseys": 0.6,
+  "flags": 0.04
+ }
 }
