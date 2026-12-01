@@ -12,6 +12,9 @@ import sys
 
 from PIL import Image, ImageStat
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from postfx import postfx  # noqa: E402
+
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 
 
@@ -32,6 +35,7 @@ def publish(sid):
         if ImageStat.Stat(im.convert("L")).mean[0] < 8:
             print(f"  {os.path.basename(png)} ignorée (caméra masquée, image noire)")
             continue
+        im = postfx(im, seed=len(views))
         if im.width > 1600:
             im = im.resize((1600, round(im.height * 1600 / im.width)), Image.LANCZOS)
         im.save(os.path.join(dst, name), quality=86, optimize=True, progressive=True)

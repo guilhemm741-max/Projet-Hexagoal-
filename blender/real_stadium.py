@@ -303,7 +303,7 @@ class Mats:
 
 # --------------------------------------------------------------- textures ---
 
-def pitch_image(layout, ppm=10):
+def pitch_image(layout, ppm=20):
     pt = layout["pitch"]
     L, W = pt["length"], pt["width"]
     rect = layout["outline"]["rect"]
@@ -314,12 +314,27 @@ def pitch_image(layout, ppm=10):
     X, Y = np.meshgrid(xs, zs)
     img = np.zeros((h, w, 4), np.float32)
     img[..., 3] = 1
-    g1, g2, g0 = np.array(hex_rgb("#3a9a22")), np.array(hex_rgb("#2b8019")), np.array(hex_rgb("#25701b"))
+    g1, g2, g0 = np.array(hex_rgb("#2f8a1c")), np.array(hex_rgb("#216a14")), np.array(hex_rgb("#1d5e13"))
     img[..., :3] = g0
-    stripe = (np.floor(X / (L / 20)).astype(int) % 2) == 0
+    # bandes de tonte : bords légèrement adoucis (le rouleau ne trace pas une arête nette)
+    band = L / 20
+    ph = (X / band) % 2.0
+    soft = np.clip(np.minimum(np.abs(ph - 1.0), np.minimum(ph, 2.0 - ph)) * band / 0.25, 0, 1)
+    lightband = (ph < 1.0)
+    k = np.where(lightband, 0.5 + 0.5 * soft, 0.5 - 0.5 * soft)[..., None]
     inside = (X >= -3) & (X <= L + 3) & (Y >= -3) & (Y <= W + 3)
-    img[inside & stripe, :3] = g1
-    img[inside & ~stripe, :3] = g2
+    blend = g2 + (g1 - g2) * k
+    img[inside, :3] = blend[inside]
+    # usure : surfaces de but, rond central et couloirs des arbitres assistants plus clairs/jaunis
+    rng = np.random.default_rng(11)
+    wear = np.zeros_like(X)
+    for gx in (0.0, L):
+        wear += np.exp(-(((X - gx) / 7.0) ** 2 + ((Y - W / 2) / 6.0) ** 2)) * 0.9
+    wear += np.exp(-(((X - L / 2) / 14.0) ** 2 + ((Y - W / 2) / 10.0) ** 2)) * 0.35
+    wear += (np.exp(-((Y - 1.2) / 0.9) ** 2) + np.exp(-((Y - W + 1.2) / 0.9) ** 2)) * ((X > 0) & (X < L)) * 0.35
+    yellow = np.array(hex_rgb("#6f7a3a"))
+    wn = np.clip(wear * (0.6 + 0.4 * rng.random(X.shape)), 0, 1)[..., None] * 0.35
+    img[..., :3] = img[..., :3] * (1 - wn) + yellow * wn
     lw = 0.06
     line = np.zeros_like(X, dtype=bool)
 
@@ -352,7 +367,7 @@ def pitch_image(layout, ppm=10):
         img[ring & inside & ((np.abs(Y - cy) > W / 2 + 3) | (np.abs(X - cx) > L / 2 + 3)), :3] = np.array(hex_rgb("#b9473a"))
         lanes = ring & (np.abs(((d - 36.5) % 1.22) - 0.0) < 0.05)
         img[lanes, :3] = 0.92
-    img[line, :3] = 0.96
+    img[line, :3] = 0.93
     img = img[::-1]
     im = bpy.data.images.new(f"Pelouse_{layout['id']}", w, h, alpha=False)
     im.pixels.foreach_set(img.ravel())
@@ -382,13 +397,13 @@ def grass_material(img, render):
     n1.inputs["Scale"].default_value = 0.08
     n1.inputs["Detail"].default_value = 6
     n2 = nt.nodes.new("ShaderNodeTexNoise")
-    n2.inputs["Scale"].default_value = 60
-    n2.inputs["Detail"].default_value = 4
+    n2.inputs["Scale"].default_value = 140
+    n2.inputs["Detail"].default_value = 8
     for n in (n1, n2):
         nt.links.new(tc.outputs["Object"], n.inputs["Vector"])
     ramp = nt.nodes.new("ShaderNodeValToRGB")
-    ramp.color_ramp.elements[0].color = (0.62, 0.7, 0.45, 1)
-    ramp.color_ramp.elements[1].color = (0.95, 1.0, 0.85, 1)
+    ramp.color_ramp.elements[0].color = (0.80, 0.86, 0.70, 1)
+    ramp.color_ramp.elements[1].color = (1.0, 1.0, 0.95, 1)
     nt.links.new(n1.outputs["Fac"], ramp.inputs["Fac"])
     mix = nt.nodes.new("ShaderNodeMix")
     mix.data_type = "RGBA"
@@ -399,37 +414,47 @@ def grass_material(img, render):
     mix2 = nt.nodes.new("ShaderNodeMix")
     mix2.data_type = "RGBA"
     mix2.blend_type = "OVERLAY"
-    mix2.inputs["Factor"].default_value = 0.18
+    mix2.inputs["Factor"].default_value = 0.22
     nt.links.new(mix.outputs[2], mix2.inputs[6])
     nt.links.new(n2.outputs["Color"], mix2.inputs[7])
     nt.links.new(mix2.outputs[2], b.inputs["Base Color"])
     bump = nt.nodes.new("ShaderNodeBump")
-    bump.inputs["Strength"].default_value = 0.25
-    bump.inputs["Distance"].default_value = 0.02
+    bump.inputs["Strength"].default_value = 0.35
+    bump.inputs["Distance"].default_value = 0.01
     nt.links.new(n2.outputs["Fac"], bump.inputs["Height"])
     nt.links.new(bump.outputs["Normal"], b.inputs["Normal"])
     # Sheen léger : herbe vue en incidence rasante
     if "Specular IOR Level" in b.inputs:
-        b.inputs["Specular IOR Level"].default_value = 0.25
+        b.inputs["Specular IOR Level"].default_value = 0.2
+    if "Sheen Weight" in b.inputs:
+        b.inputs["Sheen Weight"].default_value = 0.15
+        b.inputs["Sheen Tint"].default_value = (0.55, 0.85, 0.45, 1)
+        b.inputs["Sheen Roughness"].default_value = 0.4
     return m
 
 
-def text_texture(text, colors, w=2048, h=96, name="LED"):
-    """Bandeau LED : texte en blocs alternés (couleurs du club)."""
+def text_texture(text, colors, w=4096, h=96, name="LED"):
+    """Bandeau LED : texte en blocs alternés (couleurs du club), chaque mot entier dans son panneau."""
     from PIL import Image, ImageDraw, ImageFont
     img = Image.new("RGB", (w, h), colors[0])
     d = ImageDraw.Draw(img)
+    seg = w // 4
+    fp = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
     try:
-        font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", int(h * 0.55))
+        size = int(h * 0.55)
+        font = ImageFont.truetype(fp, size)
+        while d.textlength(text, font=font) > seg * 0.86 and size > 8:
+            size -= 2
+            font = ImageFont.truetype(fp, size)
     except OSError:
         font = ImageFont.load_default()
-    seg = w // 4
     for i in range(4):
         bg = colors[i % len(colors)]
         d.rectangle([i * seg, 0, (i + 1) * seg, h], fill=bg)
         fg = "#ffffff" if sum(hex_rgb(bg)) < 1.8 else "#111111"
         tw = d.textlength(text, font=font)
-        d.text((i * seg + (seg - tw) / 2, h * 0.2), text, fill=fg, font=font)
+        bb = d.textbbox((0, 0), text, font=font)
+        d.text((i * seg + (seg - tw) / 2, (h - (bb[3] + bb[1])) / 2), text, fill=fg, font=font)
     path = os.path.join(tempfile.gettempdir(), f"{name}.png")
     img.save(path)
     im = bpy.data.images.load(path)
@@ -555,6 +580,22 @@ def build_stand(t, M, col, root):
         if roof.get("underside"):
             ucol = M.color("Sous_toiture", roof["underside"], 0.6, 0.3)
             rb.sweep(pieces, [(fv + 0.8, fh - th - 0.02), (bv, bh - th - 0.02), (bv, bh - th - 0.05), (fv + 0.8, fh - th - 0.05)], ucol, hfun)
+        if not und and bv - fv > 6 and not roof.get("translucent"):
+            # Charpente visible sous la couverture : fermes (poutres-consoles) et pannes
+            rib_m = M.color("Charpente", roof.get("structure", "#b9bec4"), 0.55, 0.4)
+            sl = (bh - fh) / ((bv - fv) or 1)
+            hu = lambda v: fh - th + (v - fv) * sl
+            for p in pieces:
+                Lp = piece_len(p, fv) or 1
+                n = max(1, round(Lp / 7.5))
+                for i in range(n + 1):
+                    tt = min(1.0, max(0.0, i / n))
+                    t0, t1 = max(0.0, tt - 0.2 / Lp), min(1.0, tt + 0.2 / Lp)
+                    rb.prism_local(p, t0, t1, [(fv + 0.8, hu(fv + 0.8)), (bv, hu(bv)), (bv, hu(bv) - 1.6),
+                                               (fv + 0.8, hu(fv + 0.8) - 0.45)], rib_m)
+                for k in range(1, 5):
+                    v = fv + 0.8 + (bv - fv - 0.8) * k / 5
+                    rb.box_local(p, 0, 1, v - 0.12, v + 0.12, hu(v) - 0.35, hu(v), rib_m)
         rb.build(f"Toit_{t['id']}", tc, trib, {**props, "kind": "roof"})
         cb = MB()
         for c in roof["columns"]:
@@ -726,6 +767,8 @@ def build_field(layout, M, col, root, render):
     dg = fld.get("dugouts")
     if dg:
         db = MB()
+        plexi = mat_basic("Plexi", "#8fa4b0", 0.02, 0.0, alpha=0.12)
+        frame = mat_basic("Cadre_alu", "#2b2f34", 0.35, 0.8)
         zs = side_z[dg.get("side", "south")]
         sgn = 1 if zs > 0 else -1
         z = W / 2 * sgn + sgn * dg.get("distance", 4.0)
@@ -733,9 +776,16 @@ def build_field(layout, M, col, root, render):
             cx = sx * dg.get("gap", 10) / 2 + sx * dg.get("length", 10) / 2
             db.box(wb(cx, 0.03, z + sgn * 0.7), (dg.get("length", 10), 1.6, 0.06), M.dugout)
             db.box(wb(cx, 0.55, z + sgn * 1.1), (dg.get("length", 10), 0.55, 0.5), M.color("Sieges_banc", dg.get("color", "#1c3f94"), 0.5))
-            db.box(wb(cx, 1.45, z + sgn * 0.7), (dg.get("length", 10), 1.8, 0.05), M.glass)
-            db.box(wb(cx, 0.75, z + sgn * 1.55), (dg.get("length", 10), 0.05, 1.4), M.glass)
-        db.box(wb(0, 0.6, W / 2 * sgn + sgn * 2.5), (2.0, 1.0, 1.2), M.dugout)  # table du 4e arbitre
+            ln_ = dg.get("length", 10)
+            db.box(wb(cx, 1.45, z + sgn * 0.7), (ln_, 1.8, 0.03), plexi)
+            db.box(wb(cx, 0.75, z + sgn * 1.55), (ln_, 0.03, 1.4), plexi)
+            # cadre aluminium sombre : rive avant, angles et montants
+            db.box(wb(cx, 1.45, z - sgn * 0.2), (ln_, 0.06, 0.08), frame)
+            for ex in (-1, 1):
+                db.box(wb(cx + ex * ln_ / 2, 1.45, z + sgn * 0.7), (0.06, 1.8, 0.06), frame)
+                db.box(wb(cx + ex * ln_ / 2, 0.75, z + sgn * 1.55), (0.06, 0.06, 1.45), frame)
+                db.box(wb(cx + ex * ln_ / 2, 0.75, z + sgn * 0.3), (0.05, 0.05, 1.45), frame)
+        db.box(wb(0, 0.42, W / 2 * sgn + sgn * 3.0), (1.4, 0.6, 0.84), M.color("Table_4e", "#15181c", 0.4))  # table du 4e arbitre
         db.build("Bancs_de_touche", col, root, {"kind": "dugout"})
     tn = fld.get("tunnel")
     if tn:
@@ -769,9 +819,9 @@ def build_field(layout, M, col, root, render):
             ln = d.length
             n = Vector((-d.y, d.x, 0)).normalized()
             vs = [lb.bm.verts.new(a), lb.bm.verts.new(b), lb.bm.verts.new(b + UP * 0.9), lb.bm.verts.new(a + UP * 0.9)]
-            lb.face(vs, lm, [(0, 0), (ln / 24, 0), (ln / 24, 1), (0, 1)])
+            lb.face(vs, lm, [(0, 0), (ln / 38.4, 0), (ln / 38.4, 1), (0, 1)])
             back = [lb.bm.verts.new(v.co + n * 0.15) for v in vs]
-            lb.face(list(reversed(back)), lm, [(ln / 24, 1), (0, 1), (0, 0), (ln / 24, 0)])  # écran double face, texte lisible
+            lb.face(list(reversed(back)), lm, [(ln / 38.4, 1), (0, 1), (0, 0), (ln / 38.4, 0)])  # écran double face, texte lisible
             lb.face([vs[3], vs[2], back[2], back[3]], M.black)
 
         # chaque panneau est orienté face à la tribune opposée (texte lisible depuis les tribunes en face)
@@ -1145,7 +1195,7 @@ def render(out, samples=96, res=(1600, 900)):
     cy.device = "CPU"
     cy.samples = samples
     cy.use_adaptive_sampling = True
-    cy.adaptive_threshold = 0.02
+    cy.adaptive_threshold = 0.012
     cy.use_denoising = True
     try:
         cy.denoiser = "OPENIMAGEDENOISE"
@@ -1162,7 +1212,7 @@ def render(out, samples=96, res=(1600, 900)):
     try:
         scn.view_settings.view_transform = "AgX"
         looks = [i.identifier for i in scn.view_settings.bl_rna.properties["look"].enum_items]
-        scn.view_settings.look = next((x for x in ("AgX - Punchy", "AgX - Medium High Contrast") if x in looks), "None")
+        scn.view_settings.look = next((x for x in ("AgX - Medium High Contrast", "AgX - Punchy") if x in looks), "None")
     except TypeError:
         try:
             scn.view_settings.look = "Medium High Contrast"

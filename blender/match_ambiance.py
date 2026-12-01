@@ -267,14 +267,42 @@ def setup_night(layout, M, col, strength=1.0):
     nt.links.new(tc.outputs["Generated"], sep.inputs[0])
     nt.links.new(sep.outputs["Z"], ramp.inputs["Fac"])
     ramp.color_ramp.elements[0].position = 0.5
-    ramp.color_ramp.elements[0].color = (0.006, 0.007, 0.012, 1)
-    ramp.color_ramp.elements[1].position = 0.62
-    ramp.color_ramp.elements[1].color = (0.0008, 0.001, 0.002, 1)
+    ramp.color_ramp.elements[0].color = (0.016, 0.014, 0.016, 1)
+    ramp.color_ramp.elements[1].position = 0.75
+    ramp.color_ramp.elements[1].color = (0.0012, 0.0016, 0.004, 1)
     nt.links.new(ramp.outputs["Color"], bg.inputs["Color"])
     bg.inputs["Strength"].default_value = 1.0
     del grad
+    haze = float(os.environ.get("HAZE", "0"))
+    if haze > 0:
+        # brume légère dans le bol : les faisceaux des projecteurs et le halo au-dessus du toit deviennent visibles
+        rect = layout["outline"]["rect"]
+        span = max(rect["xE"] - rect["xW"], rect["zS"] - rect["zN"]) + 160
+        me = bpy.data.meshes.new("Brume")
+        import bmesh as _bm
+        b = _bm.new()
+        _bm.ops.create_cube(b, size=1.0)
+        b.to_mesh(me)
+        b.free()
+        ob = bpy.data.objects.new("Brume", me)
+        ob.scale = (span, span, 90)
+        ob.location = (0, 0, 44.9)
+        vm = bpy.data.materials.new("Brume")
+        vm.use_nodes = True
+        vnt = vm.node_tree
+        vnt.nodes.remove(vnt.nodes["Principled BSDF"])
+        pv = vnt.nodes.new("ShaderNodeVolumePrincipled")
+        pv.inputs["Density"].default_value = haze
+        pv.inputs["Anisotropy"].default_value = 0.55
+        pv.inputs["Color"].default_value = (0.85, 0.87, 0.9, 1)
+        vnt.links.new(pv.outputs[0], vnt.nodes["Material Output"].inputs["Volume"])
+        me.materials.append(vm)
+        col.objects.link(ob)
+        scn.cycles.volume_step_rate = 4.0
+        scn.cycles.volume_bounces = 0
     lights = 0
-    strip = rs.mat_basic("Rampe_LED", "#ffffff", 0.2, emit="#fff6e8", emit_s=8.0)
+    strip = rs.mat_basic("Rampe_LED", "#ffffff", 0.2, emit="#fff4e2", emit_s=60.0)
+    housing = rs.mat_basic("Projecteur_corps", "#2a2d31", 0.5, metal=0.6)
     for t in layout["tribunes"]:
         roof = t.get("roof")
         if not roof:
@@ -283,9 +311,15 @@ def setup_night(layout, M, col, strength=1.0):
         for p in t["pieces"]:
             Lp = rs.piece_len(p, roof["frontV"]) or 1
             n = max(1, int(Lp / 6))
-            # bande lumineuse continue sous la rive du toit
-            mb.box_local(p, 0, 1, roof["frontV"] + 0.3, roof["frontV"] + 0.9, roof["frontH"] - roof["fascia"] - 0.15,
-                         roof["frontH"] - roof["fascia"], strip)
+            # rampe de projecteurs sous la rive : poutre support sombre + têtes LED individuelles éblouissantes
+            hb = roof["frontH"] - roof["fascia"]
+            mb.box_local(p, 0, 1, roof["frontV"] + 0.3, roof["frontV"] + 1.1, hb - 0.25, hb, housing)
+            nl = max(2, int(Lp / 1.3))
+            for i in range(nl):
+                tt = (i + 0.5) / nl
+                dt = 0.32 / Lp
+                mb.box_local(p, tt - dt, tt + dt, roof["frontV"] + 0.35, roof["frontV"] + 1.0, hb - 0.75, hb - 0.25, housing)
+                mb.box_local(p, tt - dt * 0.8, tt + dt * 0.8, roof["frontV"] + 0.42, roof["frontV"] + 0.93, hb - 0.8, hb - 0.74, strip)
             for i in range(n):
                 tt = (i + 0.5) / n
                 (x, z), nrm = rs.piece_at(p, tt, roof["frontV"] + 0.6)

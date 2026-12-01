@@ -4,7 +4,7 @@
 #   PY=... CROWD_LIB=build/crowd_library.blend scripts/render_views.sh psg lens ...
 set -u
 PY=${PY:-blender-python}
-SAMPLES=${SAMPLES:-40}
+SAMPLES=${SAMPLES:-48}
 RES=${RES:-1600x900}
 for id in "$@"; do
   mkdir -p "renders/$id"
