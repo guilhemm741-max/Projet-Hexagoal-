@@ -9,7 +9,7 @@ import { buildEndcard } from './endcard.js';
 // Version longue (46,5 s) : index.html?film=A&long=1 — musique prise au début du morceau, 39 temps d'images de matchs.
 const LONG = new URLSearchParams(location.search).has('long');
 const EXT = LONG ? 11 : 0;                 // secondes de film ajoutées à la séquence d'images réelles
-export const DURATION = LONG ? 46.52 : 30;    // durée réelle
+export const DURATION = LONG ? 45.6 : 30;    // durée réelle
 const SEQ = LONG ? 'sequence_A_longue' : 'sequence_A', SEQ_N = LONG ? Math.round(36 * 60 / 137 * 25) : 175;
 const SEQ_RATE = LONG ? 25 * 120 / 137 : 25;   // version longue : séquence montée à vitesse réelle (une image de film = une image source)
 export const MUSIC_BPM = 137; // tempo de la musique retenue ; 120 = aucun recalage
@@ -122,17 +122,17 @@ export async function build(stage) {
       float tw=.55+.45*sin(uTime*(.8+vPar.z)+vPar.z*30.); gl_FragColor=vec4(vCol*a*.05*tw*uGain,1.); }`); s3.add(bokeh);
   const B_ = (beat) => 11 + beat * 0.5;   // un temps = 0,5 s de film
   // Tous les plans durent 2 ou 4 temps : chaque coupe tombe sur un temps fort, chaque texte sur un début de mesure.
-  const SHOTS = LONG ? [
-    { t: B_(0), word: '54 STADES.' }, { t: B_(4), word: 'CHAQUE DERBY.' }, { t: B_(6) }, { t: B_(8) }, { t: B_(10) },
-    { t: B_(12), word: 'CHAQUE MONTÉE.' }, { t: B_(14) }, { t: B_(16) }, { t: B_(18) },
-    { t: B_(20), word: 'CHAQUE ARRÊT.' }, { t: B_(22) },
-    { t: B_(24), word: 'CHAQUE BUT.' }, { t: B_(28) }, { t: B_(30) }, { t: B_(32) }, { t: B_(34) },
+  const SHOTS = LONG ? [   // un titre toutes les deux mesures (8 temps), les quatre derniers temps sans texte
+    { t: B_(0), word: '54 STADES' }, { t: B_(4) }, { t: B_(6) },
+    { t: B_(8), word: 'CHAQUE DERBY' }, { t: B_(10) }, { t: B_(12) }, { t: B_(14) },
+    { t: B_(16), word: 'CHAQUE MONTÉE' }, { t: B_(18) }, { t: B_(20) }, { t: B_(22) },
+    { t: B_(24), word: 'CHAQUE BUT' }, { t: B_(28) }, { t: B_(30) }, { t: B_(32) }, { t: B_(34) },
   ].map((s, i) => ({ word: null, z: i % 2 ? [1.06, 1.0] : [1.0, 1.06], ...s })) : [
-    { t: 11, word: '54 STADES.', z: [1.0, 1.06] },
-    { t: 12.5, word: 'CHAQUE DERBY.', z: [1.06, 1.0] },
+    { t: 11, word: '54 STADES', z: [1.0, 1.06] },
+    { t: 12.5, word: 'CHAQUE DERBY', z: [1.06, 1.0] },
     { t: 13.5, word: null, z: [1.0, 1.05] },
-    { t: 14.5, word: 'CHAQUE MONTÉE.', z: [1.05, 1.0] },
-    { t: 15.5, word: 'CHAQUE BUT.', z: [1.0, 1.05] },
+    { t: 14.5, word: 'CHAQUE MONTÉE', z: [1.05, 1.0] },
+    { t: 15.5, word: 'CHAQUE BUT', z: [1.0, 1.05] },
     { t: 16.25, word: null, z: [1.05, 1.0] },
     { t: 17, word: null, z: [1.0, 1.04] },
     { t: 17.5, word: null, z: [1.04, 1.0] },
@@ -243,7 +243,7 @@ export async function build(stage) {
       });
       if (t >= CUE.all - 0.05) {
         const e = io(t, CUE.all - 0.04, 10.75, 0.45, 0.3);
-        txt(ctx, '54 CLUBS.', X, 868, { size: 104, weight: 800, stretch: 125, track: -1, ...e });
+        txt(ctx, '54 CLUBS', X, 868, { size: 104, weight: 800, stretch: 125, track: -1, ...e });
         txt(ctx, 'LIGUE 1  ·  LIGUE 2  ·  LIGUE 3', X + 6, 926, { size: 24, weight: 600, stretch: 112, track: 7, color: '#b9c6de', reveal: seg(t, CUE.all + 0.1, CUE.all + 0.6), out: e.out });
       }
     } else if (foot) {
@@ -252,7 +252,7 @@ export async function build(stage) {
       // le mot tient jusqu'au prochain mot
       let wi = i; while (wi > 0 && !SHOTS[wi].word) wi--;
       const ws = SHOTS[wi]; let wEnd = CUE.asm + EXT - 0.15; for (let j = wi + 1; j < SHOTS.length; j++) if (SHOTS[j].word) { wEnd = SHOTS[j].t; break; }
-      wEnd = Math.min(wEnd, ws.t + (LONG ? 3.0 : wi === 4 ? 1.5 : 9));
+      wEnd = LONG ? ws.t + 3.25 : Math.min(wEnd, ws.t + (wi === 4 ? 1.5 : 9));   // version longue : même durée d'affichage pour chaque titre
       if (t < wEnd) {   // titre discret, fixe, en pied d'image : simple fondu à l'entrée et à la sortie, aucun mouvement
         const a = smooth(seg(t, ws.t + 0.03, ws.t + 0.38)) * (1 - smooth(seg(t, wEnd - 0.3, wEnd - 0.02)));
         ctx.save(); ctx.shadowColor = 'rgba(0,0,0,0.6)'; ctx.shadowBlur = 22; ctx.shadowOffsetY = 2;
@@ -261,7 +261,7 @@ export async function build(stage) {
       }
     } else if (t >= CUE.asm && t < CUE.impact) {
       const e = io(t, 19.0, 22.25, 0.6, 0.25);
-      txt(ctx, 'TOUT LE FOOTBALL FRANÇAIS.', W / 2, 1000, { size: 40, weight: 800, stretch: 125, track: 9, align: 'center', ...e });
+      txt(ctx, 'TOUT LE FOOTBALL FRANÇAIS', W / 2, 1000, { size: 40, weight: 800, stretch: 125, track: 9, align: 'center', ...e });
     } else if (t >= CUE.impact) end.text(t - CUE.impact, ctx);
   }
   const blur = (t0) => { const t = t0 >= CUE.asm + EXT ? t0 - EXT : t0 >= CUE.plates[0] ? 12 : t0; return t > 10.2 && t < 11 ? 8 : t >= 18 && t < 22.1 ? 10 : t >= 22.5 && t < 23.5 ? 6 : 1; };
@@ -271,7 +271,7 @@ export async function build(stage) {
   const warp30 = (t) => (t <= T1 ? t * K : IMP + (t - T1) * (FILM_END - IMP) / (DURATION - T1));
   // Version longue : le morceau part du début (« Like an empty fire », premier temps à 0,183 s). Montée lente : rampe de
   // projecteurs sur 12 temps, carte sur 26 temps ; puis raccord sur le drop (16,825 s) et tout le reste au tempo.
-  const P = 60 / MUSIC_BPM, R0 = 0.183, WP = [[0, 0], [R0, 0], [R0 + 12 * P, 3], [R0 + 38 * P, 11], [R0 + 74 * P, CUE.asm + EXT], [R0 + 86 * P, IMP], [DURATION, FILM_END]];   // drop au 38e temps, 36 temps de matchs, assemblage sur 12 temps, logo au 86e
+  const P = 60 / MUSIC_BPM, R0 = 0.183, WP = [[0, 0], [R0, 0], [R0 + 12 * P, 3], [R0 + 36 * P, 11], [R0 + 72 * P, CUE.asm + EXT], [R0 + 84 * P, IMP], [DURATION, FILM_END]];   // drop au 36e temps (juste après « and I say »), 36 temps de matchs, assemblage sur 12 temps, logo au 84e
   const warpLong = (t) => { let i = 0; while (i < WP.length - 2 && t >= WP[i + 1][0]) i++; const a = WP[i], b = WP[i + 1]; return a[1] + (t - a[0]) * (b[1] - a[1]) / (b[0] - a[0]); };
   const warp = LONG ? warpLong : warp30;
   return { update, text, blur, prepare, warp, duration: DURATION };

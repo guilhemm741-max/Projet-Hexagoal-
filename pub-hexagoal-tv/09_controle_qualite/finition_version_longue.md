@@ -1,6 +1,6 @@
 # Film A, version longue (46,5 s) — passe de finition
 
-Fichier : `08_exports/HEXAGOAL_TV_A_L-Hexagone-s-allume_46s_VERSION-LONGUE_WEB.mp4` · 1920 × 1080 · 25 i/s · H.264 High, 14,6 Mb/s · AAC 320 kb/s · -16 LUFS.
+Fichier : `08_exports/HEXAGOAL_TV_A_L-Hexagone-s-allume_45s_VERSION-LONGUE_WEB.mp4` (45,6 s depuis le dernier recalage : drop à 15,95 s, quatre titres toutes les deux mesures, sans point final ni filet) · 1920 × 1080 · 25 i/s · H.264 High, 14,6 Mb/s · AAC 320 kb/s · -16 LUFS.
 Mesures : `mesures_version_longue.txt`. Planche du film (1,5 image/s) : `planche_film_A_version_longue.jpg`.
 
 ## Ce qui a été fait

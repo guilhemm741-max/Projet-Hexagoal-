@@ -25,18 +25,18 @@ while read ss beats; do
   ffmpeg -nostdin -v error -y -ss $ss -i "$SRC" -vf "fps=25,scale=1920:1080:flags=lanczos,tpad=stop_mode=clone:stop_duration=1" -frames:v $frames -q:v 2 $T/$(printf %02d $n)_%03d.jpg
 done <<'EDL'
 18.10 4
-9.12 2
 10.08 2
 11.06 2
+9.12 2
 15.10 2
+14.04 2
+5.04 2
 16.02 2
 6.10 2
 17.04 2
-5.04 2
-13.04 2
-14.04 2
-0.96 4
 12.10 2
+0.96 4
+13.04 2
 7.56 2
 3.10 2
 4.06 2

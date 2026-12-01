@@ -75,24 +75,23 @@ def film_A():
 def film_A_long():
     """Film A, version longue (46,5 s). Le morceau part du début (« Like an empty fire »), puis raccord direct sur le drop.
     Temps réel des repères : premier temps 0,183 s ; drop = 38 temps plus tard (16,825 s) ; logo 48 temps après le drop."""
-    D = 46.52; mu, fx, vo = Bus(D), Bus(D), Bus(D)
-    P = 60 / 137; R0 = 0.183; TD = R0 + 38 * P; DROP = 71.132; beat = lambda b: TD + b * P      # temps réel du b-ième temps après le drop
+    D = 45.6; mu, fx, vo = Bus(D), Bus(D), Bus(D)
+    P = 60 / 137; R0 = 0.183; TD = R0 + 36 * P; DROP = 71.132; beat = lambda b: TD + b * P      # temps réel du b-ième temps après le drop
     def seg(a, d):
         raw = subprocess.run(['ffmpeg', '-v', 'error', '-ss', f'{a:.4f}', '-t', f'{d:.4f}', '-i', os.path.join(G, '../musique/storm_ii.wav'), '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True).stdout
         return np.frombuffer(raw, np.float32).reshape(-1, 2).astype(np.float64)
-    # Raccord intro → drop : on reprend les deux derniers temps de la montée d'origine du morceau, en fondu enchaîné
-    # à puissance constante (0,4 s), pour que le drop arrive avec son propre élan ; un souffle montant lie le tout.
-    XF = 0.4; TJ = TD - 2 * P
-    A = seg(0, TJ + XF / 2); B = seg(DROP - 2 * P - XF / 2, D - TJ + XF / 2 + 0.2); pk = max(np.abs(A).max(), np.abs(B).max()); A /= pk; B /= pk
-    f = n_(XF); w = np.linspace(0, 1, f); A[-f:] *= np.cos(w * np.pi / 2)[:, None]; B[:f] *= np.sin(w * np.pi / 2)[:, None]; A[: n_(0.02)] *= np.linspace(0, 1, n_(0.02))[:, None]
-    tb = np.arange(len(B)) / SR + TJ - XF / 2; B *= np.interp(tb, [0, beat(65) + 0.1, D], [1, 1, 0])[:, None] ** 1.5   # fin sur la respiration du morceau
-    mu.add(A, 0, 0.9); mu.add(B, TJ - XF / 2, 0.9)
-    m = sy.Mix(D); m.add(sy.riser(1.9, 350, 9000, (160, 1300)), TD - 1.95, 0.2, rev=0.4); m.add(sy.crash(1.5)[::-1].copy(), TD - 1.5, 0.16, rev=0.3); fx.add(m.render(), 0, 0.6)
+    # Raccord intro → drop : l'intro va jusqu'au bout de sa phrase (« …and on, and I say », 15,66 s) et le drop tombe
+    # sur le temps suivant (15,95 s), comme une réponse. Rien n'est ajouté par-dessus : ni souffle, ni fondu long.
+    A = seg(0, TD - 0.05); B = seg(DROP - 0.33, D - TD + 0.33 + 0.2); pk = max(np.abs(A).max(), np.abs(B).max()); A /= pk; B /= pk
+    f = n_(0.18); A[-f:] *= np.cos(np.linspace(0, 1, f) * np.pi / 2)[:, None]; A[: n_(0.02)] *= np.linspace(0, 1, n_(0.02))[:, None]
+    f = n_(0.1); B[:f] *= np.sin(np.linspace(0, 1, f) * np.pi / 2)[:, None]                      # l'appel de basse du morceau passe sous la fin de « say »
+    tb = np.arange(len(B)) / SR + TD - 0.33; B *= np.interp(tb, [0, beat(65) + 0.1, D], [1, 1, 0])[:, None] ** 1.5   # fin sur la respiration du morceau
+    mu.add(A, 0, 0.9); mu.add(B, TD - 0.33, 0.9)
     # supporters : présents dès que la carte s'allume, pleins sur les matchs, clameurs sur le drop et sur les buts
     ch = load('supporters_chants'); ch /= np.abs(ch).max(); ro = load('supporters_roar'); ro /= np.abs(ro).max()
     t0, t1 = R0 + 12 * P, beat(47.5); L = t1 - t0; c = np.concatenate([cut(ch, 0.5, 21.0, 0.3), cut(ch, 1.0, 21.0, 0.3)])[: n_(L)]
     e = np.interp(np.arange(len(c)) / SR + t0, [t0, TD - 1.5, TD, beat(36), t1], [0.0, 0.3, 1.0, 1.0, 0.0]); fx.add(c * e[:, None], t0, 0.62)
-    for b, g in ((0, 0.6), (12, 0.45), (24, 0.55), (36, 0.6)): fx.add(cut(ro, 0, 6.5, 0.1), beat(b) - 0.05, g)
+    for b, g in ((0, 0.6), (16, 0.45), (24, 0.55), (34, 0.5)): fx.add(cut(ro, 0, 6.5, 0.1), beat(b) - 0.05, g)
     return finish(mu, fx, vo, D, duck=0.0)
 
 def film_B():
