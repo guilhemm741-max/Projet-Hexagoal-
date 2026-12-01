@@ -95,30 +95,13 @@ def film_A_long():
     return finish(mu, fx, vo, D, duck=0.0)
 
 def film_B():
-    D = 30.0; mu, fx, vo = Bus(D), Bus(D), Bus(D)
-    g = load('B_groove'); g /= np.abs(g).max(); s = load('A_storm'); s /= np.abs(s).max()
-    mu.add(cut(g, 0, 16.0), 0.0, 0.8); mu.add(cut(g, 12.0, 15.0), 16.0, 0.8)   # l'entrée du rythme tombe à 3,0 s (apparition du téléphone)
-    # 19–22 : le rythme se referme (filtre) puis se rouvre, avant l'impact
-    b = cut(g, 8.0, 11.0); t = np.arange(len(b)) / SR / 3.0
-    lo = np.stack([lp(b[:, c], 350, 2) for c in (0, 1)], 1); mid = np.stack([lp(b[:, c], 1500, 2) for c in (0, 1)], 1)
-    w1 = np.clip(1 - t * 2.2, 0, 1)[:, None]; w3 = np.clip(t * 2.2 - 1.0, 0, 1)[:, None]; w2 = 1 - w1 - w3
-    mu.add((lo * w1 + mid * w2 + b * w3) * (0.55 + 0.45 * t)[:, None], 19.0, 0.8)
-    mu.add(cut(s, 25.5, 30.0), 22.18, 0.8)                                       # même coup final que le film A
-    m = sy.Mix(D)
-    m.add(lp(sy.pink(3.2), 220) * adsr(3.2, 1.0, 0.5), 0, 0.4)
-    for i, (t0, note) in enumerate([(0.5, 67), (1.0, 72), (1.5, 75)]):
-        m.add(sy.clack(), t0, 0.4, pan=(-0.6, 0.5, -0.2)[i], rev=0.5); m.add(sy.bell(mf(note), 2.2), t0, 0.4, pan=(-0.6, 0.5, -0.2)[i], rev=0.7)
-    m.add(sy.riser(0.9, 300, 9000, (200, 1800)), 2.1, 0.5, rev=0.3); m.add(sy.whoosh(0.8, 300, 5000), 2.2, 0.4)
-    m.add(sy.boom(), 3.0, 0.7, rev=0.25); m.add(sy.crash(), 3.0, 0.25, rev=0.5)
-    for t0 in (7.0, 11.0, 15.0):
-        m.add(sy.whoosh(0.5, 400, 7000), t0 - 0.32, 0.4); m.add(sy.sweep(90, 36, 0.8, 4) * np.exp(-tt(0.8) * 5), t0, 0.55, rev=0.2); m.add(sy.crash(1.2), t0, 0.12, rev=0.5)
-    for i in range(3): m.add(sy.tick(), 15.9 + i * 0.13, 0.3, pan=(-0.4, 0, 0.4)[i], rev=0.4)
-    m.add(sy.whoosh(0.6, 300, 6000), 18.65, 0.45); m.add(sy.boom(2.2), 19.0, 0.6, rev=0.3)
-    m.add(sy.riser(2.4, 250, 12000, (110, 1760)), 20.04, 0.6, rev=0.25)
-    fx.add(m.render(), 0, 0.55); signature(fx)
-    for name, t0, mx, gn in [('vo_b1b', 1.6, 1.5, 0.5), ('vo_b2', 3.7, 1.6, 0.5), ('vo_b3', 7.5, 1.8, 0.5), ('vo_b4', 11.5, 2.6, 0.5), ('vo_b5', 15.55, 2.6, 0.5), ('vo_b6', 19.5, 2.7, 0.5), ('vo_tag', 24.4, 4.6, 0.5)]:
-        vo.add(voice(name, 'signature', mx), t0, gn)
-    return finish(mu, fx, vo, D)
+    """Film B « Verre liquide » : le son fourni par le client (TikTok, « GONE, GONE / THANK YOU »), pris depuis le début,
+    sans rien ajouter. Un seul tempo : 152,66 BPM, premier temps à 0,05 s ; le film dure 88 temps."""
+    D = round((0.05 + 88 * 60 / 152.66) * 25) / 25; mu, fx, vo = Bus(D), Bus(D), Bus(D)
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-t', f'{D + 0.2:.3f}', '-i', os.path.join(G, '../musique/film_B_son_tiktok.wav'), '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True).stdout
+    m = np.frombuffer(raw, np.float32).reshape(-1, 2).astype(np.float64)[: n_(D)]; m /= np.abs(m).max()
+    g = np.interp(np.arange(len(m)) / SR, [0, 0.03, D - 1.6, D], [0, 1, 1, 0]) ** 1.5; mu.add(m * g[:, None], 0, 0.9)
+    return finish(mu, fx, vo, D, duck=0.0)
 
 if __name__ == '__main__':
     import soundfile as sf

@@ -12,6 +12,8 @@
 | Inter (variable) | `fonts/` | github.com/google/fonts | SIL Open Font License 1.1 (`OFL-Inter.txt`) |
 | three.js | `node_modules/three` | npm | MIT |
 | Musique (v2), clameur de stade, voix | `audio_genere/` | Générées avec ElevenLabs (text-to-sound et synthèse vocale `eleven_v3`, voix prédéfinies « Charlie » et « Brian »), compte du client en **offre gratuite** | Usage **non commercial uniquement**, avec mention d'ElevenLabs. Convient au projet fictif ; une diffusion réelle exige une offre payante (ou un comédien et une musique sous licence). Aucune voix réelle n'est imitée. |
+| Son du film B | `musique/film_B_son_tiktok.wav` (non versionné) | Extrait du TikTok indiqué par le client (@dk.xyz) ; morceau : « GONE, GONE / THANK YOU », Tyler, The Creator | **Titre commercial** : utilisable pour un projet fictif, licence nécessaire pour toute publication |
+| Mots en verre du film B | `verre/sdf_mots.png`, `verre/generer_sdf.py` | Générés à partir de la police Archivo (OFL) | Propriété du projet |
 | Bruitages synchronisés, signature sonore | `07_production/audio/synth.py`, `mix.py` | **Création originale**, synthèse procédurale (numpy/scipy), aucun échantillon | Propriété du projet |
 
 ## Ce qui n'a pas été utilisé, et pourquoi
