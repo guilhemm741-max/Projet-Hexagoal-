@@ -73,23 +73,17 @@ def film_A():
     return finish(mu, fx, vo, D)
 
 def film_A_long():
-    """Film A, version longue (46,5 s). Le morceau part du début (« Like an empty fire »), puis raccord direct sur le drop.
-    Temps réel des repères : premier temps 0,183 s ; drop = 38 temps plus tard (16,825 s) ; logo 48 temps après le drop."""
-    D = 45.6; mu, fx, vo = Bus(D), Bus(D), Bus(D)
-    P = 60 / 137; R0 = 0.183; TD = R0 + 36 * P; DROP = 71.132; beat = lambda b: TD + b * P      # temps réel du b-ième temps après le drop
-    def seg(a, d):
-        raw = subprocess.run(['ffmpeg', '-v', 'error', '-ss', f'{a:.4f}', '-t', f'{d:.4f}', '-i', os.path.join(G, '../musique/storm_ii.wav'), '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True).stdout
-        return np.frombuffer(raw, np.float32).reshape(-1, 2).astype(np.float64)
-    # Raccord intro → drop : l'intro va jusqu'au bout de sa phrase (« …and on, and I say », 15,66 s) et le drop tombe
-    # sur le temps suivant (15,95 s), comme une réponse. Rien n'est ajouté par-dessus : ni souffle, ni fondu long.
-    A = seg(0, TD - 0.05); B = seg(DROP - 0.33, D - TD + 0.33 + 0.2); pk = max(np.abs(A).max(), np.abs(B).max()); A /= pk; B /= pk
-    f = n_(0.18); A[-f:] *= np.cos(np.linspace(0, 1, f) * np.pi / 2)[:, None]; A[: n_(0.02)] *= np.linspace(0, 1, n_(0.02))[:, None]
-    f = n_(0.1); B[:f] *= np.sin(np.linspace(0, 1, f) * np.pi / 2)[:, None]                      # l'appel de basse du morceau passe sous la fin de « say »
-    tb = np.arange(len(B)) / SR + TD - 0.33; B *= np.interp(tb, [0, beat(65) + 0.1, D], [1, 1, 0])[:, None] ** 1.5   # fin sur la respiration du morceau
-    mu.add(A, 0, 0.9); mu.add(B, TD - 0.33, 0.9)
+    """Film A, version longue (50,8 s). « Storm II » joué EN CONTINU, sans aucune coupe : le film commence 48 temps avant le drop,
+    juste avant « Go take the darkness out my heart… », et le drop du morceau (71,13 s) tombe sur l'arrivée des matchs (21,19 s)."""
+    D = 50.84; mu, fx, vo = Bus(D), Bus(D), Bus(D)
+    P = 60 / 137; R0 = 0.168; TD = R0 + 48 * P; DROP = 71.132; START = DROP - TD; beat = lambda b: TD + b * P   # temps réel du b-ième temps après le drop
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-ss', f'{START:.4f}', '-t', f'{D + 0.2:.4f}', '-i', os.path.join(G, '../musique/storm_ii.wav'), '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True).stdout
+    m = np.frombuffer(raw, np.float32).reshape(-1, 2).astype(np.float64)[: n_(D)]; m /= np.abs(m).max()
+    tm = np.arange(len(m)) / SR; m *= np.interp(tm, [0, 1.4, beat(65) + 0.1, D], [0, 1, 1, 0])[:, None] ** 1.5   # entrée en fondu, fin sur la respiration du morceau
+    mu.add(m, 0, 0.9)
     # supporters : présents dès que la carte s'allume, pleins sur les matchs, clameurs sur le drop et sur les buts
     ch = load('supporters_chants'); ch /= np.abs(ch).max(); ro = load('supporters_roar'); ro /= np.abs(ro).max()
-    t0, t1 = R0 + 12 * P, beat(47.5); L = t1 - t0; c = np.concatenate([cut(ch, 0.5, 21.0, 0.3), cut(ch, 1.0, 21.0, 0.3)])[: n_(L)]
+    t0, t1 = R0 + 16 * P, beat(47.5); L = t1 - t0; c = np.concatenate([cut(ch, 0.5, 21.0, 0.3), cut(ch, 1.0, 21.0, 0.3)])[: n_(L)]
     e = np.interp(np.arange(len(c)) / SR + t0, [t0, TD - 1.5, TD, beat(36), t1], [0.0, 0.3, 1.0, 1.0, 0.0]); fx.add(c * e[:, None], t0, 0.62)
     for b, g in ((0, 0.6), (16, 0.45), (24, 0.55), (34, 0.5)): fx.add(cut(ro, 0, 6.5, 0.1), beat(b) - 0.05, g)
     return finish(mu, fx, vo, D, duck=0.0)

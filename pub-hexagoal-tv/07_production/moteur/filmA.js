@@ -9,7 +9,7 @@ import { buildEndcard } from './endcard.js';
 // Version longue (46,5 s) : index.html?film=A&long=1 — musique prise au début du morceau, 39 temps d'images de matchs.
 const LONG = new URLSearchParams(location.search).has('long');
 const EXT = LONG ? 11 : 0;                 // secondes de film ajoutées à la séquence d'images réelles
-export const DURATION = LONG ? 45.6 : 30;    // durée réelle
+export const DURATION = LONG ? 50.84 : 30;   // durée réelle
 const SEQ = LONG ? 'sequence_A_longue' : 'sequence_A', SEQ_N = LONG ? Math.round(36 * 60 / 137 * 25) : 175;
 const SEQ_RATE = LONG ? 25 * 120 / 137 : 25;   // version longue : séquence montée à vitesse réelle (une image de film = une image source)
 export const MUSIC_BPM = 137; // tempo de la musique retenue ; 120 = aucun recalage
@@ -271,7 +271,7 @@ export async function build(stage) {
   const warp30 = (t) => (t <= T1 ? t * K : IMP + (t - T1) * (FILM_END - IMP) / (DURATION - T1));
   // Version longue : le morceau part du début (« Like an empty fire », premier temps à 0,183 s). Montée lente : rampe de
   // projecteurs sur 12 temps, carte sur 26 temps ; puis raccord sur le drop (16,825 s) et tout le reste au tempo.
-  const P = 60 / MUSIC_BPM, R0 = 0.183, WP = [[0, 0], [R0, 0], [R0 + 12 * P, 3], [R0 + 36 * P, 11], [R0 + 72 * P, CUE.asm + EXT], [R0 + 84 * P, IMP], [DURATION, FILM_END]];   // drop au 36e temps (juste après « and I say »), 36 temps de matchs, assemblage sur 12 temps, logo au 84e
+  const P = 60 / MUSIC_BPM, R0 = 0.168, WP = [[0, 0], [R0, 0], [R0 + 16 * P, 3], [R0 + 48 * P, 11], [R0 + 84 * P, CUE.asm + EXT], [R0 + 96 * P, IMP], [DURATION, FILM_END]];   // musique en continu depuis « Go take the darkness » : drop au 48e temps, 36 temps de matchs, assemblage sur 12 temps, logo au 96e
   const warpLong = (t) => { let i = 0; while (i < WP.length - 2 && t >= WP[i + 1][0]) i++; const a = WP[i], b = WP[i + 1]; return a[1] + (t - a[0]) * (b[1] - a[1]) / (b[0] - a[0]); };
   const warp = LONG ? warpLong : warp30;
   return { update, text, blur, prepare, warp, duration: DURATION };
