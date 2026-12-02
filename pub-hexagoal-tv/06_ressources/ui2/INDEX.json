@@ -1,0 +1,5790 @@
+{
+ "abonnements": {
+  "fichier": "abonnements.png",
+  "url": "https://hexagoaltv.pages.dev/abonnements",
+  "taille": [
+   1170,
+   18000
+  ],
+  "hauteur_page_complete_px": 27108,
+  "tronquee": true,
+  "images_total": 3,
+  "images_en_echec": [],
+  "sections": [
+   {
+    "nom": "img ",
+    "type": "img",
+    "rect": [
+     0,
+     0,
+     1170,
+     1328
+    ],
+    "coupe_en_bas": false,
+    "texte_court": ""
+   },
+   {
+    "nom": "bloc: Choisissez votre formule. Les trois championnats inclus.",
+    "type": "section",
+    "rect": [
+     0,
+     0,
+     1170,
+     1328
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "© Chabe01, CC BY-SA 4.0 ABONNEMENTS Choisissez votre formule. Les trois championnats inclus. Le contenu est id"
+   },
+   {
+    "nom": "titre: Choisissez votre formule. Les trois championnats inclus.",
+    "type": "h1",
+    "rect": [
+     42,
+     516,
+     1128,
+     948
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Choisissez votre formule. Les trois championnats inclus."
+   },
+   {
+    "nom": "carte-lien /paiement/engagement?code=LANCEMENT",
+    "type": "a",
+    "rect": [
+     117,
+     2579,
+     429,
+     2693
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "En profiter"
+   },
+   {
+    "nom": "article g-glass g-plan g-plan-featured",
+    "type": "article",
+    "rect": [
+     42,
+     2810,
+     1128,
+     4194
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Avec engagement Le meilleur prix 19,99 € / mois 3 écrans · engagement 12 mois · 239,88 € sur 12 mois Accès aux"
+   },
+   {
+    "nom": "bloc: Avec engagement",
+    "type": "article",
+    "rect": [
+     42,
+     2810,
+     1128,
+     4194
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Avec engagement Le meilleur prix 19,99 € / mois 3 écrans · engagement 12 mois · 239,88 € sur 12 mois Accès aux"
+   },
+   {
+    "nom": "svg ",
+    "type": "svg",
+    "rect": [
+     42,
+     2810,
+     1128,
+     4194
+    ],
+    "coupe_en_bas": false,
+    "texte_court": ""
+   },
+   {
+    "nom": "titre: Avec engagement",
+    "type": "h3",
+    "rect": [
+     123,
+     2894,
+     635,
+     2966
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Avec engagement"
+   },
+   {
+    "nom": "ul ",
+    "type": "ul",
+    "rect": [
+     123,
+     3386,
+     1047,
+     3716
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Accès aux trois championnats Engagement de 12 mois 60 € économisés par an par rapport à l'offre sans engagemen"
+   },
+   {
+    "nom": "article g-glass g-plan ",
+    "type": "article",
+    "rect": [
+     42,
+     4242,
+     1128,
+     5403
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Sans engagement 24,99 € / mois 3 écrans · sans engagement · 299,88 € sur 12 mois Accès aux trois championnats "
+   },
+   {
+    "nom": "bloc: Sans engagement",
+    "type": "article",
+    "rect": [
+     42,
+     4242,
+     1128,
+     5403
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Sans engagement 24,99 € / mois 3 écrans · sans engagement · 299,88 € sur 12 mois Accès aux trois championnats "
+   },
+   {
+    "nom": "titre: Sans engagement",
+    "type": "h3",
+    "rect": [
+     123,
+     4326,
+     634,
+     4398
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Sans engagement"
+   },
+   {
+    "nom": "ul ",
+    "type": "ul",
+    "rect": [
+     123,
+     4760,
+     1047,
+     4925
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Accès aux trois championnats Résiliation libre, à tout moment"
+   },
+   {
+    "nom": "article g-glass g-plan ",
+    "type": "article",
+    "rect": [
+     42,
+     5451,
+     1128,
+     6612
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Offre étudiante 12,99 € / mois 2 écrans · sans engagement · 155,88 € sur 12 mois Accès aux trois championnats "
+   },
+   {
+    "nom": "bloc: Offre étudiante",
+    "type": "article",
+    "rect": [
+     42,
+     5451,
+     1128,
+     6612
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Offre étudiante 12,99 € / mois 2 écrans · sans engagement · 155,88 € sur 12 mois Accès aux trois championnats "
+   },
+   {
+    "nom": "titre: Offre étudiante",
+    "type": "h3",
+    "rect": [
+     123,
+     5535,
+     548,
+     5607
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Offre étudiante"
+   },
+   {
+    "nom": "ul ",
+    "type": "ul",
+    "rect": [
+     123,
+     5969,
+     1047,
+     6134
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Accès aux trois championnats Avec une adresse e-mail étudiante"
+   },
+   {
+    "nom": "article g-glass g-plan ",
+    "type": "article",
+    "rect": [
+     42,
+     6660,
+     1128,
+     7986
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Offre fidélité 16,99 € / mois 3 écrans · sans engagement · 203,88 € sur 12 mois Tarif réduit pour les abonnés "
+   },
+   {
+    "nom": "bloc: Offre fidélité",
+    "type": "article",
+    "rect": [
+     42,
+     6660,
+     1128,
+     7986
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Offre fidélité 16,99 € / mois 3 écrans · sans engagement · 203,88 € sur 12 mois Tarif réduit pour les abonnés "
+   },
+   {
+    "nom": "titre: Offre fidélité",
+    "type": "h3",
+    "rect": [
+     123,
+     6744,
+     474,
+     6816
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Offre fidélité"
+   },
+   {
+    "nom": "ul ",
+    "type": "ul",
+    "rect": [
+     123,
+     7178,
+     1047,
+     7508
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Tarif réduit pour les abonnés qui renouvellent Après une première année payée Accès aux trois championnats"
+   },
+   {
+    "nom": "ul g-reassure",
+    "type": "ul",
+    "rect": [
+     42,
+     8058,
+     1128,
+     9273
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Paiement sécurisé Par Stripe : carte bancaire, Apple Pay, Google Pay selon l'appareil. Résiliation en ligne De"
+   },
+   {
+    "nom": "bloc: Quelle formule pour vous ?",
+    "type": "section",
+    "rect": [
+     42,
+     9675,
+     1128,
+     11795
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "COMPARATIF Quelle formule pour vous ? Comparatif des quatre formules CRITÈRE AVEC ENGAGEMENTLE MEILLEUR PRIX S"
+   },
+   {
+    "nom": "titre: Quelle formule pour vous ?",
+    "type": "h2",
+    "rect": [
+     42,
+     9867,
+     1128,
+     10056
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Quelle formule pour vous ?"
+   },
+   {
+    "nom": "table g-table mk-compare",
+    "type": "table",
+    "rect": [
+     45,
+     10101,
+     1170,
+     11696
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Comparatif des quatre formules CRITÈRE AVEC ENGAGEMENTLE MEILLEUR PRIX SANS ENGAGEMENT OFFRE ÉTUDIANTE OFFRE F"
+   },
+   {
+    "nom": "bloc: Les différences, en un coup d'œil",
+    "type": "section",
+    "rect": [
+     42,
+     11795,
+     1128,
+     13466
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "COMPARER Les différences, en un coup d'œil OFFRE DESCRIPTION PRIX MENSUEL SUR 12 MOIS ÉCRANS CONDITIONS Avec e"
+   },
+   {
+    "nom": "titre: Les différences, en un coup d'œil",
+    "type": "h2",
+    "rect": [
+     42,
+     11975,
+     1128,
+     12151
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Les différences, en un coup d'œil"
+   },
+   {
+    "nom": "table g-table",
+    "type": "table",
+    "rect": [
+     45,
+     12242,
+     1170,
+     13367
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "OFFRE DESCRIPTION PRIX MENSUEL SUR 12 MOIS ÉCRANS CONDITIONS Avec engagement Accès aux trois championnats avec"
+   },
+   {
+    "nom": "bloc: Abonné en quelques minutes",
+    "type": "section",
+    "rect": [
+     42,
+     13466,
+     1128,
+     16166
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "LE PARCOURS Abonné en quelques minutes Étape 1 Choisissez Une des quatre formules ci-dessus. Étape 2 Connectez"
+   },
+   {
+    "nom": "bloc: Choisissez",
+    "type": "section",
+    "rect": [
+     42,
+     13466,
+     1128,
+     16166
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "LE PARCOURS Abonné en quelques minutes Étape 1 Choisissez Une des quatre formules ci-dessus. Étape 2 Connectez"
+   },
+   {
+    "nom": "bloc: Connectez-vous",
+    "type": "section",
+    "rect": [
+     42,
+     13466,
+     1128,
+     16166
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "LE PARCOURS Abonné en quelques minutes Étape 1 Choisissez Une des quatre formules ci-dessus. Étape 2 Connectez"
+   },
+   {
+    "nom": "bloc: Payez en sécurité",
+    "type": "section",
+    "rect": [
+     42,
+     13466,
+     1128,
+     16166
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "LE PARCOURS Abonné en quelques minutes Étape 1 Choisissez Une des quatre formules ci-dessus. Étape 2 Connectez"
+   },
+   {
+    "nom": "bloc: C'est actif",
+    "type": "section",
+    "rect": [
+     42,
+     13466,
+     1128,
+     16166
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "LE PARCOURS Abonné en quelques minutes Étape 1 Choisissez Une des quatre formules ci-dessus. Étape 2 Connectez"
+   },
+   {
+    "nom": "titre: Abonné en quelques minutes",
+    "type": "h2",
+    "rect": [
+     42,
+     13646,
+     1128,
+     13822
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Abonné en quelques minutes"
+   },
+   {
+    "nom": "titre: Choisissez",
+    "type": "h3",
+    "rect": [
+     111,
+     14093,
+     1059,
+     14165
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Choisissez"
+   },
+   {
+    "nom": "titre: Connectez-vous",
+    "type": "h3",
+    "rect": [
+     111,
+     14573,
+     1059,
+     14645
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Connectez-vous"
+   },
+   {
+    "nom": "titre: Payez en sécurité",
+    "type": "h3",
+    "rect": [
+     111,
+     15125,
+     1059,
+     15197
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Payez en sécurité"
+   },
+   {
+    "nom": "titre: C'est actif",
+    "type": "h3",
+    "rect": [
+     111,
+     15677,
+     1059,
+     15749
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "C'est actif"
+   },
+   {
+    "nom": "bloc: Tout savoir sur les offres",
+    "type": "section",
+    "rect": [
+     42,
+     16166,
+     1128,
+     19584
+    ],
+    "coupe_en_bas": true,
+    "texte_court": "QUESTIONS FRÉQUENTES Tout savoir sur les offres Quelle différence entre l'offre avec et sans engagement ? Comm"
+   },
+   {
+    "nom": "titre: Tout savoir sur les offres",
+    "type": "h2",
+    "rect": [
+     42,
+     16346,
+     978,
+     16435
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Tout savoir sur les offres"
+   }
+  ],
+  "blocs_cles": [
+   {
+    "nom": "offre_lancement",
+    "rect": [
+     42,
+     1820,
+     1128,
+     2756
+    ],
+    "texte_court": "OFFRE DE LANCEMENT -50 % sur le premier mois, avec le code Valable sur toutes les formules jusqu'au 31 décembr"
+   },
+   {
+    "nom": "formule_avec_engagement",
+    "rect": [
+     42,
+     2810,
+     1128,
+     4194
+    ],
+    "texte_court": "Avec engagement Le meilleur prix 19,99 € / mois 3 écrans · engagement 12 mois · 239,88 € sur 12 mois Accès aux"
+   },
+   {
+    "nom": "formule_sans_engagement",
+    "rect": [
+     42,
+     4242,
+     1128,
+     5403
+    ],
+    "texte_court": "Sans engagement 24,99 € / mois 3 écrans · sans engagement · 299,88 € sur 12 mois Accès aux trois championnats "
+   },
+   {
+    "nom": "formule_etudiante",
+    "rect": [
+     42,
+     5451,
+     1128,
+     6612
+    ],
+    "texte_court": "Offre étudiante 12,99 € / mois 2 écrans · sans engagement · 155,88 € sur 12 mois Accès aux trois championnats "
+   },
+   {
+    "nom": "formule_fidelite",
+    "rect": [
+     42,
+     6660,
+     1128,
+     7986
+    ],
+    "texte_court": "Offre fidélité 16,99 € / mois 3 écrans · sans engagement · 203,88 € sur 12 mois Tarif réduit pour les abonnés "
+   },
+   {
+    "nom": "garanties",
+    "rect": [
+     42,
+     8058,
+     1128,
+     9273
+    ],
+    "texte_court": "Paiement sécurisé Par Stripe : carte bancaire, Apple Pay, Google Pay selon l'appareil. Résiliation en ligne De"
+   }
+  ]
+ },
+ "actualites": {
+  "fichier": "actualites.png",
+  "url": "https://hexagoaltv.pages.dev/actualites",
+  "taille": [
+   1170,
+   18000
+  ],
+  "hauteur_page_complete_px": 45015,
+  "tronquee": true,
+  "images_total": 39,
+  "images_en_echec": [],
+  "sections": [
+   {
+    "nom": "img ",
+    "type": "img",
+    "rect": [
+     0,
+     0,
+     1170,
+     1080
+    ],
+    "coupe_en_bas": false,
+    "texte_court": ""
+   },
+   {
+    "nom": "bloc: Le récit de chaque journée.",
+    "type": "section",
+    "rect": [
+     0,
+     0,
+     1170,
+     1080
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "© Chabe01, CC BY-SA 4.0 ACTUALITÉS Le récit de chaque journée."
+   },
+   {
+    "nom": "titre: Le récit de chaque journée.",
+    "type": "h1",
+    "rect": [
+     42,
+     756,
+     1128,
+     972
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Le récit de chaque journée."
+   },
+   {
+    "nom": "bloc: Ligue 1 : le récap de la 12e journée",
+    "type": "section",
+    "rect": [
+     42,
+     1080,
+     1128,
+     8454
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Tout Ligue 1 Ligue 2 Ligue 3 Données mises à jour le 30 novembre Ligue 1 Dimanche 29 Novembre Ligue 1 : le réc"
+   },
+   {
+    "nom": "bloc: Ligue 2 : le récap de la 13e journée",
+    "type": "section",
+    "rect": [
+     42,
+     1080,
+     1128,
+     8454
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Tout Ligue 1 Ligue 2 Ligue 3 Données mises à jour le 30 novembre Ligue 1 Dimanche 29 Novembre Ligue 1 : le réc"
+   },
+   {
+    "nom": "bloc: Ligue 3 : le récap de la 13e journée",
+    "type": "section",
+    "rect": [
+     42,
+     1080,
+     1128,
+     8454
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Tout Ligue 1 Ligue 2 Ligue 3 Données mises à jour le 30 novembre Ligue 1 Dimanche 29 Novembre Ligue 1 : le réc"
+   },
+   {
+    "nom": "bloc: Ligue 1 : le récap de la 11e journée",
+    "type": "section",
+    "rect": [
+     42,
+     1080,
+     1128,
+     8454
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Tout Ligue 1 Ligue 2 Ligue 3 Données mises à jour le 30 novembre Ligue 1 Dimanche 29 Novembre Ligue 1 : le réc"
+   },
+   {
+    "nom": "bloc: Ligue 1 : le récap de la 10e journée",
+    "type": "section",
+    "rect": [
+     42,
+     1080,
+     1128,
+     8454
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Tout Ligue 1 Ligue 2 Ligue 3 Données mises à jour le 30 novembre Ligue 1 Dimanche 29 Novembre Ligue 1 : le réc"
+   },
+   {
+    "nom": "bloc: Ligue 2 : le récap de la 12e journée",
+    "type": "section",
+    "rect": [
+     42,
+     1080,
+     1128,
+     8454
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Tout Ligue 1 Ligue 2 Ligue 3 Données mises à jour le 30 novembre Ligue 1 Dimanche 29 Novembre Ligue 1 : le réc"
+   },
+   {
+    "nom": "bloc: Ligue 3 : le récap de la 12e journée",
+    "type": "section",
+    "rect": [
+     42,
+     1080,
+     1128,
+     8454
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Tout Ligue 1 Ligue 2 Ligue 3 Données mises à jour le 30 novembre Ligue 1 Dimanche 29 Novembre Ligue 1 : le réc"
+   },
+   {
+    "nom": "bloc: Ligue 1 : le récap de la 9e journée",
+    "type": "section",
+    "rect": [
+     42,
+     1080,
+     1128,
+     8454
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Tout Ligue 1 Ligue 2 Ligue 3 Données mises à jour le 30 novembre Ligue 1 Dimanche 29 Novembre Ligue 1 : le réc"
+   },
+   {
+    "nom": "bloc: Ligue 2 : le récap de la 11e journée",
+    "type": "section",
+    "rect": [
+     42,
+     1080,
+     1128,
+     8454
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Tout Ligue 1 Ligue 2 Ligue 3 Données mises à jour le 30 novembre Ligue 1 Dimanche 29 Novembre Ligue 1 : le réc"
+   },
+   {
+    "nom": "titre: Ligue 1 : le récap de la 12e journée",
+    "type": "h2",
+    "rect": [
+     111,
+     1659,
+     1059,
+     1817
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Ligue 1 : le récap de la 12e journée"
+   },
+   {
+    "nom": "titre: Ligue 2 : le récap de la 13e journée",
+    "type": "h2",
+    "rect": [
+     111,
+     2429,
+     1059,
+     2587
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Ligue 2 : le récap de la 13e journée"
+   },
+   {
+    "nom": "titre: Ligue 3 : le récap de la 13e journée",
+    "type": "h2",
+    "rect": [
+     111,
+     3199,
+     1059,
+     3357
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Ligue 3 : le récap de la 13e journée"
+   },
+   {
+    "nom": "titre: Ligue 1 : le récap de la 11e journée",
+    "type": "h2",
+    "rect": [
+     111,
+     3969,
+     1059,
+     4127
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Ligue 1 : le récap de la 11e journée"
+   },
+   {
+    "nom": "titre: Ligue 1 : le récap de la 10e journée",
+    "type": "h2",
+    "rect": [
+     111,
+     4739,
+     1059,
+     4897
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Ligue 1 : le récap de la 10e journée"
+   },
+   {
+    "nom": "titre: Ligue 2 : le récap de la 12e journée",
+    "type": "h2",
+    "rect": [
+     111,
+     5509,
+     1059,
+     5667
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Ligue 2 : le récap de la 12e journée"
+   },
+   {
+    "nom": "titre: Ligue 3 : le récap de la 12e journée",
+    "type": "h2",
+    "rect": [
+     111,
+     6279,
+     1059,
+     6437
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Ligue 3 : le récap de la 12e journée"
+   },
+   {
+    "nom": "titre: Ligue 1 : le récap de la 9e journée",
+    "type": "h2",
+    "rect": [
+     111,
+     7049,
+     1059,
+     7207
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Ligue 1 : le récap de la 9e journée"
+   },
+   {
+    "nom": "titre: Ligue 2 : le récap de la 11e journée",
+    "type": "h2",
+    "rect": [
+     111,
+     7819,
+     1059,
+     7977
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Ligue 2 : le récap de la 11e journée"
+   },
+   {
+    "nom": "bloc: Les vidéos officielles",
+    "type": "section",
+    "rect": [
+     42,
+     8454,
+     1128,
+     40553
+    ],
+    "coupe_en_bas": true,
+    "texte_court": "VIDÉOS Les vidéos officielles Chaînes YouTube officielles de la Ligue 1, de la Ligue 2 et de la FFF. Lecture s"
+   },
+   {
+    "nom": "bloc: Formats courts",
+    "type": "section",
+    "rect": [
+     42,
+     8454,
+     1128,
+     40553
+    ],
+    "coupe_en_bas": true,
+    "texte_court": "VIDÉOS Les vidéos officielles Chaînes YouTube officielles de la Ligue 1, de la Ligue 2 et de la FFF. Lecture s"
+   },
+   {
+    "nom": "titre: Les vidéos officielles",
+    "type": "h2",
+    "rect": [
+     42,
+     8634,
+     1128,
+     8722
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Les vidéos officielles"
+   },
+   {
+    "nom": "img ",
+    "type": "img",
+    "rect": [
+     45,
+     9072,
+     1125,
+     9966
+    ],
+    "coupe_en_bas": false,
+    "texte_court": ""
+   },
+   {
+    "nom": "article g-stack",
+    "type": "article",
+    "rect": [
+     42,
+     10041,
+     1128,
+     10874
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Résumé 12ème journée | Ligue 1 McDonald's 26/27 Ligue 1 · le 30 novembre"
+   },
+   {
+    "nom": "img ",
+    "type": "img",
+    "rect": [
+     42,
+     10041,
+     1128,
+     10652
+    ],
+    "coupe_en_bas": false,
+    "texte_court": ""
+   },
+   {
+    "nom": "article g-stack",
+    "type": "article",
+    "rect": [
+     42,
+     10922,
+     1128,
+     11755
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "OLYMPIQUE LYONNAIS - AS MONACO (1-3) | Week 12 - Ligue 1 McDonald's 26/27 Ligue 1 · le 30 novembre"
+   },
+   {
+    "nom": "img ",
+    "type": "img",
+    "rect": [
+     42,
+     10922,
+     1128,
+     11533
+    ],
+    "coupe_en_bas": false,
+    "texte_court": ""
+   },
+   {
+    "nom": "article g-stack",
+    "type": "article",
+    "rect": [
+     42,
+     11803,
+     1128,
+     12575
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "One, two, three: Elye Wahi 🤩🦅 Ligue 1 · le 30 novembre"
+   },
+   {
+    "nom": "img ",
+    "type": "img",
+    "rect": [
+     42,
+     11803,
+     1128,
+     12414
+    ],
+    "coupe_en_bas": false,
+    "texte_court": ""
+   },
+   {
+    "nom": "article g-stack",
+    "type": "article",
+    "rect": [
+     42,
+     12623,
+     1128,
+     13456
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "TOUS LES BUTS de la 12ème journée | Ligue 1 McDonald's 26/27 Ligue 1 · le 30 novembre"
+   },
+   {
+    "nom": "img ",
+    "type": "img",
+    "rect": [
+     42,
+     12623,
+     1128,
+     13234
+    ],
+    "coupe_en_bas": false,
+    "texte_court": ""
+   },
+   {
+    "nom": "article g-stack",
+    "type": "article",
+    "rect": [
+     42,
+     13504,
+     1128,
+     14276
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "PSG, absolutely delicious 🤤 Ligue 1 · le 30 novembre"
+   },
+   {
+    "nom": "img ",
+    "type": "img",
+    "rect": [
+     42,
+     13504,
+     1128,
+     14115
+    ],
+    "coupe_en_bas": false,
+    "texte_court": ""
+   },
+   {
+    "nom": "article g-stack",
+    "type": "article",
+    "rect": [
+     42,
+     14324,
+     1128,
+     15157
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "OGC NICE - ESTAC TROYES (4-1) | Week 12 - Ligue 1 McDonald's 26/27 Ligue 1 · le 30 novembre"
+   },
+   {
+    "nom": "img ",
+    "type": "img",
+    "rect": [
+     42,
+     14324,
+     1128,
+     14935
+    ],
+    "coupe_en_bas": false,
+    "texte_court": ""
+   },
+   {
+    "nom": "article g-stack",
+    "type": "article",
+    "rect": [
+     42,
+     15205,
+     1128,
+     16099
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "BIJOU de Mayulu, le PSG PREND de l'AVANCE après Lorient | 12ème journée - Ligue 1 McDonald's 26/27 Ligue 1 · l"
+   },
+   {
+    "nom": "img ",
+    "type": "img",
+    "rect": [
+     42,
+     15205,
+     1128,
+     15816
+    ],
+    "coupe_en_bas": false,
+    "texte_court": ""
+   },
+   {
+    "nom": "article g-stack",
+    "type": "article",
+    "rect": [
+     42,
+     16147,
+     1128,
+     16980
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "AJ AUXERRE - OLYMPIQUE DE MARSEILLE (0-2) | Week 12 - Ligue 1 McDonald's 26/27 Ligue 1 · le 30 novembre"
+   },
+   {
+    "nom": "img ",
+    "type": "img",
+    "rect": [
+     42,
+     16147,
+     1128,
+     16758
+    ],
+    "coupe_en_bas": false,
+    "texte_court": ""
+   },
+   {
+    "nom": "article g-stack",
+    "type": "article",
+    "rect": [
+     42,
+     17028,
+     1128,
+     17861
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "STADE BRESTOIS 29 - PARIS FC (1-0) | Week 12 - Ligue 1 McDonald's 26/27 Ligue 1 · le 30 novembre"
+   },
+   {
+    "nom": "img ",
+    "type": "img",
+    "rect": [
+     42,
+     17028,
+     1128,
+     17639
+    ],
+    "coupe_en_bas": false,
+    "texte_court": ""
+   },
+   {
+    "nom": "article g-stack",
+    "type": "article",
+    "rect": [
+     42,
+     17909,
+     1128,
+     18802
+    ],
+    "coupe_en_bas": true,
+    "texte_court": "Restes XXL, Toulouse DOUBLE Rennes qui CONTINUE sa CHUTE | 12ème journée - Ligue 1 McDonald's 26/27 Ligue 1 · "
+   },
+   {
+    "nom": "img ",
+    "type": "img",
+    "rect": [
+     42,
+     17909,
+     1128,
+     18519
+    ],
+    "coupe_en_bas": true,
+    "texte_court": ""
+   }
+  ],
+  "blocs_cles": [
+   {
+    "nom": "carte_actu_1",
+    "rect": [
+     42,
+     10041,
+     1128,
+     10874
+    ],
+    "hors_cadre_horizontal": false,
+    "href": null,
+    "texte_court": "Résumé 12ème journée | Ligue 1 McDonald's 26/27 Ligue 1 · le 30 novembre"
+   },
+   {
+    "nom": "carte_actu_2",
+    "rect": [
+     42,
+     10922,
+     1128,
+     11755
+    ],
+    "hors_cadre_horizontal": false,
+    "href": null,
+    "texte_court": "OLYMPIQUE LYONNAIS - AS MONACO (1-3) | Week 12 - Ligue 1 McDonald's 26/27 Ligue 1 · le 30 novembre"
+   },
+   {
+    "nom": "carte_actu_3",
+    "rect": [
+     42,
+     11803,
+     1128,
+     12575
+    ],
+    "hors_cadre_horizontal": false,
+    "href": null,
+    "texte_court": "One, two, three: Elye Wahi 🤩🦅 Ligue 1 · le 30 novembre"
+   },
+   {
+    "nom": "carte_actu_4",
+    "rect": [
+     42,
+     12623,
+     1128,
+     13456
+    ],
+    "hors_cadre_horizontal": false,
+    "href": null,
+    "texte_court": "TOUS LES BUTS de la 12ème journée | Ligue 1 McDonald's 26/27 Ligue 1 · le 30 novembre"
+   },
+   {
+    "nom": "carte_actu_5",
+    "rect": [
+     42,
+     13504,
+     1128,
+     14276
+    ],
+    "hors_cadre_horizontal": false,
+    "href": null,
+    "texte_court": "PSG, absolutely delicious 🤤 Ligue 1 · le 30 novembre"
+   },
+   {
+    "nom": "carte_actu_6",
+    "rect": [
+     42,
+     14324,
+     1128,
+     15157
+    ],
+    "hors_cadre_horizontal": false,
+    "href": null,
+    "texte_court": "OGC NICE - ESTAC TROYES (4-1) | Week 12 - Ligue 1 McDonald's 26/27 Ligue 1 · le 30 novembre"
+   },
+   {
+    "nom": "carte_actu_7",
+    "rect": [
+     42,
+     15205,
+     1128,
+     16099
+    ],
+    "hors_cadre_horizontal": false,
+    "href": null,
+    "texte_court": "BIJOU de Mayulu, le PSG PREND de l'AVANCE après Lorient | 12ème journée - Ligue 1 McDonald's 26/27 Ligue 1 · l"
+   },
+   {
+    "nom": "carte_actu_8",
+    "rect": [
+     42,
+     16147,
+     1128,
+     16980
+    ],
+    "hors_cadre_horizontal": false,
+    "href": null,
+    "texte_court": "AJ AUXERRE - OLYMPIQUE DE MARSEILLE (0-2) | Week 12 - Ligue 1 McDonald's 26/27 Ligue 1 · le 30 novembre"
+   },
+   {
+    "nom": "carte_actu_9",
+    "rect": [
+     42,
+     17028,
+     1128,
+     17861
+    ],
+    "hors_cadre_horizontal": false,
+    "href": null,
+    "texte_court": "STADE BRESTOIS 29 - PARIS FC (1-0) | Week 12 - Ligue 1 McDonald's 26/27 Ligue 1 · le 30 novembre"
+   },
+   {
+    "nom": "carte_actu_10",
+    "rect": [
+     42,
+     17909,
+     1128,
+     18802
+    ],
+    "hors_cadre_horizontal": false,
+    "href": null,
+    "texte_court": "Restes XXL, Toulouse DOUBLE Rennes qui CONTINUE sa CHUTE | 12ème journée - Ligue 1 McDonald's 26/27 Ligue 1 · "
+   }
+  ]
+ },
+ "billetterie": {
+  "fichier": "billetterie.png",
+  "url": "https://hexagoaltv.pages.dev/billetterie",
+  "taille": [
+   1170,
+   18000
+  ],
+  "hauteur_page_complete_px": 25548,
+  "tronquee": true,
+  "images_total": 37,
+  "images_en_echec": [],
+  "sections": [
+   {
+    "nom": "titre: Choisissez votre tribune.",
+    "type": "h1",
+    "rect": [
+     60,
+     299,
+     1110,
+     551
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Choisissez votre tribune."
+   },
+   {
+    "nom": "img ",
+    "type": "img",
+    "rect": [
+     42,
+     1115,
+     1128,
+     1708
+    ],
+    "coupe_en_bas": false,
+    "texte_court": ""
+   },
+   {
+    "nom": "carte-lien /billetterie/parc-des-princes",
+    "type": "a",
+    "rect": [
+     60,
+     1124,
+     1110,
+     2176
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Parc des Princes Paris 16e · 47 929 places sam. 5 déc. · 20:00 PSG – AJA dès 27 € Réserver"
+   },
+   {
+    "nom": "img ",
+    "type": "img",
+    "rect": [
+     42,
+     2222,
+     1128,
+     2814
+    ],
+    "coupe_en_bas": false,
+    "texte_court": ""
+   },
+   {
+    "nom": "carte-lien /billetterie/orange-velodrome",
+    "type": "a",
+    "rect": [
+     60,
+     2230,
+     1110,
+     3282
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Orange Vélodrome Marseille · 67 394 places dim. 29 nov. · 19:45 OM – PFC dès 21 € Réserver"
+   },
+   {
+    "nom": "img ",
+    "type": "img",
+    "rect": [
+     42,
+     3328,
+     1128,
+     3921
+    ],
+    "coupe_en_bas": false,
+    "texte_court": ""
+   },
+   {
+    "nom": "carte-lien /billetterie/groupama-stadium",
+    "type": "a",
+    "rect": [
+     60,
+     3336,
+     1110,
+     4397
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Groupama Stadium Décines-Charpieu · 59 186 places sam. 5 déc. · 20:00 OL – PSG CHOC dès 25 € Réserver"
+   },
+   {
+    "nom": "img ",
+    "type": "img",
+    "rect": [
+     42,
+     4443,
+     1128,
+     5036
+    ],
+    "coupe_en_bas": false,
+    "texte_court": ""
+   },
+   {
+    "nom": "carte-lien /billetterie/decathlon-arena",
+    "type": "a",
+    "rect": [
+     60,
+     4451,
+     1110,
+     5564
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Decathlon Arena – Stade Pierre-Mauroy Villeneuve-d'Ascq · 50 186 places dim. 29 nov. · 14:00 LOSC – OL CHOC dè"
+   },
+   {
+    "nom": "img ",
+    "type": "img",
+    "rect": [
+     42,
+     5610,
+     1128,
+     6203
+    ],
+    "coupe_en_bas": false,
+    "texte_court": ""
+   },
+   {
+    "nom": "carte-lien /billetterie/stade-bollaert-delelis",
+    "type": "a",
+    "rect": [
+     60,
+     5618,
+     1110,
+     6671
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Stade Bollaert-Delelis Lens · 38 223 places sam. 28 nov. · 20:00 RCL – TFC dès 13 € Réserver"
+   },
+   {
+    "nom": "img ",
+    "type": "img",
+    "rect": [
+     42,
+     6716,
+     1128,
+     7309
+    ],
+    "coupe_en_bas": false,
+    "texte_court": ""
+   },
+   {
+    "nom": "carte-lien /billetterie/allianz-riviera",
+    "type": "a",
+    "rect": [
+     60,
+     6725,
+     1110,
+     7786
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Allianz Riviera Nice · 36 178 places sam. 28 nov. · 16:00 OGCN – PSG CHOC dès 18 € Réserver"
+   },
+   {
+    "nom": "img ",
+    "type": "img",
+    "rect": [
+     42,
+     7832,
+     1128,
+     8424
+    ],
+    "coupe_en_bas": false,
+    "texte_court": ""
+   },
+   {
+    "nom": "carte-lien /billetterie/stade-louis-ii",
+    "type": "a",
+    "rect": [
+     60,
+     7840,
+     1110,
+     8892
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Stade Louis-II Monaco · 16 360 places sam. 28 nov. · 18:00 ASM – AJA dès 12 € Réserver"
+   },
+   {
+    "nom": "img ",
+    "type": "img",
+    "rect": [
+     42,
+     8938,
+     1128,
+     9531
+    ],
+    "coupe_en_bas": false,
+    "texte_court": ""
+   },
+   {
+    "nom": "carte-lien /billetterie/roazhon-park",
+    "type": "a",
+    "rect": [
+     60,
+     8946,
+     1110,
+     9998
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Roazhon Park Rennes · 29 778 places dim. 13 déc. · 16:15 SRFC – LOSC dès 10 € Réserver"
+   },
+   {
+    "nom": "img ",
+    "type": "img",
+    "rect": [
+     42,
+     10044,
+     1128,
+     10637
+    ],
+    "coupe_en_bas": false,
+    "texte_court": ""
+   },
+   {
+    "nom": "carte-lien /billetterie/stade-francis-le-ble",
+    "type": "a",
+    "rect": [
+     60,
+     10052,
+     1110,
+     11114
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Stade Francis-Le Blé Brest · 15 220 places dim. 13 déc. · 16:15 SB29 – OL CHOC dès 12 € Réserver"
+   },
+   {
+    "nom": "img ",
+    "type": "img",
+    "rect": [
+     42,
+     11159,
+     1128,
+     11752
+    ],
+    "coupe_en_bas": false,
+    "texte_court": ""
+   },
+   {
+    "nom": "carte-lien /billetterie/stade-du-moustoir",
+    "type": "a",
+    "rect": [
+     60,
+     11168,
+     1110,
+     12220
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Stade du Moustoir Lorient · 18 110 places sam. 5 déc. · 20:00 FCL – ESTAC dès 9 € Réserver"
+   },
+   {
+    "nom": "img ",
+    "type": "img",
+    "rect": [
+     42,
+     12266,
+     1128,
+     12858
+    ],
+    "coupe_en_bas": false,
+    "texte_court": ""
+   },
+   {
+    "nom": "carte-lien /billetterie/stadium-de-toulouse",
+    "type": "a",
+    "rect": [
+     60,
+     12274,
+     1110,
+     13335
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Stadium de Toulouse Toulouse · 33 150 places dim. 13 déc. · 16:15 TFC – OL CHOC dès 13 € Réserver"
+   },
+   {
+    "nom": "img ",
+    "type": "img",
+    "rect": [
+     42,
+     13381,
+     1128,
+     13974
+    ],
+    "coupe_en_bas": false,
+    "texte_court": ""
+   },
+   {
+    "nom": "carte-lien /billetterie/stade-de-la-meinau",
+    "type": "a",
+    "rect": [
+     60,
+     13389,
+     1110,
+     14441
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Stade de la Meinau Strasbourg · 26 109 places dim. 29 nov. · 16:00 RCSA – SB29 dès 10 € Réserver"
+   },
+   {
+    "nom": "img ",
+    "type": "img",
+    "rect": [
+     42,
+     14487,
+     1128,
+     15080
+    ],
+    "coupe_en_bas": false,
+    "texte_court": ""
+   },
+   {
+    "nom": "carte-lien /billetterie/stade-de-l-abbe-deschamps",
+    "type": "a",
+    "rect": [
+     60,
+     14495,
+     1110,
+     15548
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Stade de l'Abbé-Deschamps Auxerre · 18 541 places sam. 5 déc. · 20:00 AJA – SCO dès 8 € Réserver"
+   },
+   {
+    "nom": "img ",
+    "type": "img",
+    "rect": [
+     42,
+     15593,
+     1128,
+     16186
+    ],
+    "coupe_en_bas": false,
+    "texte_court": ""
+   },
+   {
+    "nom": "carte-lien /billetterie/stade-marie-marvingt",
+    "type": "a",
+    "rect": [
+     60,
+     15602,
+     1110,
+     16663
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "LMF Stade Marie-Marvingt Le Mans · 25 064 places sam. 5 déc. · 20:00 LMFC – OM CHOC dès 11 € Réserver"
+   },
+   {
+    "nom": "img ",
+    "type": "img",
+    "rect": [
+     42,
+     16709,
+     1128,
+     17301
+    ],
+    "coupe_en_bas": false,
+    "texte_court": ""
+   },
+   {
+    "nom": "carte-lien /billetterie/stade-raymond-kopa",
+    "type": "a",
+    "rect": [
+     60,
+     16717,
+     1110,
+     17769
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Stade Raymond-Kopa Angers · 19 350 places sam. 5 déc. · 20:00 SCO – SRFC dès 8 € Réserver"
+   },
+   {
+    "nom": "img ",
+    "type": "img",
+    "rect": [
+     42,
+     17815,
+     1128,
+     18408
+    ],
+    "coupe_en_bas": true,
+    "texte_court": ""
+   },
+   {
+    "nom": "carte-lien /billetterie/stade-de-l-aube",
+    "type": "a",
+    "rect": [
+     60,
+     17823,
+     1110,
+     18875
+    ],
+    "coupe_en_bas": true,
+    "texte_court": "Stade de l'Aube Troyes · 21 684 places ven. 27 nov. · 19:45 ESTAC – HAC dès 8 € Réserver"
+   }
+  ],
+  "blocs_cles": [
+   {
+    "nom": "carte_stade_1",
+    "rect": [
+     60,
+     1124,
+     1110,
+     2176
+    ],
+    "hors_cadre_horizontal": false,
+    "href": "/billetterie/parc-des-princes",
+    "texte_court": "Parc des Princes Paris 16e · 47 929 places sam. 5 déc. · 20:00 PSG – AJA dès 27 € Réserver"
+   },
+   {
+    "nom": "carte_stade_2",
+    "rect": [
+     60,
+     2230,
+     1110,
+     3282
+    ],
+    "hors_cadre_horizontal": false,
+    "href": "/billetterie/orange-velodrome",
+    "texte_court": "Orange Vélodrome Marseille · 67 394 places dim. 29 nov. · 19:45 OM – PFC dès 21 € Réserver"
+   },
+   {
+    "nom": "carte_stade_3",
+    "rect": [
+     60,
+     3336,
+     1110,
+     4397
+    ],
+    "hors_cadre_horizontal": false,
+    "href": "/billetterie/groupama-stadium",
+    "texte_court": "Groupama Stadium Décines-Charpieu · 59 186 places sam. 5 déc. · 20:00 OL – PSG CHOC dès 25 € Réserver"
+   },
+   {
+    "nom": "carte_stade_4",
+    "rect": [
+     60,
+     4451,
+     1110,
+     5564
+    ],
+    "hors_cadre_horizontal": false,
+    "href": "/billetterie/decathlon-arena",
+    "texte_court": "Decathlon Arena – Stade Pierre-Mauroy Villeneuve-d'Ascq · 50 186 places dim. 29 nov. · 14:00 LOSC – OL CHOC dè"
+   },
+   {
+    "nom": "carte_stade_5",
+    "rect": [
+     60,
+     5618,
+     1110,
+     6671
+    ],
+    "hors_cadre_horizontal": false,
+    "href": "/billetterie/stade-bollaert-delelis",
+    "texte_court": "Stade Bollaert-Delelis Lens · 38 223 places sam. 28 nov. · 20:00 RCL – TFC dès 13 € Réserver"
+   },
+   {
+    "nom": "carte_stade_6",
+    "rect": [
+     60,
+     6725,
+     1110,
+     7786
+    ],
+    "hors_cadre_horizontal": false,
+    "href": "/billetterie/allianz-riviera",
+    "texte_court": "Allianz Riviera Nice · 36 178 places sam. 28 nov. · 16:00 OGCN – PSG CHOC dès 18 € Réserver"
+   },
+   {
+    "nom": "carte_stade_7",
+    "rect": [
+     60,
+     7840,
+     1110,
+     8892
+    ],
+    "hors_cadre_horizontal": false,
+    "href": "/billetterie/stade-louis-ii",
+    "texte_court": "Stade Louis-II Monaco · 16 360 places sam. 28 nov. · 18:00 ASM – AJA dès 12 € Réserver"
+   },
+   {
+    "nom": "carte_stade_8",
+    "rect": [
+     60,
+     8946,
+     1110,
+     9998
+    ],
+    "hors_cadre_horizontal": false,
+    "href": "/billetterie/roazhon-park",
+    "texte_court": "Roazhon Park Rennes · 29 778 places dim. 13 déc. · 16:15 SRFC – LOSC dès 10 € Réserver"
+   },
+   {
+    "nom": "carte_stade_9",
+    "rect": [
+     60,
+     10052,
+     1110,
+     11114
+    ],
+    "hors_cadre_horizontal": false,
+    "href": "/billetterie/stade-francis-le-ble",
+    "texte_court": "Stade Francis-Le Blé Brest · 15 220 places dim. 13 déc. · 16:15 SB29 – OL CHOC dès 12 € Réserver"
+   },
+   {
+    "nom": "carte_stade_10",
+    "rect": [
+     60,
+     11168,
+     1110,
+     12220
+    ],
+    "hors_cadre_horizontal": false,
+    "href": "/billetterie/stade-du-moustoir",
+    "texte_court": "Stade du Moustoir Lorient · 18 110 places sam. 5 déc. · 20:00 FCL – ESTAC dès 9 € Réserver"
+   },
+   {
+    "nom": "carte_stade_11",
+    "rect": [
+     60,
+     12274,
+     1110,
+     13335
+    ],
+    "hors_cadre_horizontal": false,
+    "href": "/billetterie/stadium-de-toulouse",
+    "texte_court": "Stadium de Toulouse Toulouse · 33 150 places dim. 13 déc. · 16:15 TFC – OL CHOC dès 13 € Réserver"
+   },
+   {
+    "nom": "carte_stade_12",
+    "rect": [
+     60,
+     13389,
+     1110,
+     14441
+    ],
+    "hors_cadre_horizontal": false,
+    "href": "/billetterie/stade-de-la-meinau",
+    "texte_court": "Stade de la Meinau Strasbourg · 26 109 places dim. 29 nov. · 16:00 RCSA – SB29 dès 10 € Réserver"
+   },
+   {
+    "nom": "carte_stade_13",
+    "rect": [
+     60,
+     14495,
+     1110,
+     15548
+    ],
+    "hors_cadre_horizontal": false,
+    "href": "/billetterie/stade-de-l-abbe-deschamps",
+    "texte_court": "Stade de l'Abbé-Deschamps Auxerre · 18 541 places sam. 5 déc. · 20:00 AJA – SCO dès 8 € Réserver"
+   },
+   {
+    "nom": "carte_stade_14",
+    "rect": [
+     60,
+     15602,
+     1110,
+     16663
+    ],
+    "hors_cadre_horizontal": false,
+    "href": "/billetterie/stade-marie-marvingt",
+    "texte_court": "LMF Stade Marie-Marvingt Le Mans · 25 064 places sam. 5 déc. · 20:00 LMFC – OM CHOC dès 11 € Réserver"
+   },
+   {
+    "nom": "carte_stade_15",
+    "rect": [
+     60,
+     16717,
+     1110,
+     17769
+    ],
+    "hors_cadre_horizontal": false,
+    "href": "/billetterie/stade-raymond-kopa",
+    "texte_court": "Stade Raymond-Kopa Angers · 19 350 places sam. 5 déc. · 20:00 SCO – SRFC dès 8 € Réserver"
+   },
+   {
+    "nom": "carte_stade_16",
+    "rect": [
+     60,
+     17823,
+     1110,
+     18875
+    ],
+    "hors_cadre_horizontal": false,
+    "href": "/billetterie/stade-de-l-aube",
+    "texte_court": "Stade de l'Aube Troyes · 21 684 places ven. 27 nov. · 19:45 ESTAC – HAC dès 8 € Réserver"
+   }
+  ]
+ },
+ "competitions": {
+  "fichier": "competitions.png",
+  "url": "https://hexagoaltv.pages.dev/competitions",
+  "taille": [
+   1170,
+   18000
+  ],
+  "hauteur_page_complete_px": 21798,
+  "tronquee": true,
+  "images_total": 63,
+  "images_en_echec": [],
+  "sections": [
+   {
+    "nom": "img ",
+    "type": "img",
+    "rect": [
+     0,
+     0,
+     1170,
+     1320
+    ],
+    "coupe_en_bas": false,
+    "texte_court": ""
+   },
+   {
+    "nom": "bloc: Le football français, du premier au troisième échelon.",
+    "type": "section",
+    "rect": [
+     0,
+     0,
+     1170,
+     1320
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "© Like tears in rain, CC BY-SA 4.0 COMPÉTITIONS Le football français, du premier au troisième échelon."
+   },
+   {
+    "nom": "titre: Le football français, du premier au troisième échelon.",
+    "type": "h1",
+    "rect": [
+     42,
+     888,
+     1128,
+     1212
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Le football français, du premier au troisième échelon."
+   },
+   {
+    "nom": "bloc: Ligue 1",
+    "type": "section",
+    "rect": [
+     42,
+     1320,
+     1128,
+     5028
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "© Like tears in rain, CC BY-SA 4.0 18 CLUBS Ligue 1 L'élite du football français : 18 clubs, 34 journées, les "
+   },
+   {
+    "nom": "bloc: Ligue 2",
+    "type": "section",
+    "rect": [
+     42,
+     1320,
+     1128,
+     5028
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "© Like tears in rain, CC BY-SA 4.0 18 CLUBS Ligue 1 L'élite du football français : 18 clubs, 34 journées, les "
+   },
+   {
+    "nom": "bloc: Ligue 3",
+    "type": "section",
+    "rect": [
+     42,
+     1320,
+     1128,
+     5028
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "© Like tears in rain, CC BY-SA 4.0 18 CLUBS Ligue 1 L'élite du football français : 18 clubs, 34 journées, les "
+   },
+   {
+    "nom": "carte-lien /competitions/ligue-1",
+    "type": "a",
+    "rect": [
+     42,
+     1416,
+     1128,
+     2556
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "© Like tears in rain, CC BY-SA 4.0 18 CLUBS Ligue 1 L'élite du football français : 18 clubs, 34 journées, les "
+   },
+   {
+    "nom": "img ",
+    "type": "img",
+    "rect": [
+     45,
+     1419,
+     1125,
+     2553
+    ],
+    "coupe_en_bas": false,
+    "texte_court": ""
+   },
+   {
+    "nom": "titre: Ligue 1",
+    "type": "h2",
+    "rect": [
+     117,
+     2124,
+     1053,
+     2213
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Ligue 1"
+   },
+   {
+    "nom": "carte-lien /competitions/ligue-2",
+    "type": "a",
+    "rect": [
+     42,
+     2604,
+     1128,
+     3744
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "© Chabe01, CC BY-SA 4.0 18 CLUBS Ligue 2 Le championnat de toutes les remontées : 18 clubs et une bataille pou"
+   },
+   {
+    "nom": "img ",
+    "type": "img",
+    "rect": [
+     45,
+     2607,
+     1125,
+     3741
+    ],
+    "coupe_en_bas": false,
+    "texte_court": ""
+   },
+   {
+    "nom": "titre: Ligue 2",
+    "type": "h2",
+    "rect": [
+     117,
+     3240,
+     1053,
+     3329
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Ligue 2"
+   },
+   {
+    "nom": "carte-lien /competitions/ligue-3",
+    "type": "a",
+    "rect": [
+     42,
+     3792,
+     1128,
+     4932
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "© Chabe01, CC BY-SA 4.0 18 CLUBS Ligue 3 Le troisième échelon, ses stades historiques et ses clubs qui rêvent "
+   },
+   {
+    "nom": "img ",
+    "type": "img",
+    "rect": [
+     45,
+     3795,
+     1125,
+     4929
+    ],
+    "coupe_en_bas": false,
+    "texte_court": ""
+   },
+   {
+    "nom": "titre: Ligue 3",
+    "type": "h2",
+    "rect": [
+     117,
+     4428,
+     1053,
+     4517
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Ligue 3"
+   },
+   {
+    "nom": "bloc: Les clubs",
+    "type": "section",
+    "rect": [
+     42,
+     5028,
+     1128,
+     9089
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "LIGUE 1 Les clubs Classement AJ Auxerre Angers AS Monaco Brest Le Havre AC Le Mans Lens Lille Lorient Lyon Mar"
+   },
+   {
+    "nom": "titre: Les clubs",
+    "type": "h2",
+    "rect": [
+     42,
+     5208,
+     405,
+     5296
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Les clubs"
+   },
+   {
+    "nom": "carte-lien /clubs/ligue-1/172",
+    "type": "a",
+    "rect": [
+     42,
+     5384,
+     567,
+     5753
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "AJ Auxerre"
+   },
+   {
+    "nom": "carte-lien /clubs/ligue-1/7868",
+    "type": "a",
+    "rect": [
+     603,
+     5384,
+     1128,
+     5753
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Angers"
+   },
+   {
+    "nom": "carte-lien /clubs/ligue-1/174",
+    "type": "a",
+    "rect": [
+     42,
+     5789,
+     567,
+     6158
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "AS Monaco"
+   },
+   {
+    "nom": "carte-lien /clubs/ligue-1/6997",
+    "type": "a",
+    "rect": [
+     603,
+     5789,
+     1128,
+     6158
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Brest"
+   },
+   {
+    "nom": "carte-lien /clubs/ligue-1/3236",
+    "type": "a",
+    "rect": [
+     42,
+     6194,
+     567,
+     6563
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Le Havre AC"
+   },
+   {
+    "nom": "carte-lien /clubs/ligue-1/2697",
+    "type": "a",
+    "rect": [
+     603,
+     6194,
+     1128,
+     6563
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Le Mans"
+   },
+   {
+    "nom": "carte-lien /clubs/ligue-1/175",
+    "type": "a",
+    "rect": [
+     42,
+     6599,
+     567,
+     6968
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Lens"
+   },
+   {
+    "nom": "carte-lien /clubs/ligue-1/166",
+    "type": "a",
+    "rect": [
+     603,
+     6599,
+     1128,
+     6968
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Lille"
+   },
+   {
+    "nom": "carte-lien /clubs/ligue-1/273",
+    "type": "a",
+    "rect": [
+     42,
+     7004,
+     567,
+     7373
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Lorient"
+   },
+   {
+    "nom": "carte-lien /clubs/ligue-1/167",
+    "type": "a",
+    "rect": [
+     603,
+     7004,
+     1128,
+     7373
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Lyon"
+   },
+   {
+    "nom": "carte-lien /clubs/ligue-1/176",
+    "type": "a",
+    "rect": [
+     42,
+     7409,
+     567,
+     7778
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Marseille"
+   },
+   {
+    "nom": "carte-lien /clubs/ligue-1/2502",
+    "type": "a",
+    "rect": [
+     603,
+     7409,
+     1128,
+     7778
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Nice"
+   },
+   {
+    "nom": "carte-lien /clubs/ligue-1/6851",
+    "type": "a",
+    "rect": [
+     42,
+     7814,
+     567,
+     8183
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Paris FC"
+   },
+   {
+    "nom": "carte-lien /clubs/ligue-1/160",
+    "type": "a",
+    "rect": [
+     603,
+     7814,
+     1128,
+     8183
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Paris Saint-Germain"
+   },
+   {
+    "nom": "carte-lien /clubs/ligue-1/169",
+    "type": "a",
+    "rect": [
+     42,
+     8219,
+     567,
+     8588
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Stade Rennais"
+   },
+   {
+    "nom": "carte-lien /clubs/ligue-1/180",
+    "type": "a",
+    "rect": [
+     603,
+     8219,
+     1128,
+     8588
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Strasbourg"
+   },
+   {
+    "nom": "carte-lien /clubs/ligue-1/179",
+    "type": "a",
+    "rect": [
+     42,
+     8624,
+     567,
+     8993
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Toulouse"
+   },
+   {
+    "nom": "carte-lien /clubs/ligue-1/170",
+    "type": "a",
+    "rect": [
+     603,
+     8624,
+     1128,
+     8993
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Troyes"
+   },
+   {
+    "nom": "bloc: Les clubs",
+    "type": "section",
+    "rect": [
+     42,
+     9089,
+     1128,
+     13151
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "LIGUE 2 Les clubs Classement Annecy AS Nancy Lorraine Boulogne Clermont Foot Dijon FCO Dunkerque Grenoble Guin"
+   },
+   {
+    "nom": "titre: Les clubs",
+    "type": "h2",
+    "rect": [
+     42,
+     9269,
+     405,
+     9357
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Les clubs"
+   },
+   {
+    "nom": "carte-lien /clubs/ligue-2/18066",
+    "type": "a",
+    "rect": [
+     42,
+     9446,
+     567,
+     9815
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Annecy"
+   },
+   {
+    "nom": "carte-lien /clubs/ligue-2/3267",
+    "type": "a",
+    "rect": [
+     603,
+     9446,
+     1128,
+     9815
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "AS Nancy Lorraine"
+   },
+   {
+    "nom": "carte-lien /clubs/ligue-2/7869",
+    "type": "a",
+    "rect": [
+     42,
+     9851,
+     567,
+     10220
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Boulogne"
+   },
+   {
+    "nom": "carte-lien /clubs/ligue-2/3171",
+    "type": "a",
+    "rect": [
+     603,
+     9851,
+     1128,
+     10220
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Clermont Foot"
+   },
+   {
+    "nom": "carte-lien /clubs/ligue-2/3170",
+    "type": "a",
+    "rect": [
+     42,
+     10256,
+     567,
+     10625
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Dijon FCO"
+   },
+   {
+    "nom": "carte-lien /clubs/ligue-2/7732",
+    "type": "a",
+    "rect": [
+     603,
+     10256,
+     1128,
+     10625
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Dunkerque"
+   },
+   {
+    "nom": "carte-lien /clubs/ligue-2/6994",
+    "type": "a",
+    "rect": [
+     42,
+     10661,
+     567,
+     11030
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Grenoble"
+   },
+   {
+    "nom": "carte-lien /clubs/ligue-2/171",
+    "type": "a",
+    "rect": [
+     603,
+     10661,
+     1128,
+     11030
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Guingamp"
+   },
+   {
+    "nom": "carte-lien /clubs/ligue-2/177",
+    "type": "a",
+    "rect": [
+     42,
+     11066,
+     567,
+     11435
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Metz"
+   },
+   {
+    "nom": "carte-lien /clubs/ligue-2/274",
+    "type": "a",
+    "rect": [
+     603,
+     11066,
+     1128,
+     11435
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Montpellier"
+   },
+   {
+    "nom": "carte-lien /clubs/ligue-2/165",
+    "type": "a",
+    "rect": [
+     42,
+     11471,
+     567,
+     11840
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Nantes"
+   },
+   {
+    "nom": "carte-lien /clubs/ligue-2/10678",
+    "type": "a",
+    "rect": [
+     603,
+     11471,
+     1128,
+     11840
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Pau"
+   },
+   {
+    "nom": "carte-lien /clubs/ligue-2/11884",
+    "type": "a",
+    "rect": [
+     42,
+     11876,
+     567,
+     12245
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Red Star FC 93"
+   },
+   {
+    "nom": "carte-lien /clubs/ligue-2/7719",
+    "type": "a",
+    "rect": [
+     603,
+     11876,
+     1128,
+     12245
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Rodez Aveyron"
+   },
+   {
+    "nom": "carte-lien /clubs/ligue-2/178",
+    "type": "a",
+    "rect": [
+     42,
+     12281,
+     567,
+     12650
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Saint-Étienne"
+   },
+   {
+    "nom": "carte-lien /clubs/ligue-2/272",
+    "type": "a",
+    "rect": [
+     603,
+     12281,
+     1128,
+     12650
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Sochaux"
+   },
+   {
+    "nom": "carte-lien /clubs/ligue-2/3243",
+    "type": "a",
+    "rect": [
+     42,
+     12686,
+     567,
+     13055
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Stade de Reims"
+   },
+   {
+    "nom": "carte-lien /clubs/ligue-2/3266",
+    "type": "a",
+    "rect": [
+     603,
+     12686,
+     1128,
+     13055
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Stade Laval"
+   },
+   {
+    "nom": "bloc: Les clubs",
+    "type": "section",
+    "rect": [
+     42,
+     13151,
+     1128,
+     17338
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "LIGUE 3 Les clubs Classement Amiens Aubagne Air Bel Bastia Bourg-Péronnas Caen Cannes Concarneau Fleury Le Puy"
+   },
+   {
+    "nom": "titre: Les clubs",
+    "type": "h2",
+    "rect": [
+     42,
+     13331,
+     405,
+     13419
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Les clubs"
+   },
+   {
+    "nom": "carte-lien /clubs/ligue-3/t135658",
+    "type": "a",
+    "rect": [
+     42,
+     13507,
+     567,
+     13876
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Amiens"
+   },
+   {
+    "nom": "carte-lien /clubs/ligue-3/t142640",
+    "type": "a",
+    "rect": [
+     603,
+     13507,
+     1128,
+     13876
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Aubagne Air Bel"
+   },
+   {
+    "nom": "carte-lien /clubs/ligue-3/t133933",
+    "type": "a",
+    "rect": [
+     42,
+     13912,
+     567,
+     14281
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Bastia"
+   },
+   {
+    "nom": "carte-lien /clubs/ligue-3/t135466",
+    "type": "a",
+    "rect": [
+     603,
+     13912,
+     1128,
+     14281
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Bourg-Péronnas"
+   },
+   {
+    "nom": "carte-lien /clubs/ligue-3/t134787",
+    "type": "a",
+    "rect": [
+     42,
+     14317,
+     567,
+     14686
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Caen"
+   },
+   {
+    "nom": "carte-lien /clubs/ligue-3/t140033",
+    "type": "a",
+    "rect": [
+     603,
+     14317,
+     1128,
+     14686
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Cannes"
+   },
+   {
+    "nom": "carte-lien /clubs/ligue-3/t138459",
+    "type": "a",
+    "rect": [
+     42,
+     14722,
+     567,
+     15091
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Concarneau"
+   },
+   {
+    "nom": "carte-lien /clubs/ligue-3/t142604",
+    "type": "a",
+    "rect": [
+     603,
+     14722,
+     1128,
+     15091
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Fleury"
+   },
+   {
+    "nom": "carte-lien /clubs/ligue-3/t138458",
+    "type": "a",
+    "rect": [
+     42,
+     15127,
+     567,
+     15496
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Le Puy-en-Velay"
+   },
+   {
+    "nom": "carte-lien /clubs/ligue-3/t134712",
+    "type": "a",
+    "rect": [
+     603,
+     15127,
+     1128,
+     15496
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Orléans"
+   },
+   {
+    "nom": "carte-lien /clubs/ligue-3/t146312",
+    "type": "a",
+    "rect": [
+     42,
+     15532,
+     567,
+     15964
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Paris 13 Atletico"
+   },
+   {
+    "nom": "carte-lien /clubs/ligue-3/t135890",
+    "type": "a",
+    "rect": [
+     603,
+     15532,
+     1128,
+     15964
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Quevilly-Rouen Métropole"
+   },
+   {
+    "nom": "carte-lien /clubs/ligue-3/t138067",
+    "type": "a",
+    "rect": [
+     42,
+     16000,
+     567,
+     16369
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Rouen"
+   },
+   {
+    "nom": "carte-lien /clubs/ligue-3/t147875",
+    "type": "a",
+    "rect": [
+     603,
+     16000,
+     1128,
+     16369
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Thionville Lusitanos"
+   },
+   {
+    "nom": "carte-lien /clubs/ligue-3/t133706",
+    "type": "a",
+    "rect": [
+     42,
+     16405,
+     567,
+     16774
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Valenciennes"
+   },
+   {
+    "nom": "carte-lien /clubs/ligue-3/t137672",
+    "type": "a",
+    "rect": [
+     603,
+     16405,
+     1128,
+     16774
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Versailles"
+   },
+   {
+    "nom": "carte-lien /clubs/ligue-3/t144769",
+    "type": "a",
+    "rect": [
+     42,
+     16810,
+     567,
+     17242
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "VFC La Roche-sur-Yon"
+   },
+   {
+    "nom": "carte-lien /clubs/ligue-3/t138823",
+    "type": "a",
+    "rect": [
+     603,
+     16810,
+     1128,
+     17242
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Villefranche Beaujolais"
+   }
+  ],
+  "blocs_cles": [
+   {
+    "nom": "carte_championnat_1",
+    "rect": [
+     42,
+     1416,
+     1128,
+     2556
+    ],
+    "hors_cadre_horizontal": false,
+    "href": "/competitions/ligue-1",
+    "texte_court": "© Like tears in rain, CC BY-SA 4.0 18 CLUBS Ligue 1 L'élite du football français : 18 clubs, 34 journées, les "
+   },
+   {
+    "nom": "carte_championnat_2",
+    "rect": [
+     42,
+     2604,
+     1128,
+     3744
+    ],
+    "hors_cadre_horizontal": false,
+    "href": "/competitions/ligue-2",
+    "texte_court": "© Chabe01, CC BY-SA 4.0 18 CLUBS Ligue 2 Le championnat de toutes les remontées : 18 clubs et une bataille pou"
+   },
+   {
+    "nom": "carte_championnat_3",
+    "rect": [
+     42,
+     3792,
+     1128,
+     4932
+    ],
+    "hors_cadre_horizontal": false,
+    "href": "/competitions/ligue-3",
+    "texte_court": "© Chabe01, CC BY-SA 4.0 18 CLUBS Ligue 3 Le troisième échelon, ses stades historiques et ses clubs qui rêvent "
+   }
+  ]
+ },
+ "home": {
+  "fichier": "home.png",
+  "url": "https://hexagoaltv.pages.dev/",
+  "taille": [
+   1170,
+   18000
+  ],
+  "hauteur_page_complete_px": 54774,
+  "tronquee": true,
+  "images_total": 82,
+  "images_en_echec": [
+   {
+    "src": "https://a.espncdn.com/i/teamlogos/soccer/500/7732.png",
+    "alt": "",
+    "rect": [
+     7017,
+     9834,
+     7137,
+     9954
+    ]
+   },
+   {
+    "src": "https://a.espncdn.com/i/teamlogos/soccer/500/11884.png",
+    "alt": "",
+    "rect": [
+     7545,
+     9834,
+     7665,
+     9954
+    ]
+   }
+  ],
+  "sections": [
+   {
+    "nom": "img ",
+    "type": "img",
+    "rect": [
+     0,
+     0,
+     1170,
+     2822
+    ],
+    "coupe_en_bas": false,
+    "texte_court": ""
+   },
+   {
+    "nom": "bloc: Tout le football français. Une seule destination.",
+    "type": "section",
+    "rect": [
+     0,
+     0,
+     1170,
+     2822
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "© Like tears in rain, CC BY-SA 4.0 Ligue 1 Ligue 2 Ligue 3 Tout le football français. Une seule destination. L"
+   },
+   {
+    "nom": "titre: Tout le football français. Une seule destination.",
+    "type": "h1",
+    "rect": [
+     42,
+     564,
+     1128,
+     1066
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Tout le football français. Une seule destination."
+   },
+   {
+    "nom": "ul g-proof",
+    "type": "ul",
+    "rect": [
+     42,
+     1918,
+     1128,
+     2129
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "3 championnats, 1 abonnement Dès 12,99 €/mois Formules sans engagement Paiement sécurisé par Stripe"
+   },
+   {
+    "nom": "carte-lien /match/401876370",
+    "type": "a",
+    "rect": [
+     42,
+     2195,
+     1128,
+     2678
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "L'AFFICHE Paris Saint-Germain – Paris FC samedi 12 décembre · 17:15"
+   },
+   {
+    "nom": "carte-lien /paiement/engagement?code=LANCEMENT",
+    "type": "a",
+    "rect": [
+     117,
+     3677,
+     429,
+     3791
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "En profiter"
+   },
+   {
+    "nom": "bloc: Trois championnats, une seule plateforme",
+    "type": "section",
+    "rect": [
+     42,
+     4777,
+     1128,
+     8833
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "COMPÉTITIONS Trois championnats, une seule plateforme © Like tears in rain, CC BY-SA 4.0 L1 Ligue 1 L'élite du"
+   },
+   {
+    "nom": "bloc: Ligue 1",
+    "type": "section",
+    "rect": [
+     42,
+     4777,
+     1128,
+     8833
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "COMPÉTITIONS Trois championnats, une seule plateforme © Like tears in rain, CC BY-SA 4.0 L1 Ligue 1 L'élite du"
+   },
+   {
+    "nom": "bloc: Ligue 2",
+    "type": "section",
+    "rect": [
+     42,
+     4777,
+     1128,
+     8833
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "COMPÉTITIONS Trois championnats, une seule plateforme © Like tears in rain, CC BY-SA 4.0 L1 Ligue 1 L'élite du"
+   },
+   {
+    "nom": "bloc: Ligue 3",
+    "type": "section",
+    "rect": [
+     42,
+     4777,
+     1128,
+     8833
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "COMPÉTITIONS Trois championnats, une seule plateforme © Like tears in rain, CC BY-SA 4.0 L1 Ligue 1 L'élite du"
+   },
+   {
+    "nom": "titre: Trois championnats, une seule plateforme",
+    "type": "h2",
+    "rect": [
+     42,
+     4957,
+     1128,
+     5133
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Trois championnats, une seule plateforme"
+   },
+   {
+    "nom": "carte-lien /competitions/ligue-1",
+    "type": "a",
+    "rect": [
+     42,
+     5221,
+     1128,
+     6361
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "© Like tears in rain, CC BY-SA 4.0 L1 Ligue 1 L'élite du football français : 18 clubs, 34 journées, les plus g"
+   },
+   {
+    "nom": "img ",
+    "type": "img",
+    "rect": [
+     45,
+     5224,
+     1125,
+     6358
+    ],
+    "coupe_en_bas": false,
+    "texte_court": ""
+   },
+   {
+    "nom": "titre: Ligue 1",
+    "type": "h3",
+    "rect": [
+     117,
+     5928,
+     1053,
+     6016
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Ligue 1"
+   },
+   {
+    "nom": "carte-lien /competitions/ligue-2",
+    "type": "a",
+    "rect": [
+     42,
+     6409,
+     1128,
+     7549
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "© Chabe01, CC BY-SA 4.0 L2 Ligue 2 Le championnat de toutes les remontées : 18 clubs et une bataille pour la m"
+   },
+   {
+    "nom": "img ",
+    "type": "img",
+    "rect": [
+     45,
+     6412,
+     1125,
+     7546
+    ],
+    "coupe_en_bas": false,
+    "texte_court": ""
+   },
+   {
+    "nom": "titre: Ligue 2",
+    "type": "h3",
+    "rect": [
+     117,
+     7044,
+     1053,
+     7132
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Ligue 2"
+   },
+   {
+    "nom": "carte-lien /competitions/ligue-3",
+    "type": "a",
+    "rect": [
+     42,
+     7597,
+     1128,
+     8737
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "© Chabe01, CC BY-SA 4.0 L3 Ligue 3 Le troisième échelon, ses stades historiques et ses clubs qui rêvent du mon"
+   },
+   {
+    "nom": "img ",
+    "type": "img",
+    "rect": [
+     45,
+     7600,
+     1125,
+     8734
+    ],
+    "coupe_en_bas": false,
+    "texte_court": ""
+   },
+   {
+    "nom": "titre: Ligue 3",
+    "type": "h3",
+    "rect": [
+     117,
+     8232,
+     1053,
+     8320
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Ligue 3"
+   },
+   {
+    "nom": "bloc: Les matchs à suivre",
+    "type": "section",
+    "rect": [
+     42,
+     8833,
+     1128,
+     10509
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "CETTE SEMAINE Les matchs à suivre Les prochaines rencontres des trois championnats, avec leur stade et leur he"
+   },
+   {
+    "nom": "titre: Les matchs à suivre",
+    "type": "h2",
+    "rect": [
+     42,
+     9061,
+     1128,
+     9149
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Les matchs à suivre"
+   },
+   {
+    "nom": "carte-lien /match/l3-2508632",
+    "type": "a",
+    "rect": [
+     42,
+     9633,
+     976,
+     10223
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Ligue 3 À venir jeu. 3 déc. Caen 20:45 Cannes Journée 14 Stade Michel d'Ornano"
+   },
+   {
+    "nom": "carte-lien /match/401876682",
+    "type": "a",
+    "rect": [
+     1018,
+     9633,
+     1170,
+     10223
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Ligue 2 À venir ven. 4 déc. Annecy 20:00 Stade Laval Journée 14 Parc des Sports"
+   },
+   {
+    "nom": "bloc: Le football français, sans rien manquer",
+    "type": "section",
+    "rect": [
+     42,
+     10509,
+     1128,
+     15742
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "POURQUOI HEXAGOAL Le football français, sans rien manquer © Like tears in rain, CC BY-SA 4.0 LE CLASSIQUE Des "
+   },
+   {
+    "nom": "bloc: Trois championnats",
+    "type": "section",
+    "rect": [
+     42,
+     10509,
+     1128,
+     15742
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "POURQUOI HEXAGOAL Le football français, sans rien manquer © Like tears in rain, CC BY-SA 4.0 LE CLASSIQUE Des "
+   },
+   {
+    "nom": "bloc: Calendriers à jour",
+    "type": "section",
+    "rect": [
+     42,
+     10509,
+     1128,
+     15742
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "POURQUOI HEXAGOAL Le football français, sans rien manquer © Like tears in rain, CC BY-SA 4.0 LE CLASSIQUE Des "
+   },
+   {
+    "nom": "bloc: Fiches de match",
+    "type": "section",
+    "rect": [
+     42,
+     10509,
+     1128,
+     15742
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "POURQUOI HEXAGOAL Le football français, sans rien manquer © Like tears in rain, CC BY-SA 4.0 LE CLASSIQUE Des "
+   },
+   {
+    "nom": "bloc: Résumés de chaque journée",
+    "type": "section",
+    "rect": [
+     42,
+     10509,
+     1128,
+     15742
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "POURQUOI HEXAGOAL Le football français, sans rien manquer © Like tears in rain, CC BY-SA 4.0 LE CLASSIQUE Des "
+   },
+   {
+    "nom": "bloc: Vidéos officielles",
+    "type": "section",
+    "rect": [
+     42,
+     10509,
+     1128,
+     15742
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "POURQUOI HEXAGOAL Le football français, sans rien manquer © Like tears in rain, CC BY-SA 4.0 LE CLASSIQUE Des "
+   },
+   {
+    "nom": "bloc: Jusqu'à 3 écrans",
+    "type": "section",
+    "rect": [
+     42,
+     10509,
+     1128,
+     15742
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "POURQUOI HEXAGOAL Le football français, sans rien manquer © Like tears in rain, CC BY-SA 4.0 LE CLASSIQUE Des "
+   },
+   {
+    "nom": "titre: Le football français, sans rien manquer",
+    "type": "h2",
+    "rect": [
+     42,
+     10689,
+     1128,
+     10866
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Le football français, sans rien manquer"
+   },
+   {
+    "nom": "img ",
+    "type": "img",
+    "rect": [
+     45,
+     10957,
+     1125,
+     11911
+    ],
+    "coupe_en_bas": false,
+    "texte_court": ""
+   },
+   {
+    "nom": "titre: Trois championnats",
+    "type": "h3",
+    "rect": [
+     111,
+     12223,
+     1059,
+     12295
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Trois championnats"
+   },
+   {
+    "nom": "titre: Calendriers à jour",
+    "type": "h3",
+    "rect": [
+     111,
+     12829,
+     1059,
+     12901
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Calendriers à jour"
+   },
+   {
+    "nom": "titre: Fiches de match",
+    "type": "h3",
+    "rect": [
+     111,
+     13507,
+     1059,
+     13579
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Fiches de match"
+   },
+   {
+    "nom": "titre: Résumés de chaque journée",
+    "type": "h3",
+    "rect": [
+     111,
+     14113,
+     1059,
+     14185
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Résumés de chaque journée"
+   },
+   {
+    "nom": "titre: Vidéos officielles",
+    "type": "h3",
+    "rect": [
+     111,
+     14719,
+     1059,
+     14791
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Vidéos officielles"
+   },
+   {
+    "nom": "titre: Jusqu'à 3 écrans",
+    "type": "h3",
+    "rect": [
+     111,
+     15325,
+     1059,
+     15397
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Jusqu'à 3 écrans"
+   },
+   {
+    "nom": "bloc: Quatre formules, le même football",
+    "type": "section",
+    "rect": [
+     42,
+     15742,
+     1128,
+     21951
+    ],
+    "coupe_en_bas": true,
+    "texte_court": "ABONNEMENTS Quatre formules, le même football Gratuit pour tous, sans abonnement : calendriers, résultats, cla"
+   },
+   {
+    "nom": "titre: Quatre formules, le même football",
+    "type": "h2",
+    "rect": [
+     42,
+     15970,
+     1128,
+     16146
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Quatre formules, le même football"
+   },
+   {
+    "nom": "article g-glass g-plan g-plan-featured",
+    "type": "article",
+    "rect": [
+     42,
+     16630,
+     1128,
+     18015
+    ],
+    "coupe_en_bas": true,
+    "texte_court": "Avec engagement Le meilleur prix 19,99 € / mois 3 écrans · engagement 12 mois · 239,88 € sur 12 mois Accès aux"
+   },
+   {
+    "nom": "bloc: Avec engagement",
+    "type": "article",
+    "rect": [
+     42,
+     16630,
+     1128,
+     18015
+    ],
+    "coupe_en_bas": true,
+    "texte_court": "Avec engagement Le meilleur prix 19,99 € / mois 3 écrans · engagement 12 mois · 239,88 € sur 12 mois Accès aux"
+   },
+   {
+    "nom": "svg ",
+    "type": "svg",
+    "rect": [
+     42,
+     16630,
+     1128,
+     18015
+    ],
+    "coupe_en_bas": true,
+    "texte_court": ""
+   },
+   {
+    "nom": "titre: Avec engagement",
+    "type": "h3",
+    "rect": [
+     123,
+     16714,
+     635,
+     16786
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Avec engagement"
+   },
+   {
+    "nom": "ul ",
+    "type": "ul",
+    "rect": [
+     123,
+     17206,
+     1047,
+     17536
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Accès aux trois championnats Engagement de 12 mois 60 € économisés par an par rapport à l'offre sans engagemen"
+   },
+   {
+    "nom": "carte-lien /paiement/engagement",
+    "type": "a",
+    "rect": [
+     123,
+     17790,
+     1047,
+     17934
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Continuer vers le paiement"
+   }
+  ],
+  "blocs_cles": [
+   {
+    "nom": "heros",
+    "rect": [
+     42,
+     0,
+     1128,
+     2822
+    ],
+    "texte_court": "Ligue 1 Ligue 2 Ligue 3 Tout le football français. Une seule destination. La plateforme du football français :"
+   },
+   {
+    "nom": "bouton_decouvrir_abonnements",
+    "rect": [
+     42,
+     1504,
+     1128,
+     1840
+    ],
+    "texte_court": "Découvrir les abonnements Découvrir les compétitions"
+   },
+   {
+    "nom": "carte_affiche",
+    "rect": [
+     42,
+     2195,
+     1128,
+     2678
+    ],
+    "texte_court": "L'AFFICHE Paris Saint-Germain – Paris FC samedi 12 décembre · 17:15"
+   },
+   {
+    "nom": "offre_lancement",
+    "rect": [
+     42,
+     2822,
+     1128,
+     3950
+    ],
+    "texte_court": "OFFRE DE LANCEMENT -50 % sur le premier mois, avec le code Valable sur toutes les formules jusqu'au 31 décembr"
+   },
+   {
+    "nom": "carte_championnat_ligue1",
+    "rect": [
+     42,
+     5221,
+     1128,
+     8737
+    ],
+    "texte_court": "© Like tears in rain, CC BY-SA 4.0 L1 Ligue 1 L'élite du football français : 18 clubs, 34 journées, les plus g"
+   },
+   {
+    "nom": "carte_championnat_ligue1_b",
+    "rect": [
+     117,
+     5550,
+     1053,
+     6286
+    ],
+    "texte_court": "L1 Ligue 1 L'élite du football français : 18 clubs, 34 journées, les plus grandes affiches du pays. En tête : "
+   },
+   {
+    "nom": "carte_championnat_ligue2_b",
+    "rect": [
+     117,
+     6666,
+     1053,
+     7474
+    ],
+    "texte_court": "L2 Ligue 2 Le championnat de toutes les remontées : 18 clubs et une bataille pour la montée jusqu'à la dernièr"
+   },
+   {
+    "nom": "carte_championnat_ligue3_b",
+    "rect": [
+     117,
+     7854,
+     1053,
+     8662
+    ],
+    "texte_court": "L3 Ligue 3 Le troisième échelon, ses stades historiques et ses clubs qui rêvent du monde professionnel. En têt"
+   },
+   {
+    "nom": "prochains_matchs_section",
+    "rect": [
+     42,
+     8833,
+     1128,
+     10509
+    ],
+    "texte_court": "CETTE SEMAINE Les matchs à suivre Les prochaines rencontres des trois championnats, avec leur stade et leur he"
+   },
+   {
+    "nom": "carte_match_1",
+    "rect": [
+     42,
+     9633,
+     1128,
+     10253
+    ],
+    "texte_court": "Ligue 3 À venir jeu. 3 déc. Caen 20:45 Cannes Journée 14 Stade Michel d'Ornano Ligue 2 À venir ven. 4 déc. Ann"
+   },
+   {
+    "nom": "formule_avec_engagement",
+    "rect": [
+     42,
+     16630,
+     1128,
+     18015
+    ],
+    "texte_court": "Avec engagement Le meilleur prix 19,99 € / mois 3 écrans · engagement 12 mois · 239,88 € sur 12 mois Accès aux"
+   },
+   {
+    "nom": "carte_championnat_1",
+    "rect": [
+     42,
+     5221,
+     1128,
+     6361
+    ],
+    "hors_cadre_horizontal": false,
+    "href": "/competitions/ligue-1",
+    "texte_court": "© Like tears in rain, CC BY-SA 4.0 L1 Ligue 1 L'élite du football français : 18 clubs, 34 journées, les plus g"
+   },
+   {
+    "nom": "carte_championnat_2",
+    "rect": [
+     42,
+     6409,
+     1128,
+     7549
+    ],
+    "hors_cadre_horizontal": false,
+    "href": "/competitions/ligue-2",
+    "texte_court": "© Chabe01, CC BY-SA 4.0 L2 Ligue 2 Le championnat de toutes les remontées : 18 clubs et une bataille pour la m"
+   },
+   {
+    "nom": "carte_championnat_3",
+    "rect": [
+     42,
+     7597,
+     1128,
+     8737
+    ],
+    "hors_cadre_horizontal": false,
+    "href": "/competitions/ligue-3",
+    "texte_court": "© Chabe01, CC BY-SA 4.0 L3 Ligue 3 Le troisième échelon, ses stades historiques et ses clubs qui rêvent du mon"
+   },
+   {
+    "nom": "carte_match_1",
+    "rect": [
+     42,
+     2195,
+     1128,
+     2678
+    ],
+    "hors_cadre_horizontal": false,
+    "href": "/match/401876370",
+    "texte_court": "L'AFFICHE Paris Saint-Germain – Paris FC samedi 12 décembre · 17:15"
+   },
+   {
+    "nom": "carte_match_2",
+    "rect": [
+     42,
+     9633,
+     976,
+     10223
+    ],
+    "hors_cadre_horizontal": false,
+    "href": "/match/l3-2508632",
+    "texte_court": "Ligue 3 À venir jeu. 3 déc. Caen 20:45 Cannes Journée 14 Stade Michel d'Ornano"
+   },
+   {
+    "nom": "carte_match_3",
+    "rect": [
+     1018,
+     9633,
+     1952,
+     10223
+    ],
+    "hors_cadre_horizontal": false,
+    "href": "/match/401876682",
+    "texte_court": "Ligue 2 À venir ven. 4 déc. Annecy 20:00 Stade Laval Journée 14 Parc des Sports"
+   },
+   {
+    "nom": "carte_match_4",
+    "rect": [
+     1994,
+     9633,
+     2928,
+     10223
+    ],
+    "hors_cadre_horizontal": true,
+    "href": "/match/401876681",
+    "texte_court": "Ligue 2 À venir ven. 4 déc. Boulogne 20:00 Pau Journée 14 Stade de la Libération"
+   },
+   {
+    "nom": "carte_match_5",
+    "rect": [
+     2970,
+     9633,
+     3904,
+     10223
+    ],
+    "hors_cadre_horizontal": true,
+    "href": "/match/401876680",
+    "texte_court": "Ligue 2 À venir ven. 4 déc. Clermont Foot 20:00 Metz Journée 14 Stade Gabriel-Montpied"
+   },
+   {
+    "nom": "carte_match_6",
+    "rect": [
+     3946,
+     9633,
+     4880,
+     10223
+    ],
+    "hors_cadre_horizontal": true,
+    "href": "/match/401876679",
+    "texte_court": "Ligue 2 À venir ven. 4 déc. Dijon FCO 20:00 Sochaux Journée 14 Stade Gaston-Gérard"
+   },
+   {
+    "nom": "carte_match_7",
+    "rect": [
+     4922,
+     9633,
+     5856,
+     10223
+    ],
+    "hors_cadre_horizontal": true,
+    "href": "/match/401876677",
+    "texte_court": "Ligue 2 À venir ven. 4 déc. Grenoble 20:00 Guingamp Journée 14 Stade des Alpes"
+   },
+   {
+    "nom": "carte_match_8",
+    "rect": [
+     5898,
+     9633,
+     6832,
+     10223
+    ],
+    "hors_cadre_horizontal": true,
+    "href": "/match/401876378",
+    "texte_court": "Ligue 1 À venir ven. 4 déc. Toulouse 20:45 Paris Saint-Germain Journée 13 Stadium Municipal de Toulouse"
+   },
+   {
+    "nom": "carte_match_9",
+    "rect": [
+     6874,
+     9633,
+     7808,
+     10223
+    ],
+    "hors_cadre_horizontal": true,
+    "href": "/match/401876678",
+    "texte_court": "Ligue 2 À venir sam. 5 déc. Dunkerque 14:00 Red Star FC 93 Journée 14 Stade Marcel-Tribut"
+   }
+  ]
+ },
+ "ligue-1": {
+  "fichier": "ligue-1.png",
+  "url": "https://hexagoaltv.pages.dev/competitions/ligue-1",
+  "taille": [
+   1170,
+   18000
+  ],
+  "hauteur_page_complete_px": 30756,
+  "tronquee": true,
+  "images_total": 99,
+  "images_en_echec": [
+   {
+    "src": "https://a.espncdn.com/i/teamlogos/soccer/500/170.png",
+    "alt": "",
+    "rect": [
+     6042,
+     2376,
+     6162,
+     2496
+    ]
+   },
+   {
+    "src": "https://a.espncdn.com/i/teamlogos/soccer/500/167.png",
+    "alt": "",
+    "rect": [
+     6570,
+     2376,
+     6690,
+     2496
+    ]
+   },
+   {
+    "src": "https://a.espncdn.com/i/teamlogos/soccer/500/169.png",
+    "alt": "",
+    "rect": [
+     7017,
+     2376,
+     7137,
+     2496
+    ]
+   },
+   {
+    "src": "https://a.espncdn.com/i/teamlogos/soccer/500/6997.png",
+    "alt": "",
+    "rect": [
+     7545,
+     2376,
+     7665,
+     2496
+    ]
+   },
+   {
+    "src": "https://a.espncdn.com/i/teamlogos/soccer/500/176.png",
+    "alt": "",
+    "rect": [
+     7992,
+     2376,
+     8112,
+     2496
+    ]
+   },
+   {
+    "src": "https://a.espncdn.com/i/teamlogos/soccer/500/2502.png",
+    "alt": "",
+    "rect": [
+     8523,
+     2376,
+     8643,
+     2496
+    ]
+   },
+   {
+    "src": "https://hexagoaltv.pages.dev/stades/stade-louis-ii.jpg",
+    "alt": "Rendu 3D du Stade Louis-II",
+    "rect": [
+     5835,
+     25146,
+     6894,
+     25740
+    ]
+   },
+   {
+    "src": "https://hexagoaltv.pages.dev/stades/roazhon-park.jpg",
+    "alt": "Rendu 3D du Roazhon Park",
+    "rect": [
+     6813,
+     25146,
+     7872,
+     25740
+    ]
+   },
+   {
+    "src": "https://hexagoaltv.pages.dev/stades/stade-francis-le-ble.jpg",
+    "alt": "Rendu 3D du Stade Francis-Le Blé",
+    "rect": [
+     7788,
+     25146,
+     8847,
+     25740
+    ]
+   },
+   {
+    "src": "https://hexagoaltv.pages.dev/stades/stade-du-moustoir.jpg",
+    "alt": "Rendu 3D du Stade du Moustoir",
+    "rect": [
+     8763,
+     25146,
+     9822,
+     25740
+    ]
+   },
+   {
+    "src": "https://hexagoaltv.pages.dev/stades/stadium-de-toulouse.jpg",
+    "alt": "Rendu 3D du Stadium de Toulouse",
+    "rect": [
+     9738,
+     25146,
+     10797,
+     25740
+    ]
+   },
+   {
+    "src": "https://hexagoaltv.pages.dev/stades/stade-de-la-meinau.jpg",
+    "alt": "Rendu 3D du Stade de la Meinau",
+    "rect": [
+     10716,
+     25146,
+     11775,
+     25740
+    ]
+   },
+   {
+    "src": "https://hexagoaltv.pages.dev/stades/stade-de-l-abbe-deschamps.jpg",
+    "alt": "Rendu 3D du Stade de l'Abbé-Deschamps",
+    "rect": [
+     11691,
+     25146,
+     12750,
+     25740
+    ]
+   },
+   {
+    "src": "https://hexagoaltv.pages.dev/stades/stade-marie-marvingt.jpg",
+    "alt": "Rendu 3D du Stade Marie-Marvingt",
+    "rect": [
+     12666,
+     25146,
+     13725,
+     25740
+    ]
+   },
+   {
+    "src": "https://hexagoaltv.pages.dev/stades/stade-raymond-kopa.jpg",
+    "alt": "Rendu 3D du Stade Raymond-Kopa",
+    "rect": [
+     13644,
+     25146,
+     14703,
+     25740
+    ]
+   },
+   {
+    "src": "https://hexagoaltv.pages.dev/stades/stade-de-l-aube.jpg",
+    "alt": "Rendu 3D du Stade de l'Aube",
+    "rect": [
+     14619,
+     25146,
+     15678,
+     25740
+    ]
+   },
+   {
+    "src": "https://hexagoaltv.pages.dev/stades/stade-oceane.jpg",
+    "alt": "Rendu 3D du Stade Océane",
+    "rect": [
+     15594,
+     25146,
+     16653,
+     25740
+    ]
+   },
+   {
+    "src": "https://hexagoaltv.pages.dev/stades/stade-jean-bouin.jpg",
+    "alt": "Rendu 3D du Stade Jean-Bouin",
+    "rect": [
+     16572,
+     25146,
+     17631,
+     25740
+    ]
+   }
+  ],
+  "sections": [
+   {
+    "nom": "img ",
+    "type": "img",
+    "rect": [
+     0,
+     0,
+     1170,
+     1670
+    ],
+    "coupe_en_bas": false,
+    "texte_court": ""
+   },
+   {
+    "nom": "bloc: Ligue 1",
+    "type": "section",
+    "rect": [
+     0,
+     0,
+     1170,
+     1670
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "© Like tears in rain, CC BY-SA 4.0 Ligue 1 Ligue 2 Ligue 3 SAISON EN COURS Ligue 1 L'élite du football françai"
+   },
+   {
+    "nom": "carte-lien /competitions/ligue-1",
+    "type": "a",
+    "rect": [
+     42,
+     420,
+     258,
+     552
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Ligue 1"
+   },
+   {
+    "nom": "carte-lien /competitions/ligue-2",
+    "type": "a",
+    "rect": [
+     282,
+     420,
+     507,
+     552
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Ligue 2"
+   },
+   {
+    "nom": "carte-lien /competitions/ligue-3",
+    "type": "a",
+    "rect": [
+     531,
+     420,
+     755,
+     552
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Ligue 3"
+   },
+   {
+    "nom": "titre: Ligue 1",
+    "type": "h1",
+    "rect": [
+     42,
+     1134,
+     1128,
+     1271
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Ligue 1"
+   },
+   {
+    "nom": "bloc: Prochains matchs",
+    "type": "section",
+    "rect": [
+     42,
+     1670,
+     1128,
+     2961
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "À VENIR Prochains matchs Calendrier complet À venir ven. 4 déc. Toulouse 20:45 Paris Saint-Germain Journée 13 "
+   },
+   {
+    "nom": "titre: Prochains matchs",
+    "type": "h2",
+    "rect": [
+     42,
+     1850,
+     730,
+     1938
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Prochains matchs"
+   },
+   {
+    "nom": "carte-lien /match/401876378",
+    "type": "a",
+    "rect": [
+     42,
+     2163,
+     976,
+     2835
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "À venir ven. 4 déc. Toulouse 20:45 Paris Saint-Germain Journée 13 Stadium Municipal de Toulouse"
+   },
+   {
+    "nom": "carte-lien /match/401876384",
+    "type": "a",
+    "rect": [
+     1018,
+     2163,
+     1170,
+     2835
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "À venir sam. 5 déc. Lille 17:15 AJ Auxerre Journée 13 Decathlon Arena - Stade Pierre-Mauroy"
+   },
+   {
+    "nom": "bloc: Classement de la Ligue 1",
+    "type": "section",
+    "rect": [
+     42,
+     4005,
+     1128,
+     10471
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "CLASSEMENT Classement de la Ligue 1 Classement Ligue 1 # CLUB J DIFF. PTS 1 Paris Saint-Germain 12 +15 29 2 Pa"
+   },
+   {
+    "nom": "bloc: Journée 12",
+    "type": "section",
+    "rect": [
+     42,
+     4005,
+     1128,
+     10471
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "CLASSEMENT Classement de la Ligue 1 Classement Ligue 1 # CLUB J DIFF. PTS 1 Paris Saint-Germain 12 +15 29 2 Pa"
+   },
+   {
+    "nom": "titre: Classement de la Ligue 1",
+    "type": "h2",
+    "rect": [
+     42,
+     4185,
+     975,
+     4273
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Classement de la Ligue 1"
+   },
+   {
+    "nom": "table g-table",
+    "type": "table",
+    "rect": [
+     45,
+     4364,
+     1128,
+     7026
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Classement Ligue 1 # CLUB J DIFF. PTS 1 Paris Saint-Germain 12 +15 29 2 Paris FC 12 +10 23 3 Marseille 12 +9 2"
+   },
+   {
+    "nom": "ul g-zone-legend",
+    "type": "ul",
+    "rect": [
+     45,
+     7062,
+     1125,
+     7279
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "1e : Champion de France 16e : Barrage contre le vainqueur des play-offs de Ligue 2 17e à 18e : Relégation en L"
+   },
+   {
+    "nom": "titre: Journée 12",
+    "type": "h2",
+    "rect": [
+     42,
+     7569,
+     653,
+     7657
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Journée 12"
+   },
+   {
+    "nom": "carte-lien /match/401876392",
+    "type": "a",
+    "rect": [
+     45,
+     7946,
+     1125,
+     8207
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Terminé Brest 1 – 0 Paris FC"
+   },
+   {
+    "nom": "carte-lien /match/401876394",
+    "type": "a",
+    "rect": [
+     45,
+     8207,
+     1125,
+     8468
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Terminé Angers 2 – 5 Lens"
+   },
+   {
+    "nom": "carte-lien /match/401876391",
+    "type": "a",
+    "rect": [
+     45,
+     8468,
+     1125,
+     8729
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Terminé Le Havre AC 1 – 3 Strasbourg"
+   },
+   {
+    "nom": "carte-lien /match/401876390",
+    "type": "a",
+    "rect": [
+     45,
+     8729,
+     1125,
+     8990
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Terminé Le Mans 2 – 1 Lille"
+   },
+   {
+    "nom": "carte-lien /match/401876388",
+    "type": "a",
+    "rect": [
+     45,
+     8990,
+     1125,
+     9251
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Terminé Nice 4 – 1 Troyes"
+   },
+   {
+    "nom": "carte-lien /match/401876387",
+    "type": "a",
+    "rect": [
+     45,
+     9251,
+     1125,
+     9512
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Terminé Paris Saint-Germain 2 – 0 Lorient"
+   },
+   {
+    "nom": "carte-lien /match/401876393",
+    "type": "a",
+    "rect": [
+     45,
+     9512,
+     1125,
+     9773
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Terminé AJ Auxerre 0 – 2 Marseille"
+   },
+   {
+    "nom": "carte-lien /match/401876386",
+    "type": "a",
+    "rect": [
+     45,
+     9773,
+     1125,
+     10034
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Terminé Toulouse 3 – 2 Stade Rennais"
+   },
+   {
+    "nom": "carte-lien /match/401876389",
+    "type": "a",
+    "rect": [
+     45,
+     10034,
+     1125,
+     10292
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Terminé Lyon 1 – 3 AS Monaco"
+   },
+   {
+    "nom": "bloc: Format et règlement",
+    "type": "section",
+    "rect": [
+     42,
+     10471,
+     1128,
+     15438
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "LA COMPÉTITION · SAISON 2026-2027 Format et règlement 18 clubs se rencontrent en matchs aller et retour, soit "
+   },
+   {
+    "nom": "bloc: Meilleurs buteurs",
+    "type": "section",
+    "rect": [
+     42,
+     10471,
+     1128,
+     15438
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "LA COMPÉTITION · SAISON 2026-2027 Format et règlement 18 clubs se rencontrent en matchs aller et retour, soit "
+   },
+   {
+    "nom": "bloc: Meilleurs passeurs",
+    "type": "section",
+    "rect": [
+     42,
+     10471,
+     1128,
+     15438
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "LA COMPÉTITION · SAISON 2026-2027 Format et règlement 18 clubs se rencontrent en matchs aller et retour, soit "
+   },
+   {
+    "nom": "titre: Format et règlement",
+    "type": "h2",
+    "rect": [
+     111,
+     10726,
+     1059,
+     10798
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Format et règlement"
+   },
+   {
+    "nom": "ul g-body",
+    "type": "ul",
+    "rect": [
+     111,
+     10834,
+     1059,
+     11482
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "18 clubs se rencontrent en matchs aller et retour, soit 34 journées. Le premier du classement est sacré champi"
+   },
+   {
+    "nom": "titre: Meilleurs buteurs",
+    "type": "h3",
+    "rect": [
+     111,
+     13050,
+     1059,
+     13122
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Meilleurs buteurs"
+   },
+   {
+    "nom": "table g-table g-scorers",
+    "type": "table",
+    "rect": [
+     114,
+     13161,
+     1170,
+     14550
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Meilleurs buteurs de la Ligue 1 JOUEUR CLUB BUTS DONT PEN. Amine Gouiri Marseille 9 1 Elye Wahi Nice 9 2 Lassi"
+   },
+   {
+    "nom": "titre: Meilleurs passeurs",
+    "type": "h3",
+    "rect": [
+     111,
+     14613,
+     1059,
+     14685
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Meilleurs passeurs"
+   },
+   {
+    "nom": "ol g-body",
+    "type": "ol",
+    "rect": [
+     111,
+     14721,
+     1059,
+     15068
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Florian Thauvin (Lens) : 8 Cristian Cásseres (Toulouse) : 6 Lassine Sinayoko (Paris FC) : 5 Amine Gouiri (Mars"
+   },
+   {
+    "nom": "bloc: L'actualité de la Ligue 1",
+    "type": "section",
+    "rect": [
+     42,
+     15438,
+     1128,
+     17440
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "ACTUALITÉS L'actualité de la Ligue 1 dimanche 29 novembre Ligue 1 : le récap de la 12e journée 9 matchs, 33 bu"
+   },
+   {
+    "nom": "bloc: Ligue 1 : le récap de la 12e journée",
+    "type": "section",
+    "rect": [
+     42,
+     15438,
+     1128,
+     17440
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "ACTUALITÉS L'actualité de la Ligue 1 dimanche 29 novembre Ligue 1 : le récap de la 12e journée 9 matchs, 33 bu"
+   },
+   {
+    "nom": "bloc: Ligue 1 : le récap de la 11e journée",
+    "type": "section",
+    "rect": [
+     42,
+     15438,
+     1128,
+     17440
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "ACTUALITÉS L'actualité de la Ligue 1 dimanche 29 novembre Ligue 1 : le récap de la 12e journée 9 matchs, 33 bu"
+   },
+   {
+    "nom": "bloc: Ligue 1 : le récap de la 10e journée",
+    "type": "section",
+    "rect": [
+     42,
+     15438,
+     1128,
+     17440
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "ACTUALITÉS L'actualité de la Ligue 1 dimanche 29 novembre Ligue 1 : le récap de la 12e journée 9 matchs, 33 bu"
+   },
+   {
+    "nom": "titre: L'actualité de la Ligue 1",
+    "type": "h2",
+    "rect": [
+     42,
+     15618,
+     908,
+     15706
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "L'actualité de la Ligue 1"
+   },
+   {
+    "nom": "titre: Ligue 1 : le récap de la 12e journée",
+    "type": "h3",
+    "rect": [
+     111,
+     15958,
+     1059,
+     16030
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Ligue 1 : le récap de la 12e journée"
+   },
+   {
+    "nom": "titre: Ligue 1 : le récap de la 11e journée",
+    "type": "h3",
+    "rect": [
+     111,
+     16490,
+     1059,
+     16562
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Ligue 1 : le récap de la 11e journée"
+   },
+   {
+    "nom": "titre: Ligue 1 : le récap de la 10e journée",
+    "type": "h3",
+    "rect": [
+     111,
+     17023,
+     1059,
+     17095
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Ligue 1 : le récap de la 10e journée"
+   },
+   {
+    "nom": "bloc: Les dernières vidéos",
+    "type": "section",
+    "rect": [
+     42,
+     17440,
+     1128,
+     20426
+    ],
+    "coupe_en_bas": true,
+    "texte_court": "VIDÉOS Les dernières vidéos Résumé 12ème journée | Ligue 1 McDonald's 26/27 Ligue 1 · le 30 novembre OLYMPIQUE"
+   },
+   {
+    "nom": "titre: Les dernières vidéos",
+    "type": "h2",
+    "rect": [
+     42,
+     17620,
+     834,
+     17708
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Les dernières vidéos"
+   },
+   {
+    "nom": "article g-stack",
+    "type": "article",
+    "rect": [
+     42,
+     17796,
+     1128,
+     18629
+    ],
+    "coupe_en_bas": true,
+    "texte_court": "Résumé 12ème journée | Ligue 1 McDonald's 26/27 Ligue 1 · le 30 novembre"
+   },
+   {
+    "nom": "img ",
+    "type": "img",
+    "rect": [
+     42,
+     17796,
+     1128,
+     18407
+    ],
+    "coupe_en_bas": true,
+    "texte_court": ""
+   }
+  ],
+  "blocs_cles": [
+   {
+    "nom": "entete",
+    "rect": null,
+    "texte_court": "NON TROUVE automatiquement"
+   },
+   {
+    "nom": "prochains_matchs",
+    "rect": [
+     42,
+     1670,
+     1128,
+     2961
+    ],
+    "texte_court": "À VENIR Prochains matchs Calendrier complet À venir ven. 4 déc. Toulouse 20:45 Paris Saint-Germain Journée 13 "
+   },
+   {
+    "nom": "carte_match_1",
+    "rect": [
+     42,
+     2163,
+     1128,
+     2865
+    ],
+    "texte_court": "À venir ven. 4 déc. Toulouse 20:45 Paris Saint-Germain Journée 13 Stadium Municipal de Toulouse À venir sam. 5"
+   },
+   {
+    "nom": "course_au_titre",
+    "rect": [
+     42,
+     2961,
+     1128,
+     4005
+    ],
+    "texte_court": "COURSE AU TITRE Paris Saint-Germain 29 pts après 12 journées 6 points d'avance sur Paris FC."
+   },
+   {
+    "nom": "classement_tableau",
+    "rect": [
+     45,
+     4364,
+     1128,
+     4487
+    ],
+    "texte_court": "# CLUB J DIFF. PTS"
+   },
+   {
+    "nom": "journee_resultats",
+    "rect": [
+     42,
+     7485,
+     1128,
+     10375
+    ],
+    "texte_court": "CALENDRIER ET RÉSULTATS Journée 12 1 2 3 4 5 6 7 8 9 10 11 12 Terminé Brest 1 – 0 Paris FC Terminé Angers 2 – "
+   },
+   {
+    "nom": "resultats_liste",
+    "rect": [
+     42,
+     7943,
+     1128,
+     10295
+    ],
+    "texte_court": "Terminé Brest 1 – 0 Paris FC Terminé Angers 2 – 5 Lens Terminé Le Havre AC 1 – 3 Strasbourg Terminé Le Mans 2 "
+   },
+   {
+    "nom": "meilleurs_buteurs",
+    "rect": [
+     114,
+     13161,
+     1170,
+     13333
+    ],
+    "texte_court": "JOUEUR CLUB BUTS DONT PEN."
+   },
+   {
+    "nom": "carte_match_1",
+    "rect": [
+     42,
+     2163,
+     976,
+     2835
+    ],
+    "hors_cadre_horizontal": false,
+    "href": "/match/401876378",
+    "texte_court": "À venir ven. 4 déc. Toulouse 20:45 Paris Saint-Germain Journée 13 Stadium Municipal de Toulouse"
+   },
+   {
+    "nom": "carte_match_2",
+    "rect": [
+     1018,
+     2163,
+     1952,
+     2835
+    ],
+    "hors_cadre_horizontal": false,
+    "href": "/match/401876384",
+    "texte_court": "À venir sam. 5 déc. Lille 17:15 AJ Auxerre Journée 13 Decathlon Arena - Stade Pierre-Mauroy"
+   },
+   {
+    "nom": "carte_match_3",
+    "rect": [
+     1994,
+     2163,
+     2928,
+     2835
+    ],
+    "hors_cadre_horizontal": true,
+    "href": "/match/401876382",
+    "texte_court": "À venir sam. 5 déc. AS Monaco 20:45 Angers Journée 13 Stade Louis II"
+   },
+   {
+    "nom": "carte_match_4",
+    "rect": [
+     2970,
+     2163,
+     3904,
+     2835
+    ],
+    "hors_cadre_horizontal": true,
+    "href": "/match/401876385",
+    "texte_court": "À venir sam. 5 déc. Lens 20:45 Le Havre AC Journée 13 Stade Bollaert-Delelis"
+   },
+   {
+    "nom": "carte_match_5",
+    "rect": [
+     3946,
+     2163,
+     4880,
+     2835
+    ],
+    "hors_cadre_horizontal": true,
+    "href": "/match/401876381",
+    "texte_court": "À venir sam. 5 déc. Paris FC 20:45 Le Mans Journée 13 Stade Jean Bouin"
+   },
+   {
+    "nom": "carte_match_6",
+    "rect": [
+     4922,
+     2163,
+     5856,
+     2835
+    ],
+    "hors_cadre_horizontal": true,
+    "href": "/match/401876379",
+    "texte_court": "À venir sam. 5 déc. Strasbourg 20:45 Lorient Journée 13 Stade de la Meinau"
+   },
+   {
+    "nom": "carte_match_7",
+    "rect": [
+     5898,
+     2163,
+     6832,
+     2835
+    ],
+    "hors_cadre_horizontal": true,
+    "href": "/match/401876377",
+    "texte_court": "À venir dim. 6 déc. Troyes 15:00 Lyon Journée 13 Stade de l'Aube"
+   },
+   {
+    "nom": "carte_match_8",
+    "rect": [
+     6874,
+     2163,
+     7808,
+     2835
+    ],
+    "hors_cadre_horizontal": true,
+    "href": "/match/401876380",
+    "texte_court": "À venir dim. 6 déc. Stade Rennais 17:15 Brest Journée 13 Roazhon Park"
+   },
+   {
+    "nom": "carte_match_9",
+    "rect": [
+     7850,
+     2163,
+     8783,
+     2835
+    ],
+    "hors_cadre_horizontal": true,
+    "href": "/match/401876383",
+    "texte_court": "À venir dim. 6 déc. Marseille 20:45 Nice Journée 13 Stade Vélodrome"
+   },
+   {
+    "nom": "carte_match_10",
+    "rect": [
+     45,
+     7946,
+     1125,
+     8207
+    ],
+    "hors_cadre_horizontal": false,
+    "href": "/match/401876392",
+    "texte_court": "Terminé Brest 1 – 0 Paris FC"
+   },
+   {
+    "nom": "carte_match_11",
+    "rect": [
+     45,
+     8207,
+     1125,
+     8468
+    ],
+    "hors_cadre_horizontal": false,
+    "href": "/match/401876394",
+    "texte_court": "Terminé Angers 2 – 5 Lens"
+   },
+   {
+    "nom": "carte_match_12",
+    "rect": [
+     45,
+     8468,
+     1125,
+     8729
+    ],
+    "hors_cadre_horizontal": false,
+    "href": "/match/401876391",
+    "texte_court": "Terminé Le Havre AC 1 – 3 Strasbourg"
+   },
+   {
+    "nom": "carte_match_13",
+    "rect": [
+     45,
+     8729,
+     1125,
+     8990
+    ],
+    "hors_cadre_horizontal": false,
+    "href": "/match/401876390",
+    "texte_court": "Terminé Le Mans 2 – 1 Lille"
+   },
+   {
+    "nom": "carte_match_14",
+    "rect": [
+     45,
+     8990,
+     1125,
+     9251
+    ],
+    "hors_cadre_horizontal": false,
+    "href": "/match/401876388",
+    "texte_court": "Terminé Nice 4 – 1 Troyes"
+   },
+   {
+    "nom": "carte_match_15",
+    "rect": [
+     45,
+     9251,
+     1125,
+     9512
+    ],
+    "hors_cadre_horizontal": false,
+    "href": "/match/401876387",
+    "texte_court": "Terminé Paris Saint-Germain 2 – 0 Lorient"
+   },
+   {
+    "nom": "carte_match_16",
+    "rect": [
+     45,
+     9512,
+     1125,
+     9773
+    ],
+    "hors_cadre_horizontal": false,
+    "href": "/match/401876393",
+    "texte_court": "Terminé AJ Auxerre 0 – 2 Marseille"
+   },
+   {
+    "nom": "carte_match_17",
+    "rect": [
+     45,
+     9773,
+     1125,
+     10034
+    ],
+    "hors_cadre_horizontal": false,
+    "href": "/match/401876386",
+    "texte_court": "Terminé Toulouse 3 – 2 Stade Rennais"
+   },
+   {
+    "nom": "carte_match_18",
+    "rect": [
+     45,
+     10034,
+     1125,
+     10292
+    ],
+    "hors_cadre_horizontal": false,
+    "href": "/match/401876389",
+    "texte_court": "Terminé Lyon 1 – 3 AS Monaco"
+   },
+   {
+    "nom": "ligne_resultat_1",
+    "rect": [
+     45,
+     7946,
+     1125,
+     8207
+    ],
+    "hors_cadre_horizontal": false,
+    "href": "/match/401876392",
+    "texte_court": "Terminé Brest 1 – 0 Paris FC"
+   },
+   {
+    "nom": "ligne_resultat_2",
+    "rect": [
+     45,
+     8207,
+     1125,
+     8468
+    ],
+    "hors_cadre_horizontal": false,
+    "href": "/match/401876394",
+    "texte_court": "Terminé Angers 2 – 5 Lens"
+   },
+   {
+    "nom": "ligne_resultat_3",
+    "rect": [
+     45,
+     8468,
+     1125,
+     8729
+    ],
+    "hors_cadre_horizontal": false,
+    "href": "/match/401876391",
+    "texte_court": "Terminé Le Havre AC 1 – 3 Strasbourg"
+   },
+   {
+    "nom": "ligne_resultat_4",
+    "rect": [
+     45,
+     8729,
+     1125,
+     8990
+    ],
+    "hors_cadre_horizontal": false,
+    "href": "/match/401876390",
+    "texte_court": "Terminé Le Mans 2 – 1 Lille"
+   },
+   {
+    "nom": "ligne_resultat_5",
+    "rect": [
+     45,
+     8990,
+     1125,
+     9251
+    ],
+    "hors_cadre_horizontal": false,
+    "href": "/match/401876388",
+    "texte_court": "Terminé Nice 4 – 1 Troyes"
+   },
+   {
+    "nom": "ligne_resultat_6",
+    "rect": [
+     45,
+     9251,
+     1125,
+     9512
+    ],
+    "hors_cadre_horizontal": false,
+    "href": "/match/401876387",
+    "texte_court": "Terminé Paris Saint-Germain 2 – 0 Lorient"
+   },
+   {
+    "nom": "ligne_resultat_7",
+    "rect": [
+     45,
+     9512,
+     1125,
+     9773
+    ],
+    "hors_cadre_horizontal": false,
+    "href": "/match/401876393",
+    "texte_court": "Terminé AJ Auxerre 0 – 2 Marseille"
+   },
+   {
+    "nom": "ligne_resultat_8",
+    "rect": [
+     45,
+     9773,
+     1125,
+     10034
+    ],
+    "hors_cadre_horizontal": false,
+    "href": "/match/401876386",
+    "texte_court": "Terminé Toulouse 3 – 2 Stade Rennais"
+   },
+   {
+    "nom": "ligne_resultat_9",
+    "rect": [
+     45,
+     10034,
+     1125,
+     10292
+    ],
+    "hors_cadre_horizontal": false,
+    "href": "/match/401876389",
+    "texte_court": "Terminé Lyon 1 – 3 AS Monaco"
+   }
+  ]
+ },
+ "matchs": {
+  "fichier": "matchs.png",
+  "url": "https://hexagoaltv.pages.dev/matchs",
+  "taille": [
+   1170,
+   16281
+  ],
+  "hauteur_page_complete_px": 16281,
+  "tronquee": false,
+  "images_total": 75,
+  "images_en_echec": [],
+  "sections": [
+   {
+    "nom": "img ",
+    "type": "img",
+    "rect": [
+     0,
+     0,
+     1170,
+     1080
+    ],
+    "coupe_en_bas": false,
+    "texte_court": ""
+   },
+   {
+    "nom": "bloc: Chaque rencontre, sa propre page.",
+    "type": "section",
+    "rect": [
+     0,
+     0,
+     1170,
+     1080
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "© Chabe01, CC BY-SA 4.0 MATCHS Chaque rencontre, sa propre page."
+   },
+   {
+    "nom": "titre: Chaque rencontre, sa propre page.",
+    "type": "h1",
+    "rect": [
+     42,
+     756,
+     1128,
+     972
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Chaque rencontre, sa propre page."
+   },
+   {
+    "nom": "bloc: Jeudi 3 Décembre",
+    "type": "section",
+    "rect": [
+     42,
+     1080,
+     1128,
+     11820
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Tous Ligue 1 Ligue 2 Ligue 3 À venir 36 En direct 0 Terminé 342 Reporté 0 Données mises à jour le 30 novembre "
+   },
+   {
+    "nom": "bloc: Vendredi 4 Décembre",
+    "type": "section",
+    "rect": [
+     42,
+     1080,
+     1128,
+     11820
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Tous Ligue 1 Ligue 2 Ligue 3 À venir 36 En direct 0 Terminé 342 Reporté 0 Données mises à jour le 30 novembre "
+   },
+   {
+    "nom": "bloc: Samedi 5 Décembre",
+    "type": "section",
+    "rect": [
+     42,
+     1080,
+     1128,
+     11820
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Tous Ligue 1 Ligue 2 Ligue 3 À venir 36 En direct 0 Terminé 342 Reporté 0 Données mises à jour le 30 novembre "
+   },
+   {
+    "nom": "bloc: Dimanche 6 Décembre",
+    "type": "section",
+    "rect": [
+     42,
+     1080,
+     1128,
+     11820
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Tous Ligue 1 Ligue 2 Ligue 3 À venir 36 En direct 0 Terminé 342 Reporté 0 Données mises à jour le 30 novembre "
+   },
+   {
+    "nom": "bloc: Lundi 7 Décembre",
+    "type": "section",
+    "rect": [
+     42,
+     1080,
+     1128,
+     11820
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Tous Ligue 1 Ligue 2 Ligue 3 À venir 36 En direct 0 Terminé 342 Reporté 0 Données mises à jour le 30 novembre "
+   },
+   {
+    "nom": "bloc: Jeudi 10 Décembre",
+    "type": "section",
+    "rect": [
+     42,
+     1080,
+     1128,
+     11820
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Tous Ligue 1 Ligue 2 Ligue 3 À venir 36 En direct 0 Terminé 342 Reporté 0 Données mises à jour le 30 novembre "
+   },
+   {
+    "nom": "bloc: Vendredi 11 Décembre",
+    "type": "section",
+    "rect": [
+     42,
+     1080,
+     1128,
+     11820
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Tous Ligue 1 Ligue 2 Ligue 3 À venir 36 En direct 0 Terminé 342 Reporté 0 Données mises à jour le 30 novembre "
+   },
+   {
+    "nom": "bloc: Samedi 12 Décembre",
+    "type": "section",
+    "rect": [
+     42,
+     1080,
+     1128,
+     11820
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Tous Ligue 1 Ligue 2 Ligue 3 À venir 36 En direct 0 Terminé 342 Reporté 0 Données mises à jour le 30 novembre "
+   },
+   {
+    "nom": "titre: Jeudi 3 Décembre",
+    "type": "h2",
+    "rect": [
+     42,
+     1716,
+     1170,
+     1788
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Jeudi 3 Décembre"
+   },
+   {
+    "nom": "carte-lien /match/l3-2508632",
+    "type": "a",
+    "rect": [
+     45,
+     1827,
+     1170,
+     2061
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "jeu. 3 déc. Caen 20:45 Cannes"
+   },
+   {
+    "nom": "titre: Vendredi 4 Décembre",
+    "type": "h2",
+    "rect": [
+     42,
+     2148,
+     1170,
+     2220
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Vendredi 4 Décembre"
+   },
+   {
+    "nom": "carte-lien /match/401876682",
+    "type": "a",
+    "rect": [
+     45,
+     2259,
+     1170,
+     2496
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "ven. 4 déc. Annecy 20:00 Stade Laval"
+   },
+   {
+    "nom": "carte-lien /match/401876681",
+    "type": "a",
+    "rect": [
+     45,
+     2496,
+     1170,
+     2733
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "ven. 4 déc. Boulogne 20:00 Pau"
+   },
+   {
+    "nom": "carte-lien /match/401876680",
+    "type": "a",
+    "rect": [
+     45,
+     2733,
+     1170,
+     2970
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "ven. 4 déc. Clermont Foot 20:00 Metz"
+   },
+   {
+    "nom": "carte-lien /match/401876679",
+    "type": "a",
+    "rect": [
+     45,
+     2970,
+     1170,
+     3207
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "ven. 4 déc. Dijon FCO 20:00 Sochaux"
+   },
+   {
+    "nom": "carte-lien /match/401876677",
+    "type": "a",
+    "rect": [
+     45,
+     3207,
+     1170,
+     3444
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "ven. 4 déc. Grenoble 20:00 Guingamp"
+   },
+   {
+    "nom": "carte-lien /match/401876378",
+    "type": "a",
+    "rect": [
+     45,
+     3444,
+     1170,
+     3678
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "ven. 4 déc. Toulouse 20:45 Paris Saint-Germain"
+   },
+   {
+    "nom": "titre: Samedi 5 Décembre",
+    "type": "h2",
+    "rect": [
+     42,
+     3765,
+     1170,
+     3837
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Samedi 5 Décembre"
+   },
+   {
+    "nom": "carte-lien /match/401876678",
+    "type": "a",
+    "rect": [
+     45,
+     3876,
+     1170,
+     4113
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "sam. 5 déc. Dunkerque 14:00 Red Star FC 93"
+   },
+   {
+    "nom": "carte-lien /match/401876676",
+    "type": "a",
+    "rect": [
+     45,
+     4113,
+     1170,
+     4350
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "sam. 5 déc. Montpellier 14:00 Nantes"
+   },
+   {
+    "nom": "carte-lien /match/l3-2508633",
+    "type": "a",
+    "rect": [
+     45,
+     4350,
+     1170,
+     4587
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "sam. 5 déc. Valenciennes 14:45 Villefranche Beaujolais"
+   },
+   {
+    "nom": "carte-lien /match/l3-2508634",
+    "type": "a",
+    "rect": [
+     45,
+     4587,
+     1170,
+     4824
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "sam. 5 déc. Bourg-Péronnas 14:45 Amiens"
+   },
+   {
+    "nom": "carte-lien /match/l3-2508635",
+    "type": "a",
+    "rect": [
+     45,
+     4824,
+     1170,
+     5061
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "sam. 5 déc. Concarneau 14:45 Le Puy-en-Velay"
+   },
+   {
+    "nom": "carte-lien /match/l3-2508636",
+    "type": "a",
+    "rect": [
+     45,
+     5061,
+     1170,
+     5298
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "sam. 5 déc. Fleury 14:45 Bastia"
+   },
+   {
+    "nom": "carte-lien /match/l3-2508637",
+    "type": "a",
+    "rect": [
+     45,
+     5298,
+     1170,
+     5535
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "sam. 5 déc. Rouen 14:45 VFC La Roche-sur-Yon"
+   },
+   {
+    "nom": "carte-lien /match/l3-2508638",
+    "type": "a",
+    "rect": [
+     45,
+     5535,
+     1170,
+     5772
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "sam. 5 déc. Paris 13 Atletico 14:45 Versailles"
+   },
+   {
+    "nom": "carte-lien /match/l3-2508639",
+    "type": "a",
+    "rect": [
+     45,
+     5772,
+     1170,
+     6009
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "sam. 5 déc. Aubagne Air Bel 14:45 Orléans"
+   },
+   {
+    "nom": "carte-lien /match/l3-2508640",
+    "type": "a",
+    "rect": [
+     45,
+     6009,
+     1170,
+     6246
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "sam. 5 déc. Thionville Lusitanos 14:45 Quevilly-Rouen Métropole"
+   },
+   {
+    "nom": "carte-lien /match/401876384",
+    "type": "a",
+    "rect": [
+     45,
+     6246,
+     1170,
+     6483
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "sam. 5 déc. Lille 17:15 AJ Auxerre"
+   },
+   {
+    "nom": "carte-lien /match/401876382",
+    "type": "a",
+    "rect": [
+     45,
+     6483,
+     1170,
+     6720
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "sam. 5 déc. AS Monaco 20:45 Angers"
+   },
+   {
+    "nom": "carte-lien /match/401876385",
+    "type": "a",
+    "rect": [
+     45,
+     6720,
+     1170,
+     6957
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "sam. 5 déc. Lens 20:45 Le Havre AC"
+   },
+   {
+    "nom": "carte-lien /match/401876381",
+    "type": "a",
+    "rect": [
+     45,
+     6957,
+     1170,
+     7194
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "sam. 5 déc. Paris FC 20:45 Le Mans"
+   },
+   {
+    "nom": "carte-lien /match/401876379",
+    "type": "a",
+    "rect": [
+     45,
+     7194,
+     1170,
+     7431
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "sam. 5 déc. Strasbourg 20:45 Lorient"
+   },
+   {
+    "nom": "carte-lien /match/401876674",
+    "type": "a",
+    "rect": [
+     45,
+     7431,
+     1170,
+     7665
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "sam. 5 déc. Saint-Étienne 20:45 AS Nancy Lorraine"
+   },
+   {
+    "nom": "titre: Dimanche 6 Décembre",
+    "type": "h2",
+    "rect": [
+     42,
+     7752,
+     1170,
+     7824
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Dimanche 6 Décembre"
+   },
+   {
+    "nom": "carte-lien /match/401876377",
+    "type": "a",
+    "rect": [
+     45,
+     7863,
+     1170,
+     8100
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "dim. 6 déc. Troyes 15:00 Lyon"
+   },
+   {
+    "nom": "carte-lien /match/401876380",
+    "type": "a",
+    "rect": [
+     45,
+     8100,
+     1170,
+     8337
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "dim. 6 déc. Stade Rennais 17:15 Brest"
+   },
+   {
+    "nom": "carte-lien /match/401876383",
+    "type": "a",
+    "rect": [
+     45,
+     8337,
+     1170,
+     8571
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "dim. 6 déc. Marseille 20:45 Nice"
+   },
+   {
+    "nom": "titre: Lundi 7 Décembre",
+    "type": "h2",
+    "rect": [
+     42,
+     8658,
+     1170,
+     8730
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Lundi 7 Décembre"
+   },
+   {
+    "nom": "carte-lien /match/401876675",
+    "type": "a",
+    "rect": [
+     45,
+     8769,
+     1170,
+     9003
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "lun. 7 déc. Rodez Aveyron 20:45 Stade de Reims"
+   },
+   {
+    "nom": "titre: Jeudi 10 Décembre",
+    "type": "h2",
+    "rect": [
+     42,
+     9090,
+     1170,
+     9162
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Jeudi 10 Décembre"
+   },
+   {
+    "nom": "carte-lien /match/l3-2508642",
+    "type": "a",
+    "rect": [
+     45,
+     9201,
+     1170,
+     9435
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "jeu. 10 déc. Orléans 20:45 Caen"
+   },
+   {
+    "nom": "titre: Vendredi 11 Décembre",
+    "type": "h2",
+    "rect": [
+     42,
+     9522,
+     1170,
+     9594
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Vendredi 11 Décembre"
+   },
+   {
+    "nom": "carte-lien /match/401876669",
+    "type": "a",
+    "rect": [
+     45,
+     9633,
+     1170,
+     9870
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "ven. 11 déc. AS Nancy Lorraine 20:00 Clermont Foot"
+   },
+   {
+    "nom": "carte-lien /match/401876673",
+    "type": "a",
+    "rect": [
+     45,
+     9870,
+     1170,
+     10107
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "ven. 11 déc. Boulogne 20:00 Rodez Aveyron"
+   },
+   {
+    "nom": "carte-lien /match/401876672",
+    "type": "a",
+    "rect": [
+     45,
+     10107,
+     1170,
+     10344
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "ven. 11 déc. Guingamp 20:00 Dijon FCO"
+   },
+   {
+    "nom": "carte-lien /match/401876375",
+    "type": "a",
+    "rect": [
+     45,
+     10344,
+     1170,
+     10578
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "ven. 11 déc. AJ Auxerre 20:45 Toulouse"
+   },
+   {
+    "nom": "titre: Samedi 12 Décembre",
+    "type": "h2",
+    "rect": [
+     42,
+     10665,
+     1170,
+     10737
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Samedi 12 Décembre"
+   },
+   {
+    "nom": "carte-lien /match/l3-2508641",
+    "type": "a",
+    "rect": [
+     45,
+     10776,
+     1170,
+     11013
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "sam. 12 déc. Amiens 14:45 Paris 13 Atletico"
+   },
+   {
+    "nom": "carte-lien /match/l3-2508643",
+    "type": "a",
+    "rect": [
+     45,
+     11013,
+     1170,
+     11250
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "sam. 12 déc. Quevilly-Rouen Métropole 14:45 Aubagne Air Bel"
+   },
+   {
+    "nom": "carte-lien /match/401876370",
+    "type": "a",
+    "rect": [
+     45,
+     11250,
+     1170,
+     11487
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "sam. 12 déc. Paris Saint-Germain 17:15 Paris FC"
+   },
+   {
+    "nom": "carte-lien /match/401876376",
+    "type": "a",
+    "rect": [
+     45,
+     11487,
+     1170,
+     11721
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "sam. 12 déc. Angers 20:45 Strasbourg"
+   },
+   {
+    "nom": "ul ",
+    "type": "ul",
+    "rect": [
+     42,
+     13163,
+     1128,
+     13496
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Ligue 1 Ligue 2 Ligue 3 Programme et calendrier"
+   },
+   {
+    "nom": "ul ",
+    "type": "ul",
+    "rect": [
+     42,
+     13670,
+     1128,
+     14003
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Abonnements Actualités et vidéos Billetterie L'application"
+   },
+   {
+    "nom": "ul ",
+    "type": "ul",
+    "rect": [
+     42,
+     14177,
+     1128,
+     14420
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Découvrir CANAL+ Offres CANAL+ Espace client CANAL+"
+   },
+   {
+    "nom": "ul ",
+    "type": "ul",
+    "rect": [
+     42,
+     14594,
+     1128,
+     14927
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Mon compte Connexion Créer un compte Aide et assistance"
+   },
+   {
+    "nom": "ul ",
+    "type": "ul",
+    "rect": [
+     42,
+     15101,
+     1128,
+     15524
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Conditions générales Confidentialité Mentions légales Crédits photos À propos des données"
+   }
+  ],
+  "blocs_cles": [
+   {
+    "nom": "filtres",
+    "rect": null,
+    "texte_court": "NON TROUVE automatiquement"
+   },
+   {
+    "nom": "jour_jeudi_3_dec",
+    "rect": [
+     42,
+     1680,
+     1170,
+     2064
+    ],
+    "texte_court": "Jeudi 3 Décembre jeu. 3 déc. Caen 20:45 Cannes"
+   },
+   {
+    "nom": "jour_vendredi_4_dec",
+    "rect": [
+     42,
+     2112,
+     1170,
+     3681
+    ],
+    "texte_court": "Vendredi 4 Décembre ven. 4 déc. Annecy 20:00 Stade Laval ven. 4 déc. Boulogne 20:00 Pau ven. 4 déc. Clermont F"
+   },
+   {
+    "nom": "jour_samedi_5_dec",
+    "rect": [
+     42,
+     3729,
+     1170,
+     7668
+    ],
+    "texte_court": "Samedi 5 Décembre sam. 5 déc. Dunkerque 14:00 Red Star FC 93 sam. 5 déc. Montpellier 14:00 Nantes sam. 5 déc. "
+   }
+  ]
+ },
+ "parc-des-princes": {
+  "fichier": "parc-des-princes.png",
+  "url": "https://hexagoaltv.pages.dev/billetterie/parc-des-princes",
+  "taille": [
+   1170,
+   12792
+  ],
+  "hauteur_page_complete_px": 12792,
+  "tronquee": false,
+  "images_total": 9,
+  "images_en_echec": [],
+  "sections": [
+   {
+    "nom": "iframe ",
+    "type": "iframe",
+    "rect": [
+     0,
+     0,
+     1170,
+     1972
+    ],
+    "coupe_en_bas": false,
+    "texte_court": ""
+   },
+   {
+    "nom": "bloc: Parc des Princes",
+    "type": "section",
+    "rect": [
+     0,
+     1975,
+     1170,
+     3671
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Tous les stades PARIS SAINT-GERMAIN Parc des Princes L'anneau de béton aux 50 consoles, sans piste, collé à la"
+   },
+   {
+    "nom": "titre: Parc des Princes",
+    "type": "h1",
+    "rect": [
+     60,
+     2429,
+     1110,
+     2534
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Parc des Princes"
+   },
+   {
+    "nom": "svg tk-map ",
+    "type": "svg",
+    "rect": [
+     83,
+     4276,
+     1087,
+     4870
+    ],
+    "coupe_en_bas": false,
+    "texte_court": ""
+   },
+   {
+    "nom": "bloc: Sélectionnez un bloc.",
+    "type": "aside",
+    "rect": [
+     60,
+     5775,
+     1110,
+     7791
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "PSG – AJA · SAM. 5 DÉC. Sélectionnez un bloc. Cliquez sur une zone du plan pour voir la vue depuis la place et"
+   },
+   {
+    "nom": "titre: Sélectionnez un bloc.",
+    "type": "h2",
+    "rect": [
+     123,
+     5938,
+     1047,
+     6109
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Sélectionnez un bloc."
+   },
+   {
+    "nom": "ul ",
+    "type": "ul",
+    "rect": [
+     42,
+     9674,
+     1128,
+     10007
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Ligue 1 Ligue 2 Ligue 3 Programme et calendrier"
+   },
+   {
+    "nom": "ul ",
+    "type": "ul",
+    "rect": [
+     42,
+     10181,
+     1128,
+     10514
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Abonnements Actualités et vidéos Billetterie L'application"
+   },
+   {
+    "nom": "ul ",
+    "type": "ul",
+    "rect": [
+     42,
+     10688,
+     1128,
+     10931
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Découvrir CANAL+ Offres CANAL+ Espace client CANAL+"
+   },
+   {
+    "nom": "ul ",
+    "type": "ul",
+    "rect": [
+     42,
+     11105,
+     1128,
+     11438
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Mon compte Connexion Créer un compte Aide et assistance"
+   },
+   {
+    "nom": "ul ",
+    "type": "ul",
+    "rect": [
+     42,
+     11612,
+     1128,
+     12035
+    ],
+    "coupe_en_bas": false,
+    "texte_court": "Conditions générales Confidentialité Mentions légales Crédits photos À propos des données"
+   }
+  ],
+  "blocs_cles": [
+   {
+    "nom": "fiche_stade",
+    "rect": [
+     0,
+     1975,
+     1170,
+     3671
+    ],
+    "texte_court": "Tous les stades PARIS SAINT-GERMAIN Parc des Princes L'anneau de béton aux 50 consoles, sans piste, collé à la"
+   },
+   {
+    "nom": "matchs",
+    "rect": [
+     60,
+     3384,
+     1110,
+     3668
+    ],
+    "texte_court": "Sam. 5 Déc. · 20:00 PSG vs AJA Dim. 13 Déc. · 16:15 PSG vs HAC Sam. 19 Déc. · 19:45 PSG vs RCSA"
+   },
+   {
+    "nom": "plan_et_categories",
+    "rect": [
+     60,
+     3737,
+     1110,
+     7791
+    ],
+    "texte_court": "PLACES 2 Budget max 295 € 3D Meilleures places H TRIBUNE AUTEUIL TRIBUNE BOULOGNE TRIBUNE PRÉSIDENTIELLE BOREL"
+   },
+   {
+    "nom": "categories_prix",
+    "rect": [
+     99,
+     4908,
+     1071,
+     5676
+    ],
+    "texte_court": "Loges & Salons dès 295 € Catégorie 1 dès 86 € Catégorie 2 dès 62 € Catégorie 3 dès 43 € Virage populaire dès 2"
+   },
+   {
+    "nom": "liste_tribunes",
+    "rect": [
+     60,
+     5775,
+     1110,
+     7791
+    ],
+    "texte_court": "PSG – AJA · SAM. 5 DÉC. Sélectionnez un bloc. Cliquez sur une zone du plan pour voir la vue depuis la place et"
+   },
+   {
+    "nom": "tribune_auteuil",
+    "rect": [
+     123,
+     6462,
+     1047,
+     7728
+    ],
+    "texte_court": "Tribune Auteuil Virage populaire · debout · 2 niveaux dès 27 € Tribune Boulogne Derrière le but · 2 niveaux dè"
+   },
+   {
+    "nom": "plan_tribunes_svg_1",
+    "rect": [
+     83,
+     4276,
+     1087,
+     4870
+    ],
+    "hors_cadre_horizontal": false,
+    "href": null,
+    "texte_court": ""
+   }
+  ]
+ },
+ "_notes": {
+  "echelle": "rectangles en pixels de la capture (CSS x3), largeur 1170",
+  "limite": "captures coupées à 6000 px CSS (18000 px)",
+  "parc-des-princes": "les 1971 premiers px (iframe 3D bloquée) sont blancs : recadrer à partir de y=1975",
+  "carrousels": "les cartes avec x0>=1170 sont hors cadre (carrousel horizontal)"
+ }
+}
