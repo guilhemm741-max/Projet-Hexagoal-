@@ -15,6 +15,7 @@
 | Son du film B | `musique/film_B_son_tiktok.wav` (non versionné) | Extrait du TikTok indiqué par le client (@dk.xyz) ; morceau : « GONE, GONE / THANK YOU », Tyler, The Creator | **Titre commercial** : utilisable pour un projet fictif, licence nécessaire pour toute publication |
 | Logos Ligue 1, Ligue 2 BKT, Ligue 3 | `logos_ligues/`, `verre/sdf_logos.png` | Fichiers fournis par le client ; tracé repris tel quel pour le moulage en verre (`verre/generer_sdf_logos.py`) | **Marques de la LFP et de la FFF** : accord nécessaire pour toute publication. Fichiers basse définition (environ 170 px pour la Ligue 1 et la Ligue 2) : des versions vectorielles donneraient des bords plus nets. |
 | Appareils 3D du film B (téléphone, ordinateur, téléviseur) | `07_production/moteur/filmB.js` | **Dessins originaux**, sans marque ni modèle existant | Propriété du projet |
+| Logos des 54 clubs (film A, introduction) | `clubs/originaux/`, `clubs/couleur/`, `clubs/preparer_logos.py` | Adresses référencées par le site Hexagoal TV : ESPN (Ligue 1, Ligue 2), TheSportsDB en pleine définition (Ligue 3) | **Marques des clubs** : accord nécessaire pour toute publication. Couleurs d'origine, même taille et même opacité pour tous, ordre alphabétique. |
 | Mots en verre du film B | `verre/sdf_mots.png`, `verre/generer_sdf.py` | Générés à partir de la police Archivo (OFL) | Propriété du projet |
 | Bruitages synchronisés, signature sonore | `07_production/audio/synth.py`, `mix.py` | **Création originale**, synthèse procédurale (numpy/scipy), aucun échantillon | Propriété du projet |
 

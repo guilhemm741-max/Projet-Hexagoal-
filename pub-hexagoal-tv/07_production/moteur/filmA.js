@@ -32,6 +32,10 @@ export async function build(stage) {
     seqTex.image = img; seqTex.needsUpdate = true; seqIdx = i;
   }
   const end = await buildEndcard();
+  // logos : 18 clubs par championnat (couleurs d'origine, ordre alphabétique) et logo de chaque championnat, tel que fourni
+  const loadImg = (u) => new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = u; });
+  const clubImg = await Promise.all([1, 2, 3].map((L) => Promise.all(Array.from({ length: 18 }, (_, i) => loadImg(`${RES}clubs/couleur/L${L}_${i}.png`)))));
+  const leagueImg = await Promise.all([1, 2, 3].map((L) => loadImg(`${RES}logos_ligues/sombre_ligue${L}.png`)));
   const R = rng(2026);
 
   // ───────── A1 : la rampe de projecteurs ─────────
@@ -235,11 +239,21 @@ export async function build(stage) {
         txt(ctx, '/ 54 CLUBS', 1770, 186, { size: 18, weight: 600, stretch: 112, track: 5, align: 'right', alpha: ca * 0.75, color: '#9fb0cf' });
       }
       const L = [[CUE.l1, CUE.l2 - 0.02], [CUE.l2, CUE.l3 - 0.02], [CUE.l3, CUE.all - 0.02]];
+      // Deux colonnes de 9 clubs sur un voile blanc presque transparent, le logo du championnat entre les deux, sans fond.
+      // Aucun club n'est masqué ; tous ont la même taille et la même opacité ; couleurs d'origine, apparition en fondu.
+      const COLX = [132, 572], ROW0 = 100, ROWH = 110, SZ = 84, PW = 124, CX = (COLX[0] + COLX[1]) / 2;
       L.forEach(([a, b], i) => {
         if (t < a - 0.1 || t > b + 0.05) return;
-        const e = io(t, a - 0.08, b, 0.5, 0.28);
-        txt(ctx, `LIGUE ${i + 1}`, X, 868, { size: 92, weight: 800, stretch: 125, track: -0.5, ...e });
-        txt(ctx, '18 CLUBS  ·  18 STADES', X + 4, 926, { size: 24, weight: 600, stretch: 112, track: 7, color: '#b9c6de', reveal: seg(t, a + 0.12, a + 0.6), out: e.out });
+        const out = 1 - smooth(seg(t, b - 0.35, b)), pa = smooth(seg(t, a - 0.05, a + 0.45)) * out;   // fondu d'entrée, fondu de sortie avant le championnat suivant
+        ctx.save(); ctx.globalAlpha = pa; ctx.fillStyle = 'rgba(255,255,255,0.13)'; ctx.strokeStyle = 'rgba(255,255,255,0.22)'; ctx.lineWidth = 1.5;
+        for (const x of COLX) { ctx.beginPath(); ctx.roundRect(x - PW / 2, ROW0 - 62, PW, 8 * ROWH + 124, 26); ctx.fill(); ctx.stroke(); }
+        ctx.restore();
+        for (let k = 0; k < 18; k++) { const col = k < 9 ? 0 : 1, row = k % 9;
+          const u = smooth(seg(t, a + 0.1 + row * 0.05 + col * 0.025, a + 0.6 + row * 0.05 + col * 0.025)); if (u <= 0) continue;   // fondu en cascade, de haut en bas
+          ctx.save(); ctx.globalAlpha = 0.9 * u * out; ctx.drawImage(clubImg[i][k], COLX[col] - SZ / 2, ROW0 + row * ROWH - SZ / 2, SZ, SZ); ctx.restore(); }
+        const g = leagueImg[i], gw = Math.min(300 * g.width / g.height, 250), gH = gw * g.height / g.width;   // logo du championnat, sans fond
+        ctx.save(); ctx.globalAlpha = pa; ctx.shadowColor = 'rgba(0,0,0,0.6)'; ctx.shadowBlur = 30; ctx.drawImage(g, CX - gw / 2, 512 - gH / 2, gw, gH); ctx.restore();
+        txt(ctx, '18 CLUBS', CX, 512 + gH / 2 + 52, { size: 24, weight: 600, stretch: 112, track: 7, align: 'center', color: '#b9c6de', alpha: pa });
       });
       if (t >= CUE.all - 0.05) {
         const e = io(t, CUE.all - 0.04, 10.75, 0.45, 0.3);
