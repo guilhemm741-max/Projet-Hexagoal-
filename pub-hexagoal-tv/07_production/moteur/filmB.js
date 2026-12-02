@@ -16,7 +16,7 @@ const N = 8;
 const VS = `varying vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.xy,0.,1.); }`;
 
 // ── fond : nuit, rubans de lumière, bandes qui balayent (la matière que le verre réfracte) ──
-const BG_FRAG = `precision highp float; varying vec2 vUv; uniform float uT,uEnergy,uPulse; uniform vec3 uAccent;
+const BG_FRAG = `precision highp float; varying vec2 vUv; uniform float uT,uEnergy,uPulse,uTunnel,uBeat,uZ; uniform vec3 uAccent; uniform vec2 uVP;
 float hash(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }
 float noise(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y); }
 float fbm(vec2 p){ float a=.5,s=0.; for(int i=0;i<5;i++){ s+=a*noise(p); p=p*2.03+vec2(11.3,7.7); a*=.5; } return s; }
@@ -33,6 +33,12 @@ void main(){ vec2 p=(vUv-.5)*vec2(1.7778,1.); float t=uT*.07;
   c+=uAccent*r3*.7*uEnergy;
   float band=pow(.5+.5*sin((p.x*1.1+p.y*.75)*8.+uT*.8),16.); c+=vec3(.3,.5,1.)*band*.1*uEnergy;
   float h=hexgrid(p*7.+vec2(uT*.02,0.)); c+=vec3(.06,.12,.3)*smoothstep(.478,.5,h)*.16*uEnergy*exp(-dot(p,p)*1.2);
+  if(uTunnel>0.){ vec2 q=p-uVP; float hd=hexd(q)+.0005; float z=.3/hd; float fc=smoothstep(.035,.2,hd);
+    float ring=pow(.5+.5*cos((z+uZ)*6.2832),30.)*fc;
+    float an=atan(q.y,q.x); float sd=abs(sin(an*3.))*length(q)/3.; float spoke=exp(-pow(sd/.006,2.))*fc*.5+exp(-pow(sd/.03,2.))*fc*.1;
+    float shock=exp(-pow((hd-uBeat*1.25)/.02,2.))*(1.-uBeat);
+    c=mix(c,c*.3,uTunnel*.85);
+    c+=(vec3(.03,.17,.85)*ring*1.25+vec3(.04,.2,.8)*spoke+mix(vec3(.3,.6,1.),uAccent,.45)*shock*1.5)*uTunnel*(.55+uPulse*.6); }
   c*=1.+uPulse*.25; c*=smoothstep(1.25,.25,length(p*vec2(.9,1.25)));
   gl_FragColor=vec4(c,1.); }`;
 
@@ -98,14 +104,21 @@ void main(){
 function rr(w, h, r) { const s = new THREE.Shape(); const x = -w / 2, y = -h / 2;
   s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r); s.lineTo(x + w, y + h - r); s.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
   s.lineTo(x + r, y + h); s.quadraticCurveTo(x, y + h, x, y + h - r); s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y); return s; }
-const SCREEN_FRAG = `precision highp float; uniform sampler2D uMap; uniform float uScroll,uWin,uGain,uAspect,uRad,uSheen; varying vec2 vUv;
-  void main(){ vec3 c=min(texture2D(uMap,vec2(vUv.x,1.-(uScroll+(1.-vUv.y)*uWin))).rgb,vec3(.93));
+const SCREEN_FRAG = `precision highp float;
+#include <clipping_planes_pars_fragment>
+  uniform sampler2D uMap; uniform float uScroll,uWin,uGain,uAspect,uRad,uSheen; varying vec2 vUv;
+  void main(){
+#include <clipping_planes_fragment>
+    vec3 c=min(texture2D(uMap,vec2(vUv.x,1.-(uScroll+(1.-vUv.y)*uWin))).rgb,vec3(.93));
     vec2 p=(vUv-.5)*vec2(uAspect,1.); vec2 q=vec2(uAspect,1.)*.5-uRad; float d=length(max(abs(p)-q,0.))-uRad;
     c+=vec3(.6,.75,1.)*pow(max(0.,1.-abs(vUv.x*.8+vUv.y*.5-uSheen)),12.)*.06;      // reflet qui glisse sur la dalle
     gl_FragColor=vec4(c*uGain,smoothstep(.003,-.003,d)); }`;
-const SVS = `varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`;
+const SVS = `#include <clipping_planes_pars_vertex>
+varying vec2 vUv; void main(){ vUv=uv; vec4 mvPosition=modelViewMatrix*vec4(position,1.); gl_Position=projectionMatrix*mvPosition;
+#include <clipping_planes_vertex>
+}`;
 function screenMesh(tex, w, h, rad, win = 1) {
-  const m = new THREE.ShaderMaterial({ vertexShader: SVS, fragmentShader: SCREEN_FRAG, transparent: true,
+  const m = new THREE.ShaderMaterial({ vertexShader: SVS, fragmentShader: SCREEN_FRAG, transparent: true, clipping: true,
     uniforms: { uMap: { value: tex }, uScroll: { value: 0 }, uWin: { value: win }, uGain: { value: 1 }, uAspect: { value: w / h }, uRad: { value: rad / h }, uSheen: { value: -1 } } });
   return new THREE.Mesh(new THREE.PlaneGeometry(w, h), m); }
 const M = {
@@ -164,7 +177,7 @@ export async function build(stage) {
   const end = await buildEndcard();
   const bgRT = new THREE.WebGLRenderTarget(stage.w, stage.h, { type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, magFilter: THREE.LinearFilter });
   const ocam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1); const quad = new THREE.PlaneGeometry(2, 2);
-  const bgMat = new THREE.ShaderMaterial({ vertexShader: VS, fragmentShader: BG_FRAG, depthTest: false, uniforms: { uT: { value: 0 }, uEnergy: { value: 0 }, uPulse: { value: 0 }, uAccent: { value: new THREE.Vector3(...LIM) } } });
+  const bgMat = new THREE.ShaderMaterial({ vertexShader: VS, fragmentShader: BG_FRAG, depthTest: false, uniforms: { uT: { value: 0 }, uEnergy: { value: 0 }, uPulse: { value: 0 }, uTunnel: { value: 0 }, uBeat: { value: 0 }, uZ: { value: 0 }, uVP: { value: new THREE.Vector2() }, uAccent: { value: new THREE.Vector3(...LIM) } } });
   const bgScene = new THREE.Scene(); bgScene.add(new THREE.Mesh(quad, bgMat));
   const U = { tBg: { value: bgRT.texture }, tSdf: { value: sdf }, tLogo: { value: sdfL },
     uPos: { value: Array.from({ length: N }, () => new THREE.Vector2()) }, uSize: { value: Array.from({ length: N }, () => new THREE.Vector2()) },
@@ -179,18 +192,52 @@ export async function build(stage) {
   const dev = new THREE.Scene(); dev.environment = studioEnv(r); const dcam = new THREE.PerspectiveCamera(30, W / H, 0.1, 200);
   const key = new THREE.DirectionalLight(0xffffff, 1.4); key.position.set(-3, 6, 6); const rimB = new THREE.PointLight(0x3d8bff, 60, 0, 2); rimB.position.set(-5, 1, -2); const rimG = new THREE.PointLight(0xc8f53a, 22, 0, 2); rimG.position.set(5, -0.5, 1); dev.add(key, rimB, rimG);
   const FLOOR = -1.14; const world = new THREE.Group(), mirror = new THREE.Group(); mirror.scale.y = -1; mirror.position.y = 2 * FLOOR; dev.add(mirror, world);
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(60, 40), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { uT: { value: 0 }, uA: { value: 1 }, uBass: { value: 0 } },
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(60, 40), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { uT: { value: 0 }, uA: { value: 1 }, uBass: { value: 0 }, uRing: { value: 0 }, uC: { value: new THREE.Vector2() } },
     vertexShader: `varying vec3 vW; void main(){ vec4 w=modelMatrix*vec4(position,1.); vW=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }`,
-    fragmentShader: `precision highp float; varying vec3 vW; uniform float uT,uA,uBass;
-      void main(){ float dist=length(vW.xz-vec2(0.,6.)); vec2 g=abs(fract(vW.xz*.9+vec2(0.,uT*.12))-.5); float line=smoothstep(.485,.5,max(g.x,g.y));
-        float fade=exp(-dist*.14); vec3 c=vec3(.004,.008,.02)+vec3(.05,.16,.5)*line*fade*(.5+uBass*1.2);
+    fragmentShader: `precision highp float; varying vec3 vW; uniform float uT,uA,uBass,uRing; uniform vec2 uC;
+      float hexd(vec2 p){ p=abs(p); return max(p.x*.866+p.y*.5,p.y); }
+      float hexgrid(vec2 p){ vec2 s=vec2(1.,1.732); vec2 a=mod(p,s)-s*.5; vec2 b=mod(p-s*.5,s)-s*.5; vec2 g=dot(a,a)<dot(b,b)?a:b; return hexd(g.yx); }
+      void main(){ float dist=length(vW.xz-vec2(0.,6.)); float line=smoothstep(.462,.5,hexgrid(vW.xz*1.35));
+        float dd=length(vW.xz-uC); float ring=exp(-pow((dd-uRing*6.5)/.16,2.))*(1.-uRing)*(1.-uRing);
+        float fade=exp(-dist*.14); vec3 c=vec3(.004,.008,.02)+vec3(.05,.16,.5)*line*fade*(.5+uBass*1.2)+vec3(.12,.4,1.25)*ring*(.3+.7*line)*fade*1.6;
         gl_FragColor=vec4(c,(.72+.22*smoothstep(4.,16.,dist))*uA); }` }));
   floor.rotation.x = -Math.PI / 2; floor.position.y = FLOOR; floor.renderOrder = 1; dev.add(floor);
-  const mk = () => ({ phone: makePhone(ui[0], PWIN), laptop: makeLaptop(ui[1], 1), tv: makeTV(ui[2], 0.5), p3: [3, 4, 5].map((i) => makePhone(ui[i], PWIN)) });
-  const A = mk(), Bm = mk(); for (const s of [[A, world], [Bm, mirror]]) { s[1].add(s[0].phone, s[0].laptop, s[0].tv, ...s[0].p3); }
+    r.localClippingEnabled = true;
+  const BARM = () => new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { uA: { value: 0 } }, vertexShader: `varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
+    fragmentShader: `precision highp float; varying vec2 vUv; uniform float uA; void main(){ float g=exp(-pow((vUv.y-.5)/.05,2.))+.25*exp(-pow((vUv.y-.5)/.22,2.)); float e=smoothstep(0.,.25,vUv.x)*smoothstep(1.,.75,vUv.x); gl_FragColor=vec4(vec3(.22,.8,3.)*g*e*uA,1.); }` });
+  const CARDM = () => new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { uMap: { value: ui[0] }, uRect: { value: new THREE.Vector4(0, 0, 1, 1) }, uA: { value: 0 }, uAspect: { value: 1 }, uRad: { value: 0.1 }, uSweep: { value: -1 } },
+    vertexShader: `varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
+    fragmentShader: `precision highp float; varying vec2 vUv; uniform sampler2D uMap; uniform vec4 uRect; uniform float uA,uAspect,uRad,uSweep;
+      void main(){ vec2 uv=vec2(mix(uRect.x,uRect.z,vUv.x),1.-mix(uRect.y,uRect.w,1.-vUv.y)); vec3 c=texture2D(uMap,uv).rgb*1.1+vec3(.004,.01,.03);
+        vec2 p=(vUv-.5)*vec2(uAspect,1.); vec2 q=vec2(uAspect,1.)*.5-uRad; float d=length(max(abs(p)-q,0.))-uRad;
+        c+=vec3(.2,.55,1.7)*smoothstep(.022,0.,abs(d+.012)); c+=vec3(.5,.7,1.)*pow(max(0.,1.-abs(vUv.x*.8+vUv.y*.4-uSweep)),10.)*.14;
+        gl_FragColor=vec4(c,smoothstep(.004,-.004,d)*uA*.95); }` });
+  function holo(d, mir) { const clip = new THREE.Plane(new THREE.Vector3(0, mir ? 1 : -1, 0), 99), gclip = new THREE.Plane(new THREE.Vector3(0, mir ? -1 : 1, 0), 99);
+    const gm = new THREE.LineBasicMaterial({ color: new THREE.Color(0.18, 0.75, 3.0), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, clippingPlanes: [gclip] });
+    const ms = []; d.traverse((o) => { if (o.isMesh) ms.push(o); });
+    for (const o of ms) { o.material.clippingPlanes = [clip]; if (o.geometry.type === 'ExtrudeGeometry' || o.geometry.type === 'BoxGeometry') o.add(new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry, 10), gm)); }
+    Object.assign(d.userData, { clip, gclip, gm, mir }); return d; }
+  const mk = (mir) => ({ phone: holo(makePhone(ui[0], PWIN), mir), laptop: holo(makeLaptop(ui[1], 1), mir), tv: holo(makeTV(ui[2], 0.5), mir), p3: [3, 4, 5].map((i) => holo(makePhone(ui[i], PWIN), mir)),
+    bars: [0, 1, 2].map(() => new THREE.Mesh(new THREE.PlaneGeometry(1, 1), BARM())), cards: [0, 1, 2].map(() => { const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), CARDM()); m.renderOrder = mir ? 0 : 3; return m; }) });
+  const A = mk(false), Bm = mk(true); for (const s of [[A, world], [Bm, mirror]]) { s[1].add(s[0].phone, s[0].laptop, s[0].tv, ...s[0].p3, ...s[0].bars, ...s[0].cards); }
+  for (const m of A.bars) m.renderOrder = 4;
+  // poussières lumineuses : donnent la profondeur quand la caméra glisse
+  let seed = 7; const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+  const NP = 320, pp = new Float32Array(NP * 3), ps = new Float32Array(NP); for (let i = 0; i < NP; i++) { pp[i * 3] = (rnd() - 0.5) * 12; pp[i * 3 + 1] = rnd() * 6; pp[i * 3 + 2] = -7 + rnd() * 11; ps[i] = 0.4 + rnd(); }
+  const pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.BufferAttribute(pp, 3)); pg.setAttribute('aS', new THREE.BufferAttribute(ps, 1));
+  const dust = new THREE.Points(pg, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { uT: { value: 0 }, uPx: { value: stage.h / 1080 }, uA: { value: 1 } },
+    vertexShader: `uniform float uT,uPx; attribute float aS; varying float vS; void main(){ vec3 p=position; p.y=mod(p.y+uT*.09*aS,6.)-1.1; p.x+=sin(uT*.3+p.y*2.+aS*9.)*.06; vec4 mv=modelViewMatrix*vec4(p,1.); vS=aS; gl_PointSize=aS*34.*uPx/-mv.z; gl_Position=projectionMatrix*mv; }`,
+    fragmentShader: `precision highp float; uniform float uA; varying float vS; void main(){ float d=length(gl_PointCoord-.5); gl_FragColor=vec4(vec3(.3,.7,2.2)*pow(smoothstep(.5,0.,d),2.)*uA*(.5+.5*vS),1.); }` }));
+  dust.frustumCulled = false; dust.renderOrder = 2; world.add(dust);
   const all = (f) => { f(A); f(Bm); };
   function put(name, o, idx) { all((S_) => { const d = idx === undefined ? S_[name] : S_[name][idx]; const s = o.s ?? 1; d.visible = s > 0.002; if (!d.visible) return;
-    d.position.set(o.p[0], o.p[1], o.p[2]); d.rotation.set(o.r[0], o.r[1], o.r[2]); d.scale.setScalar(s); const u = d.userData.u; u.uGain.value = o.g ?? 1; if (o.scroll !== undefined) u.uScroll.value = o.scroll; u.uSheen.value = o.sheen ?? -1; if (o.lid !== undefined && d.userData.lid) d.userData.lid.rotation.x = o.lid; }); }
+    d.position.set(o.p[0], o.p[1], o.p[2]); d.rotation.set(o.r[0], o.r[1], o.r[2]); d.scale.setScalar(s); const u = d.userData.u; u.uGain.value = o.g ?? 1; if (o.scroll !== undefined) u.uScroll.value = o.scroll; u.uSheen.value = o.sheen ?? -1; if (o.lid !== undefined && d.userData.lid) d.userData.lid.rotation.x = o.lid;
+      const ud = d.userData, h = o.h ?? 99; ud.clip.constant = ud.mir ? h - 2 * FLOOR : h; ud.gclip.constant = ud.mir ? 2 * FLOOR - h : -h; ud.gm.opacity = o.gh ?? 0; ud.gm.visible = ud.gm.opacity > 0.004; }); }
+  function putBar(i, o) { all((S_) => { const m = S_.bars[i]; m.visible = !!o && o.a > 0.004; if (!m.visible) return; m.position.set(o.p[0], o.p[1], o.p[2]); m.scale.set(o.w, 0.5, 1); m.material.uniforms.uA.value = o.a; }); }
+  const UIS = [[1170, 7200], [2880, 1800], [2880, 3600]];
+  function putCard(i, o) { all((S_) => { const m = S_.cards[i]; m.visible = !!o && o.a > 0.004; if (!m.visible) return; const u = m.material.uniforms, R = o.rect, Z = UIS[o.tex], asp = (R[2] - R[0]) / (R[3] - R[1]);
+    u.uMap.value = ui[o.tex]; u.uRect.value.set(R[0] / Z[0], R[1] / Z[1], R[2] / Z[0], R[3] / Z[1]); u.uA.value = o.a; u.uAspect.value = asp; u.uRad.value = o.rad ?? 0.1; u.uSweep.value = o.sweep ?? -1;
+    m.position.set(o.p[0], o.p[1], o.p[2]); m.rotation.set(0, o.ry ?? 0, 0); m.scale.set(o.w, o.w / asp, 1); }); }
   const devPass = new (stage.pass.constructor)(dev, dcam); devPass.clear = false; devPass.clearDepth = true; devPass.enabled = false; stage.composer.insertPass(devPass, 1);
 
   const OFF = { p: [0, 0], s: [0, 0], ta: 0, tb: 0, m: 0, rad: 0, rot: 0, tint: SIL, fill: 0, c: [-1, 0, 1, 0] };
@@ -238,34 +285,55 @@ export async function build(stage) {
     U.uK.value = k; U.uTime.value = t; U.uRip.value = (b >= 8 ? pulse * 0.4 : pulse * 0.25) + bs * 1.5; U.uRipPh.value = fb * 16 + t * 3; U.uRipC.value.set(...ripC); U.uBass.value = bs;
     U.uTiltX.value = tiltX; U.uTiltY.value = tiltY; U.uZoom.value = zoom * (1 + 0.025 * bs); U.uFrost.value = frost; U.uFlood.value = flood; U.uRefr.value = 0.11 + 0.05 * bs;
     bgMat.uniforms.uT.value = t; bgMat.uniforms.uEnergy.value = energy; bgMat.uniforms.uPulse.value = pulse * 0.3 + bs * 0.9; bgMat.uniforms.uAccent.value.set(...accent);
+    bgMat.uniforms.uTunnel.value = b < 28 ? 0 : b < 40 ? 0.3 * S(28, 32) + 0.7 * Math.pow(S(38.5, 40), 3) : b < 80 ? 1 : 0.3 * (1 - S(86.5, 88)); bgMat.uniforms.uBeat.value = b >= 0 ? fb : 1; bgMat.uniforms.uZ.value = b * 0.5; bgMat.uniforms.uVP.value.set(0.03 * Math.sin(b * 0.2), 0.03);
     r.setRenderTarget(bgRT); r.render(bgScene, ocam); r.setRenderTarget(null);
     st.use(gScene, ocam);
-    fx.uFlash.value = hit(40) * 0.9 + hit(72) * 1.0 + hit(80) * 0.7 + Math.pow(S(87.3, 88), 4) * 1.0;
+    fx.uFlash.value = hit(40) * 0.6 + hit(72) * 0.75 + hit(80) * 0.7 + Math.pow(S(87.3, 88), 4) * 1.0;
 
     // ── appareils 3D : chaque entrée tombe sur un double coup de basse (40, 48, 56, 64), l'ensemble sur le drop (72) ──
     devPass.enabled = b >= 40 && b < 80; if (!devPass.enabled) return;
     const sheen = ((t * 0.25) % 2.4) - 0.6; const fl = Math.sin(t * 1.1) * 0.02, kick = 1 + 0.035 * bs;
-    put('phone', HID); put('laptop', HID); put('tv', HID); for (let i = 0; i < 3; i++) put('p3', HID, i);
-    let cp = [0, 0.32, 6.2], cl = [0, -0.12, 0];
-    if (b < 48) { const u = E.expo(S(40, 41.7)), o = E.in3(S(47.3, 48));
-      put('phone', { p: [1.32, lerp(-3.4, -0.02, u) + fl + o * 4.5, 0.3], r: [lerp(0.7, 0.03, u) - o * 0.5, lerp(-3.4, -0.46, u) + Math.sin(t * 0.6) * 0.03, lerp(0.25, 0.02, u)], s: 1.36 * kick, scroll: 0.008 + 0.05 * smooth(S(42, 48)), sheen });
+    put('phone', HID); put('laptop', HID); put('tv', HID); for (let i = 0; i < 3; i++) { put('p3', HID, i); putBar(i, null); putCard(i, null); }
+    let cp = [0, 0.32, 6.2], cl = [0, -0.12, 0], fc = [0, 0];
+    const LO = FLOOR - 0.06;
+    // matérialisation : l'appareil est d'abord un tracé de lumière, puis un faisceau le « construit » de bas en haut ; il se défait de la même façon
+    const HL = (a, e, hi, dur = 1.7) => { const bu = E.io3(S(a, a + dur)), o = e ? E.in3(S(e - 0.8, e)) : 0;
+      return { h: lerp(LO, hi, bu * (1 - o)), gh: Math.max(1 - smooth(S(a + dur - 0.3, a + dur + 0.6)), e ? smooth(S(e - 0.85, e - 0.5)) : 0) * (e ? 1 - S(e - 0.1, e) : 1), bar: Math.sin(Math.PI * bu) + Math.sin(Math.PI * o), turn: E.out5(S(a, a + 2.8)) }; };
+    // carte d'interface qui sort de l'écran et vient flotter devant, sur un temps
+    const card = (i, tex, rect, from, to, w, c0, c1, ry = -0.16, rad = 0.1) => { const u = E.out5(seg(b, c0, c0 + 1.3)), al = smooth(seg(b, c0, c0 + 0.45)) * (1 - smooth(seg(b, c1 - 0.6, c1)));
+      putCard(i, { tex, rect, p: [lerp(from[0], to[0], u), lerp(from[1], to[1], u) + Math.sin(t * 1.2 + i * 2) * 0.014, lerp(from[2], to[2], u)], w: w * lerp(0.35, 1, u) * (1 + 0.02 * bs), a: al, ry, rad, sweep: ((t * 0.3 + i * 0.5) % 2.6) - 0.6 }); };
+    if (b < 48) { const q = HL(40, 48, 1.15);
+      put('phone', { p: [1.32, -0.02 + fl, 0.3], r: [0.03, lerp(-0.86, -0.46, q.turn) + Math.sin(t * 0.6) * 0.03, 0.02], s: 1.36 * kick, g: smooth(S(40.7, 42)), scroll: 0.008 + 0.05 * smooth(S(42, 48)), sheen, h: q.h, gh: q.gh });
+      putBar(0, { p: [1.32, q.h, 0.5], w: 1.7, a: q.bar }); fc = [1.32, 0.3];
+      card(0, 0, [40, 1905, 1130, 2390], [1.25, 0.25, 0.45], [0.36, 0.8, 1.2], 0.98, 42, 47.4, -0.2, 0.13);
+      card(1, 0, [40, 3325, 978, 3918], [1.25, -0.2, 0.45], [1.98, -0.52, 1.0], 0.66, 43, 47.4, -0.34, 0.1);
       cp = [lerp(0.25, -0.1, S(40, 48)), 0.32, lerp(6.5, 5.9, E.out3(S(40, 48)))];
-    } else if (b < 56) { const u = E.expo(S(48, 49.7)), o = E.in3(S(55.3, 56));
-      put('laptop', { p: [lerp(5.5, 1.25, u) + o * 5, -0.98 + fl * 0.5, 0.3], r: [0.0, lerp(-1.4, -0.5, u) + Math.sin(t * 0.5) * 0.02, 0], s: 0.8 * kick, lid: lerp(1.56, -0.24, E.out5(S(48.4, 50.8))), g: smooth(S(49.0, 50.4)), scroll: 0, sheen });
+    } else if (b < 56) { const q = HL(48, 56, 0.62);
+      put('laptop', { p: [1.25, -0.98 + fl * 0.5, 0.3], r: [0.0, lerp(-0.85, -0.5, q.turn) + Math.sin(t * 0.5) * 0.02, 0], s: 0.8 * kick, lid: -0.24, g: smooth(S(48.9, 50.2)), scroll: 0, sheen, h: q.h, gh: q.gh });
+      putBar(0, { p: [1.3, q.h, 1.05], w: 2.9, a: q.bar }); fc = [1.25, 0.3];
+      const RW = [[1150, 1125, 1900, 1220], [1150, 1356, 1900, 1452], [1150, 1458, 1900, 1554]];
+      for (let i = 0; i < 3; i++) card(i, 1, RW[i], [1.5, -0.3, -0.2], [0.56 + i * 0.07, 0.64 - i * 0.29, 1.15 + i * 0.1], 1.26, 50 + i, 55.4, -0.18, 0.5);
       cp = [lerp(-0.2, 0.25, S(48, 56)), lerp(0.45, 0.3, S(48, 56)), lerp(6.4, 5.8, E.out3(S(48, 56)))];
-    } else if (b < 64) { const u = E.expo(S(56, 57.7)), o = E.in3(S(63.3, 64));
-      put('tv', { p: [1.12, lerp(-3.6, 0.02, u) - o * 4, lerp(-3, -0.7, u)], r: [0, -0.34 + Math.sin(t * 0.5) * 0.02, 0], s: 0.8 * kick, scroll: 0.33 * E.io3(S(57, 61.5)), sheen });
+    } else if (b < 64) { const q = HL(56, 64, 0.95);
+      put('tv', { p: [1.12, 0.02, -0.7], r: [0, lerp(-0.62, -0.34, q.turn) + Math.sin(t * 0.5) * 0.02, 0], s: 0.8 * kick, g: smooth(S(56.8, 58)), scroll: 0.33 * E.io3(S(57, 61.5)), sheen, h: q.h, gh: q.gh });
+      putBar(0, { p: [1.12, q.h, -0.5], w: 3.5, a: q.bar }); fc = [1.12, -0.7];
+      card(0, 2, [200, 2160, 1700, 2444], [1.1, 0.1, -0.5], [0.42, 0.74, 1.0], 1.5, 58, 63.4, -0.16, 0.14);
+      card(1, 2, [200, 1196, 780, 1628], [1.1, 0.0, -0.5], [2.0, -0.55, 0.7], 0.62, 59, 63.4, -0.36, 0.09);
       cp = [lerp(0.3, -0.15, S(56, 64)), 0.3, lerp(6.5, 5.9, E.out3(S(56, 64)))];
     } else if (b < 72) { const roll = E.in3(S(67, 72));
-      for (let i = 0; i < 3; i++) { const u = E.expo(seg(b, 64 + i, 65.4 + i));
-        put('p3', { p: [0.5 + i * 0.84, lerp(3.6, -0.22 + (i === 1 ? 0.12 : 0), u) + fl + roll * 0.25 * Math.sin(t * 9 + i), 0.1 * i - roll * 1.2], r: [lerp(-0.6, 0.02, u), -0.32 + roll * (2.2 + i * 0.5) + Math.sin(t * 0.6 + i) * 0.03, 0], s: 0.98 * kick * (1 - 0.25 * roll), scroll: 0.02 + 0.08 * smooth(S(65, 72)), sheen }, i); }
+      for (let i = 0; i < 3; i++) { const q = HL(64 + i, 0, 0.92, 1.4), x = 0.5 + i * 0.84, y = -0.22 + (i === 1 ? 0.12 : 0);
+        if (b >= 64 + i) put('p3', { p: [x, y + fl + roll * 0.25 * Math.sin(t * 9 + i), 0.1 * i - roll * 1.2], r: [0.02, -0.32 - 0.6 * (1 - q.turn) + roll * (2.2 + i * 0.5) + Math.sin(t * 0.6 + i) * 0.03, 0], s: 0.98 * kick * (1 - 0.25 * roll), g: smooth(seg(b, 64.6 + i, 65.6 + i)), scroll: 0.02 + 0.08 * smooth(S(65, 72)), sheen, h: q.h, gh: q.gh }, i);
+        putBar(i, { p: [x, q.h, 0.1 * i + 0.25], w: 1.25, a: q.bar }); }
+      fc = [1.34, 0.1];
       cp = [lerp(-0.25, 0.2, S(64, 72)), 0.3, lerp(6.4, 6.0, S(64, 72)) + roll * 0.5];
-    } else { const u = E.expo(S(72, 73.3)), o = E.in3(S(79.2, 80)), sc = (1 - o * 0.9) * kick; const orb = lerp(-0.55, 0.55, smooth(S(72, 80)));
-      put('tv', { p: [0, 0.12 + fl * 0.4, lerp(-7, -3.4, u)], r: [0, 0, 0], s: 1.0 * sc, scroll: 0.33, sheen });
-      put('laptop', { p: [lerp(-5, -1.55, u), -1.0, 0.5], r: [0, 0.48, 0], s: 0.66 * sc, lid: -0.24, scroll: 0, sheen });
-      put('phone', { p: [lerp(5, 1.72, u), -0.3 + fl, 0.95], r: [0.02, -0.5, 0.02], s: 1.0 * sc, scroll: 0.03, sheen });
-      cp = [orb, 0.42, lerp(7.4, 6.7, E.out3(S(72, 80)))]; cl = [0, -0.2, -0.6];
+    } else { const q = HL(72, 80, 1.45, 1.3), u = E.out5(S(72, 73.6)), sc = kick; const orb = lerp(-0.55, 0.55, smooth(S(72, 80)));
+      put('tv', { p: [0, 0.12 + fl * 0.4, lerp(-4.2, -3.4, u)], r: [0, 0, 0], s: 1.0 * sc, g: smooth(S(72.5, 73.5)), scroll: 0.33, sheen, h: q.h, gh: q.gh });
+      put('laptop', { p: [lerp(-2.1, -1.55, u), -1.0, 0.5], r: [0, 0.48, 0], s: 0.66 * sc, lid: -0.24, g: smooth(S(72.5, 73.5)), scroll: 0, sheen, h: q.h, gh: q.gh });
+      put('phone', { p: [lerp(2.2, 1.72, u), -0.3 + fl, 0.95], r: [0.02, -0.5, 0.02], s: 1.0 * sc, g: smooth(S(72.5, 73.5)), scroll: 0.03, sheen, h: q.h, gh: q.gh });
+      putBar(0, { p: [0, q.h, -3.2], w: 4.4, a: q.bar }); putBar(1, { p: [-1.55, q.h, 1.2], w: 2.3, a: q.bar }); putBar(2, { p: [1.72, q.h, 1.05], w: 1.2, a: q.bar });
+      cp = [orb, 0.42, lerp(7.4, 6.7, E.out3(S(72, 80)))]; cl = [0, -0.2, -0.6]; fc = [0, 0];
     }
+    const FU = floor.material.uniforms; FU.uRing.value = fb; FU.uC.value.set(fc[0], fc[1]); dust.material.uniforms.uT.value = t; dust.material.uniforms.uA.value = 0.7 + 0.9 * bs;
     dcam.position.set(cp[0], cp[1], cp[2] - 0.1 * bs); dcam.lookAt(cl[0], cl[1], cl[2]);
     floor.material.uniforms.uT.value = t; floor.material.uniforms.uBass.value = bs; floor.material.uniforms.uA.value = 1;
     rimB.intensity = 60 + 60 * bs; rimG.intensity = 22 + 30 * bs;

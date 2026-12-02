@@ -15,7 +15,8 @@ const SEQ_RATE = LONG ? 25 * 120 / 137 : 25;   // version longue : séquence mon
 export const MUSIC_BPM = 137; // tempo de la musique retenue ; 120 = aucun recalage
 // Repères temporels (s) — partagés avec la bande-son (07_production/audio/synth.py)
 export const CUE = { lamps: [0.5, 1.0, 1.5, 2.0, 2.5], flash1: 3.0, l1: 3.5, l2: 5.5, l3: 7.5, all: 9.5, dive: 10.3, plates: [11, 12.5, 13.5, 14.5, 15.5, 16.25, 17, 17.5], asm: 18, impact: 22.5 };
-const IGN_STEP = 0.125; // double-croche à 120 BPM
+const IGN_STEP = LONG ? 0.0625 : 0.125;   // une double-croche de la musique
+const IGN_LEAD = LONG ? 0.25 : 0;         // version longue : les allumages commencent un temps après l'arrivée du championnat, quand les colonnes sont en place
 const IGN_SLOT = (k) => (k < 16 ? k : k === 16 ? 13 : 15); // 18 lumières sur 16 pas
 
 export async function build(stage) {
@@ -89,7 +90,7 @@ export async function build(stage) {
   [CUE.l1, CUE.l2, CUE.l3].forEach((start, L) => {
     const list = clubs.filter((c) => c.l === L).sort((a, b) => Math.atan2(a.p[1] - 0.3, a.p[0] - 0.2 + L * 0.01) - Math.atan2(b.p[1] - 0.3, b.p[0] - 0.2));
     const rot = [5, 11, 2][L]; const lst = list.slice(rot).concat(list.slice(0, rot));
-    lst.forEach((c, k) => { t0s[c.i] = start + IGN_SLOT(k) * IGN_STEP; order.push(c.i); });
+    lst.forEach((c, k) => { t0s[c.i] = start + IGN_LEAD + IGN_SLOT(k) * IGN_STEP; order.push(c.i); });
   });
   const lightItems = clubs.map((c) => ({ pos: [c.p[0], 0.02, c.p[1]], col: LEAGUE_RGB[c.l], t0: t0s[c.i], seed: R(), size: 1, h: 0.75 + R() * 0.6 }));
   const fragCore = `void main(){ float r=length(vUv-.5)*2.; float a=ign(uTime-vPar.x)*uGain; gl_FragColor=vec4((vCol*.6+.4)*(smoothstep(.42,0.,r)*3.6+pow(max(1.-r,0.),2.)*.6)*a,1.); }`;
@@ -169,6 +170,14 @@ export async function build(stage) {
 
   // ───────── boucle ─────────
   const v = new THREE.Vector3(), look = new THREE.Vector3();
+  function camMap(t) {   // caméra de la carte à l'instant t (utilisée aussi pour situer les stades à l'écran)
+    const k = E.io3(seg(t, 3, 10.4)); const dv = E.in5(seg(t, CUE.dive, 11));
+    v.set(lerp(-1.6, -2.4, k), lerp(14.0, 12.4, k), lerp(10.6, 9.9, k)); look.set(lerp(-2.3, -2.2, k), 0, lerp(0.75, 0.55, k));
+    const tgt = new THREE.Vector3(lens[0], 0.02, lens[2]);
+    v.lerp(new THREE.Vector3(lens[0] - 0.02, 0.12, lens[2] + 0.3), dv); look.lerp(tgt, smooth(seg(t, CUE.dive - 0.3, CUE.dive + 0.45)));
+    c2.position.copy(v); c2.lookAt(look); c2.updateMatrixWorld(); return dv; }
+  const pv = new THREE.Vector3();
+  const screenOf = (ci) => { const p = lightItems[ci].pos; pv.set(p[0], p[1], p[2]).project(c2); return [(pv.x + 1) / 2 * W, (1 - pv.y) / 2 * H]; };
   function update(t0, st) {
     const foot = t0 >= CUE.plates[0] && t0 < CUE.asm + EXT; const t = !foot && t0 >= CUE.asm + EXT ? t0 - EXT : t0;   // après les images réelles, tout est décalé de EXT
     const fx = st.fx; fx.uFade.value = 1; fx.uFlash.value = 0; fx.uExposure.value = 1; fx.uVig.value = 1; fx.uGrain.value = 0.02; fx.uCA.value = 0.006;
@@ -185,11 +194,7 @@ export async function build(stage) {
       fx.uFlash.value = Math.pow(over, 4) * 0.85; fx.uFade.value = seg(t, 0, 0.25);
     } else if (t < CUE.plates[0]) {
       st.use(s2, c2);
-      const k = E.io3(seg(t, 3, 10.4)); const dv = E.in5(seg(t, CUE.dive, 11));
-      v.set(lerp(-1.6, -2.4, k), lerp(14.0, 12.4, k), lerp(10.6, 9.9, k)); look.set(lerp(-2.3, -2.2, k), 0, lerp(0.75, 0.55, k));
-      const tgt = new THREE.Vector3(lens[0], 0.02, lens[2]);
-      v.lerp(new THREE.Vector3(lens[0] - 0.02, 0.12, lens[2] + 0.3), dv); look.lerp(tgt, smooth(seg(t, CUE.dive - 0.3, CUE.dive + 0.45)));
-      c2.position.copy(v); c2.lookAt(look);
+      const dv = camMap(t);
       const boost = 1 + 1.0 * Math.exp(-Math.max(0, t - CUE.all) * 2.2) * (t >= CUE.all ? 1 : 0);
       for (const m of [cores, glows, rings, beams]) { m.material.uniforms.uTime.value = t; m.material.uniforms.uGain.value = boost; }
       cores.material.uniforms.uSize.value = lerp(0.11, 0.02, dv);
@@ -246,13 +251,19 @@ export async function build(stage) {
       const COLX = [112, 592], ROW0 = 150, ROWH = 97, SZ = 62, PW = 88, CX = (COLX[0] + COLX[1]) / 2, CY = 520, HALO = ['226,232,245', '61,139,255', '200,245,58'];
       L.forEach(([a, b], i) => {
         if (t < a - 0.1 || t > b + 0.05) return;
-        const out = 1 - smooth(seg(t, b - 0.35, b)), pa = smooth(seg(t, a - 0.05, a + 0.45)) * out, ca = smooth(seg(t, a + 0.3, a + 0.8)) * out;
+        const out = 1 - smooth(seg(t, b - 0.35, b)), pa = smooth(seg(t, a - 0.05, a + 0.45)) * out, ca = smooth(seg(t, a - 0.02, a + 0.2)) * out;   // les colonnes sont en place avant le premier allumage ; tous les clubs restent allumés ensemble avant la sortie
         const hg = ctx.createRadialGradient(CX, CY, 20, CX, CY, 330); hg.addColorStop(0, `rgba(${HALO[i]},${0.2 * pa})`); hg.addColorStop(1, `rgba(${HALO[i]},0)`);
         ctx.fillStyle = hg; ctx.fillRect(CX - 340, CY - 340, 680, 680);
         ctx.save(); ctx.globalAlpha = ca; ctx.fillStyle = 'rgba(255,255,255,0.07)'; ctx.strokeStyle = 'rgba(255,255,255,0.14)'; ctx.lineWidth = 1.2;
         for (const x of COLX) { ctx.beginPath(); ctx.roundRect(x - PW / 2, ROW0 - 52, PW, 8 * ROWH + 104, 22); ctx.fill(); ctx.stroke(); }
         ctx.restore();
-        for (let k = 0; k < 18; k++) { const col = k < 9 ? 0 : 1, row = k % 9, ti = t0s[i * 18 + alpha[i + 1][k].k - 1];
+        camMap(t);
+        for (let k = 0; k < 18; k++) { const col = k < 9 ? 0 : 1, row = k % 9, ci = i * 18 + alpha[i + 1][k].k - 1, ti = t0s[ci];
+          if (t >= ti && t < ti + 0.55) {   // trait de lumière du logo vers son stade : rend la correspondance visible
+            const [sx, sy] = screenOf(ci), x0 = COLX[col] + (col ? 38 : 38), y0 = ROW0 + row * ROWH, u = seg(t, ti, ti + 0.55), head = E.out3(seg(u, 0, 0.45)), tail = E.io3(seg(u, 0.25, 1));
+            const ax = lerp(x0, sx, tail), ay = lerp(y0, sy, tail), bx = lerp(x0, sx, head), by = lerp(y0, sy, head);
+            const lg = ctx.createLinearGradient(ax, ay, bx, by); lg.addColorStop(0, `rgba(${HALO[i]},0)`); lg.addColorStop(1, `rgba(${HALO[i]},${0.85 * (1 - u * u) * out})`);
+            ctx.save(); ctx.strokeStyle = lg; ctx.lineWidth = 2.2; ctx.lineCap = 'round'; ctx.shadowColor = `rgba(${HALO[i]},0.8)`; ctx.shadowBlur = 10; ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.stroke(); ctx.restore(); }
           const on = smooth(seg(t, ti, ti + 0.22)), flash = t >= ti ? Math.exp(-(t - ti) * 5) : 0, x = COLX[col], y = ROW0 + row * ROWH, sz = SZ * (1 + 0.12 * flash);
           ctx.save(); ctx.globalAlpha = ca * (lerp(0.2, 0.78, on) + 0.2 * flash); if (flash > 0.05) { ctx.shadowColor = `rgba(${HALO[i]},${0.8 * flash})`; ctx.shadowBlur = 22; }
           ctx.drawImage(clubImg[i][k], x - sz / 2, y - sz / 2, sz, sz); ctx.restore(); }
