@@ -9,7 +9,7 @@ const srv = http.createServer((q, s) => { const p = path.join(ROOT, decodeURICom
 (async () => {
   await new Promise((r) => srv.listen(0, r)); const port = srv.address().port;
   const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
-  const w = Math.round(1920 * scale), h = Math.round(1080 * scale);
+  const vert = /(^|&)v(=|&|$)/.test(opt.q || ''); const w = Math.round((vert ? 1080 : 1920) * scale), h = Math.round((vert ? 1920 : 1080) * scale);
   const p = await b.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: 1 });
   p.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') console.log('[page]', m.text().slice(0, 300)); }); p.on('pageerror', (e) => console.log('[pageerror]', e.message));
   await p.goto(`http://localhost:${port}/pub-hexagoal-tv/07_production/moteur/index.html?film=${film}&scale=${scale}${opt.q ? '&' + opt.q : ''}`);

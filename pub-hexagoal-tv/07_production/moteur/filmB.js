@@ -128,7 +128,7 @@ const M = {
   matte: () => new THREE.MeshStandardMaterial({ color: 0x14171d, metalness: 0.5, roughness: 0.5, envMapIntensity: 0.9 }),
   lens: () => new THREE.MeshStandardMaterial({ color: 0x05070b, metalness: 0.9, roughness: 0.08, envMapIntensity: 2.2 }),
 };
-function makePhone(tex, win) {       // 0,72 × 1,50 : bords fins, coins arrondis, poinçon caméra, boutons, bloc optique au dos
+export function makePhone(tex, win) {       // 0,72 × 1,50 : bords fins, coins arrondis, poinçon caméra, boutons, bloc optique au dos
   const g = new THREE.Group(); const Wd = 0.72, Hd = 1.5, D = 0.062, R = 0.105;
   const body = new THREE.Mesh(new THREE.ExtrudeGeometry(rr(Wd - 0.03, Hd - 0.03, R - 0.015), { depth: D - 0.03, bevelEnabled: true, bevelThickness: 0.015, bevelSize: 0.015, bevelSegments: 6, curveSegments: 28 }), M.frame());
   body.position.z = -D / 2 + 0.015 - (D - 0.03) / 2 - 0.0; body.position.z = -(D - 0.03) / 2; g.add(body);
@@ -145,7 +145,7 @@ function keysTexture() { const c = document.createElement('canvas'); c.width = 1
   const rows = [14, 14, 13, 12, 11]; let y = 14; for (const n of rows) { const kw = (1100 - 28 - (n - 1) * 8) / n; for (let i = 0; i < n; i++) { x.fillStyle = '#0c0e12'; x.beginPath(); x.roundRect(14 + i * (kw + 8), y, kw, 60, 9); x.fill(); } y += 68; }
   x.fillStyle = '#0c0e12'; x.beginPath(); x.roundRect(14, y, 150, 60, 9); x.fill(); x.beginPath(); x.roundRect(172, y, 150, 60, 9); x.fill(); x.beginPath(); x.roundRect(330, y, 440, 60, 9); x.fill(); x.beginPath(); x.roundRect(778, y, 150, 60, 9); x.fill(); x.beginPath(); x.roundRect(936, y, 150, 60, 9); x.fill();
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; }
-function makeLaptop(tex, win) {      // portable 2,6 × 1,75 : base aluminium, clavier, pavé tactile, écran à bords fins sur charnière
+export function makeLaptop(tex, win) {      // portable 2,6 × 1,75 : base aluminium, clavier, pavé tactile, écran à bords fins sur charnière
   const g = new THREE.Group(); const Wd = 2.6, Dp = 1.75, T = 0.06;
   const base = new THREE.Mesh(new THREE.ExtrudeGeometry(rr(Wd - 0.03, Dp - 0.03, 0.1), { depth: T - 0.03, bevelEnabled: true, bevelThickness: 0.015, bevelSize: 0.015, bevelSegments: 5, curveSegments: 20 }), M.alu());
   base.rotation.x = -Math.PI / 2; base.position.y = -T + 0.015; g.add(base);
@@ -157,7 +157,7 @@ function makeLaptop(tex, win) {      // portable 2,6 × 1,75 : base aluminium, c
   const fr = new THREE.Mesh(new THREE.ShapeGeometry(rr(Wd - 0.03, LH - 0.03, 0.085), 20), M.glass()); fr.position.set(0, LH / 2, 0.0052); lid.add(fr);
   const scr = screenMesh(tex, Wd - 0.09, (Wd - 0.09) / 1.6, 0.055, win); scr.position.set(0, LH / 2 + 0.01, 0.006); lid.add(scr);
   g.userData = { u: scr.material.uniforms, lid }; return g; }
-function makeTV(tex, win) {          // téléviseur 3,4 × 1,95 : dalle bord à bord, tranche métal, pied central
+export function makeTV(tex, win) {          // téléviseur 3,4 × 1,95 : dalle bord à bord, tranche métal, pied central
   const g = new THREE.Group(); const Wd = 3.4, Hd = 1.95;
   const body = new THREE.Mesh(new THREE.ExtrudeGeometry(rr(Wd - 0.02, Hd - 0.02, 0.03), { depth: 0.03, bevelEnabled: true, bevelThickness: 0.01, bevelSize: 0.01, bevelSegments: 4, curveSegments: 12 }), M.frame()); body.position.z = -0.04; g.add(body);
   const fr = new THREE.Mesh(new THREE.ShapeGeometry(rr(Wd - 0.012, Hd - 0.012, 0.028), 12), M.glass()); fr.position.z = 0.0004; g.add(fr);

@@ -5,7 +5,8 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 
-export const W = 1920, H = 1080, FPS = 25;
+const VERT = typeof location !== 'undefined' && new URLSearchParams(location.search).has('v');   // ?v=1 : format vertical 9:16
+export const W = VERT ? 1080 : 1920, H = VERT ? 1920 : 1080, FPS = 25;
 export const RES = '../../06_ressources/';
 
 // Charte
