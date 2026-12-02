@@ -17,11 +17,11 @@ done <<'EDL'
 EDL
 i=0; for f in $(ls $T/*.jpg | sort); do cp $f $OUT/sequence_A/$(printf %04d $i).jpg; i=$((i+1)); done; echo "$i images"
 k=0; for t in 2.6 6.4 10.4 11.4 15.4 16.4 18.4 19.8; do k=$((k+1)); ffmpeg -nostdin -v error -y -ss $t -i "$SRC" -frames:v 1 -vf scale=2400:-1:flags=lanczos -q:v 3 $OUT/fixes/fixe_0$k.jpg; done
-# Version longue : 36 temps à 137 BPM, plans de 2 ou 4 temps uniquement, images à VITESSE RÉELLE (aucune image sautée).
-# Chaque plan occupe (temps × 60/137 × 25) images du film ; on prend autant d'images consécutives de la source.
+# Version longue : 36 temps à 134 BPM, plans de 2 ou 4 temps uniquement, images à VITESSE RÉELLE (aucune image sautée).
+# Chaque plan occupe (temps × 60/134 × 25) images du film ; on prend autant d'images consécutives de la source.
 T=$(mktemp -d); n=0; cum=0; rm -rf $OUT/sequence_A_longue; mkdir -p $OUT/sequence_A_longue
 while read ss beats; do
-  n=$((n+1)); a=$(python3 -c "print(round($cum*60/137*25))"); cum=$((cum+beats)); b=$(python3 -c "print(round($cum*60/137*25))"); frames=$((b-a))
+  n=$((n+1)); a=$(python3 -c "print(round($cum*60/134*25))"); cum=$((cum+beats)); b=$(python3 -c "print(round($cum*60/134*25))"); frames=$((b-a))
   ffmpeg -nostdin -v error -y -ss $ss -i "$SRC" -vf "fps=25,scale=1920:1080:flags=lanczos,tpad=stop_mode=clone:stop_duration=1" -frames:v $frames -q:v 2 $T/$(printf %02d $n)_%03d.jpg
 done <<'EDL'
 18.10 4

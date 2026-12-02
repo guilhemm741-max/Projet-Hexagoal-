@@ -9,14 +9,14 @@ import { buildEndcard } from './endcard.js';
 // Version longue (46,5 s) : index.html?film=A&long=1 — musique prise au début du morceau, 39 temps d'images de matchs.
 const LONG = new URLSearchParams(location.search).has('long');
 const EXT = LONG ? 11 : 0;                 // secondes de film ajoutées à la séquence d'images réelles
-export const DURATION = LONG ? 50.84 : 30;   // durée réelle
-const SEQ = LONG ? 'sequence_A_longue' : 'sequence_A', SEQ_N = LONG ? Math.round(36 * 60 / 137 * 25) : 175;
-const SEQ_RATE = LONG ? 25 * 120 / 137 : 25;   // version longue : séquence montée à vitesse réelle (une image de film = une image source)
-export const MUSIC_BPM = 137; // tempo de la musique retenue ; 120 = aucun recalage
+export const DURATION = LONG ? 57.4 : 30;   // durée réelle
+export const MUSIC_BPM = LONG ? 134 : 137; // tempo de la musique : version longue sur « Run Boy Run » (134), version 30 s sur « Storm II » (137) ; 120 = aucun recalage
+const SEQ = LONG ? 'sequence_A_longue' : 'sequence_A', SEQ_N = LONG ? Math.round(36 * 60 / MUSIC_BPM * 25) : 175;
+const SEQ_RATE = LONG ? 25 * 120 / MUSIC_BPM : 25;   // version longue : séquence montée à vitesse réelle (une image de film = une image source)
 // Repères temporels (s) — partagés avec la bande-son (07_production/audio/synth.py)
 export const CUE = { lamps: [0.5, 1.0, 1.5, 2.0, 2.5], flash1: 3.0, l1: 3.5, l2: 5.5, l3: 7.5, all: 9.5, dive: 10.3, plates: [11, 12.5, 13.5, 14.5, 15.5, 16.25, 17, 17.5], asm: 18, impact: 22.5 };
-const IGN_STEP = LONG ? 0.0625 : 0.125;   // une double-croche de la musique
-const IGN_LEAD = LONG ? 0.25 : 0;         // version longue : les allumages commencent un temps après l'arrivée du championnat, quand les colonnes sont en place
+const IGN_STEP = LONG ? 1 / 12 : 0.125;   // version longue : un demi-temps de la musique (la carte y avance à 6 temps par seconde de film)
+const IGN_LEAD = LONG ? 1 / 3 : 0;         // version longue : les allumages commencent un temps après l'arrivée du championnat, quand les colonnes sont en place
 const IGN_SLOT = (k) => (k < 16 ? k : k === 16 ? 13 : 15); // 18 lumières sur 16 pas
 
 export async function build(stage) {
@@ -301,7 +301,10 @@ export async function build(stage) {
   const warp30 = (t) => (t <= T1 ? t * K : IMP + (t - T1) * (FILM_END - IMP) / (DURATION - T1));
   // Version longue : le morceau part du début (« Like an empty fire », premier temps à 0,183 s). Montée lente : rampe de
   // projecteurs sur 12 temps, carte sur 26 temps ; puis raccord sur le drop (16,825 s) et tout le reste au tempo.
-  const P = 60 / MUSIC_BPM, R0 = 0.168, WP = [[0, 0], [R0, 0], [R0 + 16 * P, 3], [R0 + 48 * P, 11], [R0 + 84 * P, CUE.asm + EXT], [R0 + 96 * P, IMP], [DURATION, FILM_END]];   // musique en continu depuis « Go take the darkness » : drop au 48e temps, 36 temps de matchs, assemblage sur 12 temps, logo au 96e
+  // « Run Boy Run » (134 BPM) en continu à partir de sa 3e phrase de cloches. En temps de musique : projecteurs sur les cloches (0, 4, 8, 10, 12),
+  // la France s'allume à l'entrée des tambours (16), un championnat toutes les 3 mesures (20, 32, 44), 54 clubs (56), plongée (60),
+  // matchs sur 36 temps (64–100), assemblage sur 12 temps, logo au 112e temps : le dernier coup avant la respiration du morceau.
+  const P = 60 / MUSIC_BPM, R0 = 0.1, bt = (n) => R0 + n * P, WP = [[0, 0], [R0, 0.5], [bt(4), 1.0], [bt(8), 1.5], [bt(10), 2.0], [bt(12), 2.5], [bt(16), 3], [bt(20), 3.5], [bt(56), 9.5], [bt(60), 10.3], [bt(64), 11], [bt(100), CUE.asm + EXT], [bt(112), IMP], [DURATION, FILM_END]];
   const warpLong = (t) => { let i = 0; while (i < WP.length - 2 && t >= WP[i + 1][0]) i++; const a = WP[i], b = WP[i + 1]; return a[1] + (t - a[0]) * (b[1] - a[1]) / (b[0] - a[0]); };
   const warp = LONG ? warpLong : warp30;
   return { update, text, blur, prepare, warp, duration: DURATION };

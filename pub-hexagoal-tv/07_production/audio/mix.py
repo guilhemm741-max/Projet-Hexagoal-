@@ -73,15 +73,16 @@ def film_A():
     return finish(mu, fx, vo, D)
 
 def film_A_long():
-    """Film A, version longue (50,8 s). « Storm II » joué EN CONTINU, sans aucune coupe : le film commence 48 temps avant le drop,
-    juste avant « Go take the darkness out my heart… », et le drop du morceau (71,13 s) tombe sur l'arrivée des matchs (21,19 s)."""
-    D = 50.84; mu, fx, vo = Bus(D), Bus(D), Bus(D)
-    P = 60 / 137; R0 = 0.168; TD = R0 + 48 * P; DROP = 71.132; START = DROP - TD; beat = lambda b: TD + b * P   # temps réel du b-ième temps après le drop
-    raw = subprocess.run(['ffmpeg', '-v', 'error', '-ss', f'{START:.4f}', '-t', f'{D + 0.2:.4f}', '-i', os.path.join(G, '../musique/storm_ii.wav'), '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True).stdout
+    """Film A, version longue (57,4 s). « Run Boy Run » (Woodkid, 134 BPM) joué EN CONTINU, sans aucune coupe, à partir de sa 3e phrase
+    de cloches (temps 16 du morceau) : tambours sur la carte (temps 16 du film), matchs au temps 64, logo au temps 112 = dernier coup
+    avant la respiration du morceau ; le film s'arrête juste avant le retour des tambours."""
+    D = 57.4; mu, fx, vo = Bus(D), Bus(D), Bus(D)
+    P = 60 / 134; R0 = 0.1; G0 = 0.2687; START = G0 + 16 * P - R0; TD = R0 + 64 * P; beat = lambda b: TD + b * P   # temps réel du b-ième temps après l'arrivée des matchs
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-ss', f'{START:.4f}', '-t', f'{D + 0.2:.4f}', '-i', os.path.join(G, '../musique/run_boy_run.wav'), '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True).stdout
     m = np.frombuffer(raw, np.float32).reshape(-1, 2).astype(np.float64)[: n_(D)]; m /= np.abs(m).max()
-    tm = np.arange(len(m)) / SR; m *= np.interp(tm, [0, 1.4, beat(65) + 0.1, D], [0, 1, 1, 0])[:, None] ** 1.5   # entrée en fondu, fin sur la respiration du morceau
+    tm = np.arange(len(m)) / SR; m *= np.interp(tm, [0, 0.05, beat(59), D - 0.05, D], [0, 1, 1, 0, 0])[:, None] ** 1.5   # fin en fondu sur la respiration, avant le retour des tambours
     mu.add(m, 0, 0.9)
-    # supporters : présents dès que la carte s'allume, pleins sur les matchs, clameurs sur le drop et sur les buts
+    # supporters : présents dès que la carte s'allume, pleins sur les matchs, clameurs sur l'arrivée des matchs et sur les buts
     ch = load('supporters_chants'); ch /= np.abs(ch).max(); ro = load('supporters_roar'); ro /= np.abs(ro).max()
     t0, t1 = R0 + 16 * P, beat(47.5); L = t1 - t0; c = np.concatenate([cut(ch, 0.5, 21.0, 0.3), cut(ch, 1.0, 21.0, 0.3)])[: n_(L)]
     e = np.interp(np.arange(len(c)) / SR + t0, [t0, TD - 1.5, TD, beat(36), t1], [0.0, 0.3, 1.0, 1.0, 0.0]); fx.add(c * e[:, None], t0, 0.62)
