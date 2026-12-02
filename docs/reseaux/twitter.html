@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>body{margin:0}img{max-width:100%}</style>
+</head>
+<body>
+<title>Profil X Hexagoal TV</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+/* Mise en page : une colonne de fil centrée, bannière nocturne de la marque, les vidéos se lisent dans le fil. */
+:root{
+  color-scheme:dark;
+  --nuit:#03060d; --surface:#0b1220; --ligne:#1b2538;
+  --texte:#eef2f9; --discret:#8b98b1;
+  --marque:#085fff; --lien:#6ea8ff; --l3:#c8f53a;
+  --ui:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+[hidden]{display:none!important}
+html{overflow-x:clip}
+body{background:var(--nuit);color:var(--texte);font:15px/1.4 var(--ui);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:12px 40px}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:2px solid var(--l3);outline-offset:2px;border-radius:6px}
+.col{max-width:600px;margin:0 auto}
+.maquette{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--discret);text-align:center;
+  border:1px dashed var(--ligne);border-radius:999px;padding:6px 12px;margin:0 0 12px}
+.fil{border:1px solid var(--ligne);border-radius:16px;overflow:hidden}
+.haut{display:flex;flex-direction:column;padding:8px 16px}
+.haut b{font-size:18px;font-weight:800}
+.haut span{font-size:13px;color:var(--discret)}
+.banniere{aspect-ratio:3/1;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(ellipse 70% 120% at 50% -20%,#0b3fa8 0%,#071226 55%,var(--nuit) 100%)}
+.banniere img{width:min(62%,380px);height:auto}
+.profil{padding:0 16px 14px;display:flex;flex-direction:column;gap:10px}
+.rang{display:flex;justify-content:space-between;align-items:flex-end;margin-top:-44px}
+.rang img{width:88px;height:88px;border-radius:50%;border:4px solid var(--nuit);background:var(--nuit)}
+.suivre{background:var(--texte);color:var(--nuit);font-weight:700;border-radius:999px;padding:8px 18px}
+.suivre[aria-pressed="true"]{background:none;color:var(--texte);box-shadow:inset 0 0 0 1px var(--discret)}
+h1{font-size:20px;font-weight:800;margin:0;line-height:1.2}
+.arobase{color:var(--discret);margin:0}
+.bio{margin:0;white-space:pre-line}
+.meta{display:flex;flex-wrap:wrap;gap:4px 14px;color:var(--discret);margin:0;font-size:14px}
+.meta a{color:var(--lien);text-decoration:none}
+.compte{display:flex;gap:18px;margin:0;color:var(--discret);font-size:14px}
+.compte b{color:var(--texte);font-variant-numeric:tabular-nums}
+.onglets{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--ligne);text-align:center;color:var(--discret);font-weight:600}
+.onglets span{padding:12px 0 0;display:flex;flex-direction:column;align-items:center;gap:10px}
+.onglets span::after{content:"";width:56px;height:4px;border-radius:4px}
+.onglets .actif{color:var(--texte)}
+.onglets .actif::after{background:var(--marque)}
+.post{display:grid;grid-template-columns:40px minmax(0,1fr);gap:0 12px;padding:12px 16px;border-bottom:1px solid var(--ligne)}
+.post:last-child{border-bottom:0}
+.post .epingle{grid-column:2;color:var(--discret);font-size:13px;font-weight:600;margin:0 0 2px}
+.post .photo{grid-column:2;display:block;width:100%;height:auto;max-height:440px;object-fit:cover;object-position:top;border-radius:16px;border:1px solid var(--ligne);margin-top:10px}
+.post>img:first-of-type{width:40px;height:40px;border-radius:50%;grid-row:span 3}
+.post .texte:last-of-type{margin-bottom:0}
+.post .qui{margin:0}
+.post .qui span{color:var(--discret)}
+.post .texte{margin:2px 0 10px;white-space:pre-line}
+.post .texte i{font-style:normal;color:var(--lien)}
+.post video{display:block;width:100%;aspect-ratio:16/9;border-radius:16px;border:1px solid var(--ligne);background:#000}
+.post video.vertical{aspect-ratio:9/16;width:auto;max-width:100%;height:min(560px,70vh)}
+.gestes{grid-column:2;display:flex;justify-content:space-between;max-width:420px;padding-top:10px;color:var(--discret);font-size:13px;font-variant-numeric:tabular-nums}
+.gestes span{display:flex;align-items:center;gap:6px}
+.gestes svg{width:18px;height:18px;stroke:var(--discret);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.vide{grid-column:2;border:1px dashed var(--ligne);border-radius:16px;aspect-ratio:16/9;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:4px;color:var(--discret);text-align:center;padding:12px}
+.vide b{font-size:28px;font-weight:800;color:var(--texte)}
+</style>
+
+<div class="col">
+  <p class="maquette">Maquette · profil simulé, chiffres fictifs</p>
+  <div class="fil">
+    <div class="haut"><b>Hexagoal TV</b><span>13 posts</span></div>
+    <div class="banniere"><img src="media/logo.png" alt="Hexagoal TV"></div>
+
+    <div class="profil">
+      <div class="rang">
+        <img src="media/avatar.jpg" alt="Photo de profil Hexagoal TV">
+        <button type="button" class="suivre" id="suivre" aria-pressed="false">Suivre</button>
+      </div>
+      <div>
+        <h1>Hexagoal TV</h1>
+        <p class="arobase">@hexagoaltv</p>
+      </div>
+      <p class="bio">Diffuseur officiel de la Ligue 1, de la Ligue 2 et de la Ligue 3.
+54 clubs, chaque journée, une seule destination. Dès 12,99 €/mois.</p>
+      <p class="meta"><span>Chaîne de télévision</span><span>France</span><a href="https://hexagoaltv.pages.dev" target="_blank" rel="noopener">hexagoaltv.pages.dev</a></p>
+      <p class="compte"><span><b>112</b> abonnements</span><span><b>187,4&nbsp;k</b> abonnés</span></p>
+    </div>
+
+    <div class="onglets"><span class="actif">Posts</span><span>Réponses</span><span>Médias</span></div>
+
+    <article class="post">
+      <p class="epingle">Épinglé</p>
+      <img src="media/avatar.jpg" alt="">
+      <p class="qui"><b>Hexagoal TV</b> <span>@hexagoaltv · 27 nov.</span></p>
+      <p class="texte">Ce soir, l'Hexagone s'allume.
+
+54 clubs. Trois championnats. Une seule chaîne.
+
+<i>#Ligue1 #Ligue2 #Ligue3</i></p>
+      <video controls playsinline preload="metadata" poster="media/poster-a.jpg" src="media/film-a.mp4"></video>
+      <div class="gestes" aria-hidden="true"><span><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-11.8 7L4 20l1-4.2A8 8 0 1 1 20 12z"/></svg>412</span><span><svg viewBox="0 0 24 24"><path d="M7 7h10l-3-3M17 17H7l3 3M17 7v6M7 17v-6"/></svg>3,1 k</span><span><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>18,4 k</span><span><svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>1,2 M</span></div>
+    </article>
+
+    <article class="post">
+      <img src="media/avatar.jpg" alt="">
+      <p class="qui"><b>Hexagoal TV</b> <span>@hexagoaltv · 38 min</span></p>
+      <p class="texte">C'EST TERMINÉ AU VÉLODROME !
+
+L'OM renverse Lyon dans le temps additionnel (2-1). Quel Olympico.
+
+Le résumé est déjà dans l'appli.
+
+<i>#OMOL #Ligue1</i></p>
+      <div class="gestes" aria-hidden="true"><span><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-11.8 7L4 20l1-4.2A8 8 0 1 1 20 12z"/></svg>286</span><span><svg viewBox="0 0 24 24"><path d="M7 7h10l-3-3M17 17H7l3 3M17 7v6M7 17v-6"/></svg>1,4 k</span><span><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>9,7 k</span><span><svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>402 k</span></div>
+    </article>
+
+    <article class="post">
+      <img src="media/avatar.jpg" alt="">
+      <p class="qui"><b>Hexagoal TV</b> <span>@hexagoaltv · 2 h</span></p>
+      <p class="texte">Metz 1-1 Nancy. Le derby lorrain n'a pas de vainqueur, mais Saint-Symphorien a eu sa soirée.
+
+Tous les buts dans l'appli.
+
+<i>#FCMASNL #Ligue2</i></p>
+      <div class="gestes" aria-hidden="true"><span><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-11.8 7L4 20l1-4.2A8 8 0 1 1 20 12z"/></svg>94</span><span><svg viewBox="0 0 24 24"><path d="M7 7h10l-3-3M17 17H7l3 3M17 7v6M7 17v-6"/></svg>318</span><span><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>2,6 k</span><span><svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>121 k</span></div>
+    </article>
+
+    <article class="post">
+      <img src="media/avatar.jpg" alt="">
+      <p class="qui"><b>Hexagoal TV</b> <span>@hexagoaltv · 3 h</span></p>
+      <p class="texte">Tout le football français. Une seule destination.
+
+<i>#Ligue1 #Ligue2 #Ligue3</i></p>
+      <video class="vertical" controls playsinline preload="metadata" poster="media/poster-c.jpg" src="media/film-c.mp4"></video>
+      <div class="gestes" aria-hidden="true"><span><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-11.8 7L4 20l1-4.2A8 8 0 1 1 20 12z"/></svg>131</span><span><svg viewBox="0 0 24 24"><path d="M7 7h10l-3-3M17 17H7l3 3M17 7v6M7 17v-6"/></svg>977</span><span><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>7,4 k</span><span><svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>489 k</span></div>
+    </article>
+
+    <article class="post">
+      <img src="media/avatar.jpg" alt="">
+      <p class="qui"><b>Hexagoal TV</b> <span>@hexagoaltv · 4 h</span></p>
+      <p class="texte">Le classement de la Ligue 1 après 15 journées :
+
+1. Paris SG
+2. Marseille, à 3 points
+3. Lens, à 3 points
+
+Ça n'a pas été aussi serré depuis longtemps.
+
+<i>#Ligue1</i></p>
+      <div class="gestes" aria-hidden="true"><span><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-11.8 7L4 20l1-4.2A8 8 0 1 1 20 12z"/></svg>203</span><span><svg viewBox="0 0 24 24"><path d="M7 7h10l-3-3M17 17H7l3 3M17 7v6M7 17v-6"/></svg>764</span><span><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>5,2 k</span><span><svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>288 k</span></div>
+    </article>
+
+    <article class="post">
+      <img src="media/avatar.jpg" alt="">
+      <p class="qui"><b>Hexagoal TV</b> <span>@hexagoaltv · 6 h</span></p>
+      <p class="texte">Vendredi 19h30, c'est multiplex Ligue 3.
+
+Neuf matchs, un seul écran, et personne d'autre pour vous les montrer.
+
+<i>#Ligue3</i></p>
+      <div class="gestes" aria-hidden="true"><span><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-11.8 7L4 20l1-4.2A8 8 0 1 1 20 12z"/></svg>41</span><span><svg viewBox="0 0 24 24"><path d="M7 7h10l-3-3M17 17H7l3 3M17 7v6M7 17v-6"/></svg>156</span><span><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>1,1 k</span><span><svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>64 k</span></div>
+    </article>
+
+    <article class="post">
+      <img src="media/avatar.jpg" alt="">
+      <p class="qui"><b>Hexagoal TV</b> <span>@hexagoaltv · 1 déc.</span></p>
+      <p class="texte">Ligue 1 ici, Ligue 2 là, Ligue 3 on ne sait où.
+
+Chez nous, les trois sont enfin réunies. Dès 12,99 € par mois.
+
+<i>#Ligue1 #Ligue2 #Ligue3</i></p>
+      <video controls playsinline preload="metadata" poster="media/poster-b.jpg" src="media/film-b.mp4"></video>
+      <div class="gestes" aria-hidden="true"><span><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-11.8 7L4 20l1-4.2A8 8 0 1 1 20 12z"/></svg>167</span><span><svg viewBox="0 0 24 24"><path d="M7 7h10l-3-3M17 17H7l3 3M17 7v6M7 17v-6"/></svg>892</span><span><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>6,3 k</span><span><svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>540 k</span></div>
+    </article>
+
+    <article class="post">
+      <img src="media/avatar.jpg" alt="">
+      <p class="qui"><b>Hexagoal TV</b> <span>@hexagoaltv · 1 déc.</span></p>
+      <p class="texte">Dimanche, 20h45. PSG – OM.
+
+Le Classique est en direct du Parc des Princes. On prend l'antenne à 19h30.
+
+<i>#PSGOM #Ligue1</i></p>
+      <div class="gestes" aria-hidden="true"><span><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-11.8 7L4 20l1-4.2A8 8 0 1 1 20 12z"/></svg>358</span><span><svg viewBox="0 0 24 24"><path d="M7 7h10l-3-3M17 17H7l3 3M17 7v6M7 17v-6"/></svg>2,2 k</span><span><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>12,9 k</span><span><svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>731 k</span></div>
+    </article>
+
+    <article class="post">
+      <img src="media/avatar.jpg" alt="">
+      <p class="qui"><b>Hexagoal TV</b> <span>@hexagoaltv · 30 nov.</span></p>
+      <p class="texte">Samedi de Ligue 2 : 8 matchs, 23 buts.
+
+On les a tous mis bout à bout. Quatre minutes, dans l'appli.
+
+<i>#Ligue2</i></p>
+      <div class="gestes" aria-hidden="true"><span><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-11.8 7L4 20l1-4.2A8 8 0 1 1 20 12z"/></svg>58</span><span><svg viewBox="0 0 24 24"><path d="M7 7h10l-3-3M17 17H7l3 3M17 7v6M7 17v-6"/></svg>241</span><span><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>1,9 k</span><span><svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>97 k</span></div>
+    </article>
+
+    <article class="post">
+      <img src="media/avatar.jpg" alt="">
+      <p class="qui"><b>Hexagoal TV</b> <span>@hexagoaltv · 30 nov.</span></p>
+      <p class="texte">Un but du milieu de terrain à la 90e minute. En Ligue 3. Un vendredi soir.
+
+C'est pour ça qu'on diffuse tout.
+
+<i>#Ligue3</i></p>
+      <div class="gestes" aria-hidden="true"><span><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-11.8 7L4 20l1-4.2A8 8 0 1 1 20 12z"/></svg>112</span><span><svg viewBox="0 0 24 24"><path d="M7 7h10l-3-3M17 17H7l3 3M17 7v6M7 17v-6"/></svg>1,3 k</span><span><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>8,8 k</span><span><svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>356 k</span></div>
+    </article>
+
+    <article class="post">
+      <img src="media/avatar.jpg" alt="">
+      <p class="qui"><b>Hexagoal TV</b> <span>@hexagoaltv · 29 nov.</span></p>
+      <p class="texte">Lens – Lille, samedi 21h05.
+
+Le derby du Nord à Bollaert. Vous êtes sang et or ou vous êtes Dogues ?
+
+<i>#RCLLOSC #Ligue1</i></p>
+      <div class="gestes" aria-hidden="true"><span><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-11.8 7L4 20l1-4.2A8 8 0 1 1 20 12z"/></svg>527</span><span><svg viewBox="0 0 24 24"><path d="M7 7h10l-3-3M17 17H7l3 3M17 7v6M7 17v-6"/></svg>603</span><span><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>4,1 k</span><span><svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>233 k</span></div>
+    </article>
+
+    <article class="post">
+      <img src="media/avatar.jpg" alt="">
+      <p class="qui"><b>Hexagoal TV</b> <span>@hexagoaltv · 29 nov.</span></p>
+      <p class="texte">Ce soir à 22h45, La Tribune.
+
+Les supporters refont la journée, sans filtre et sans consultant.
+
+<i>#LaTribune</i></p>
+      <div class="gestes" aria-hidden="true"><span><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-11.8 7L4 20l1-4.2A8 8 0 1 1 20 12z"/></svg>37</span><span><svg viewBox="0 0 24 24"><path d="M7 7h10l-3-3M17 17H7l3 3M17 7v6M7 17v-6"/></svg>129</span><span><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>940</span><span><svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>58 k</span></div>
+    </article>
+
+    <article class="post">
+      <img src="media/avatar.jpg" alt="">
+      <p class="qui"><b>Hexagoal TV</b> <span>@hexagoaltv · 28 nov.</span></p>
+      <p class="texte">Nouvel épisode de Terre de foot : 24 heures dans les coulisses d'un club de Ligue 3, du car au vestiaire.
+
+Disponible maintenant.
+
+<i>#TerreDeFoot #Ligue3</i></p>
+      <div class="gestes" aria-hidden="true"><span><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-11.8 7L4 20l1-4.2A8 8 0 1 1 20 12z"/></svg>29</span><span><svg viewBox="0 0 24 24"><path d="M7 7h10l-3-3M17 17H7l3 3M17 7v6M7 17v-6"/></svg>187</span><span><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>1,5 k</span><span><svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>76 k</span></div>
+    </article>
+  </div>
+</div>
+
+<script>
+document.getElementById("suivre").addEventListener("click", e => {
+  const on = e.currentTarget.getAttribute("aria-pressed") !== "true";
+  e.currentTarget.setAttribute("aria-pressed", on);
+  e.currentTarget.textContent = on ? "Abonné" : "Suivre";
+});
+// Une seule vidéo à la fois
+const vids = [...document.querySelectorAll("video")];
+vids.forEach(v => v.addEventListener("play", () => vids.forEach(o => o !== v && o.pause())));
+</script>
+
+</body>
+</html>
