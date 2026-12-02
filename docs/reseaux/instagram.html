@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>body{margin:0}img{max-width:100%}</style>
+</head>
+<body>
+<title>Profil Hexagoal TV</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,700;125,800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Mise en page : une colonne de téléphone centrée, univers nocturne de la marque ; l'accent ne sert qu'aux actions. */
+:root{
+  color-scheme:dark;
+  --nuit:#03060d; --surface:#0b1220; --ligne:#1b2538;
+  --texte:#eef2f9; --discret:#93a0b8;
+  --marque:#085fff; --lien:#8ab4ff;
+  --l1:#dfe6f2; --l2:#3d8bff; --l3:#c8f53a;
+  --ui:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --titre:"Archivo","Arial Black","Inter",sans-serif;
+}
+[hidden]{display:none!important}
+html{overflow-x:clip}
+body{background:var(--nuit);color:var(--texte);font:14px/1.4 var(--ui);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:12px 40px}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:2px solid var(--l3);outline-offset:2px;border-radius:6px}
+.col{max-width:470px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.maquette{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--discret);text-align:center;
+  border:1px dashed var(--ligne);border-radius:999px;padding:6px 12px}
+.barre{display:flex;align-items:center;justify-content:space-between}
+.barre h1{font-size:20px;font-weight:700;margin:0;letter-spacing:-.01em}
+.barre svg{width:24px;height:24px;stroke:var(--texte);fill:none;stroke-width:2;stroke-linecap:round}
+.tete{display:flex;align-items:center;gap:20px}
+.avatar{flex:none;width:88px;height:88px;border-radius:50%;padding:3px;
+  background:linear-gradient(135deg,var(--l2),var(--l3));box-sizing:border-box}
+.avatar img{display:block;width:100%;height:100%;box-sizing:border-box;border-radius:50%;border:3px solid var(--nuit);object-fit:cover}
+.stats{flex:1;min-width:0;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:0;text-align:center}
+.stats div{display:flex;flex-direction:column}
+.stats dt{order:2;font-size:13px;color:var(--texte)}
+.stats dd{margin:0;font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}
+.ident{display:flex;flex-direction:column;gap:2px}
+.nom{font-weight:700;font-size:14px;margin:0}
+.cat{color:var(--discret);margin:0}
+.bio{margin:0;white-space:pre-line}
+.lien{color:var(--lien);font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:6px;margin-top:2px}
+.lien svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
+.actions{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:6px}
+.actions button{background:var(--surface);border:1px solid var(--ligne);border-radius:10px;padding:8px 6px;font-weight:600}
+.actions .suivre{background:var(--marque);border-color:var(--marque);color:#fff}
+.une{display:flex;gap:14px;overflow-x:auto;padding:2px 0 4px;scrollbar-width:none}
+.une::-webkit-scrollbar{display:none}
+.une button{flex:none;width:68px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px}
+.une span.rond{width:64px;height:64px;border-radius:50%;border:1px solid var(--ligne);padding:3px;display:block}
+.une img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover}
+.onglets{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--ligne)}
+.onglets span{display:flex;justify-content:center;padding:10px 0;color:var(--discret);border-top:2px solid transparent;margin-top:-1px}
+.onglets span.actif{color:var(--texte);border-top-color:var(--texte)}
+.onglets svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2}
+.grille{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:-14px}
+.tuile{position:relative;aspect-ratio:3/4;overflow:hidden;background:var(--surface);display:block;width:100%}
+.tuile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tuile .titre{position:absolute;left:8px;right:8px;bottom:9px;text-align:left;font:800 13px/1.05 var(--titre);font-stretch:125%;
+  text-transform:uppercase;color:#fff;text-shadow:0 1px 10px rgba(3,6,13,.9)}
+.tuile .titre em{font-style:normal;color:var(--l3)}
+.tuile .coin{position:absolute;top:7px;right:7px;display:flex;gap:5px}
+.tuile .coin svg{width:15px;height:15px;fill:#fff;filter:drop-shadow(0 1px 3px rgba(0,0,0,.7))}
+.tuile.vide{border:1px dashed var(--ligne);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  color:var(--discret);font-size:12px;text-align:center;padding:8px;cursor:default}
+.tuile.vide b{font:800 22px/1 var(--titre);font-stretch:125%;color:var(--texte)}
+
+/* Visionneuses */
+.voile{position:fixed;inset:0;z-index:20;background:rgba(3,6,13,.94);display:flex;align-items:center;justify-content:center;
+  padding:max(12px,env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) max(12px,env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}
+.post{width:100%;max-width:560px;max-height:100%;overflow:auto;background:var(--nuit);border:1px solid var(--ligne);border-radius:14px}
+.post header{display:flex;align-items:center;gap:10px;padding:10px 12px}
+.post header img{width:32px;height:32px;border-radius:50%}
+.post header b{flex:1;min-width:0}
+.fermer{width:32px;height:32px;border-radius:50%;background:var(--surface);font-size:18px;line-height:1}
+.post video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+.post video.vertical{aspect-ratio:9/16;max-height:62vh;object-fit:contain}
+.post .gestes{display:flex;gap:14px;padding:10px 12px 2px}
+.post .gestes svg{width:24px;height:24px;stroke:var(--texte);fill:none;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.post .gestes svg:last-child{margin-left:auto}
+.legende{padding:6px 12px 14px;margin:0;white-space:pre-line}
+.legende b{margin-right:6px}
+.legende .tags{color:var(--lien)}
+.story{position:relative;height:100%;max-height:820px;aspect-ratio:9/16;max-width:100%;border-radius:14px;overflow:hidden;background:#000}
+.story img.fond{width:100%;height:100%;object-fit:contain;display:block}
+.story .haut{position:absolute;inset:0 0 auto;padding:10px 12px 28px;background:linear-gradient(rgba(3,6,13,.75),transparent);display:flex;flex-direction:column;gap:8px}
+.jauges{display:flex;gap:4px}
+.jauges i{flex:1;height:2px;border-radius:2px;background:rgba(255,255,255,.35)}
+.jauges i.vu{background:#fff}
+.story .qui{display:flex;align-items:center;gap:8px;font-weight:600}
+.story .qui img{width:28px;height:28px;border-radius:50%}
+.story .qui span{flex:1}
+.story .zone{position:absolute;top:70px;bottom:0;width:50%}
+.story .zone.g{left:0}.story .zone.d{right:0}
+</style>
+
+<div class="col">
+  <p class="maquette">Maquette · profil simulé, chiffres fictifs</p>
+
+  <div class="barre">
+    <h1>hexagoaltv</h1>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </div>
+
+  <div class="tete">
+    <div class="avatar"><img src="media/avatar.jpg" alt="Emblème Hexagoal TV"></div>
+    <dl class="stats">
+      <div><dt>publications</dt><dd>3</dd></div>
+      <div><dt>followers</dt><dd>312&nbsp;k</dd></div>
+      <div><dt>suivi(e)s</dt><dd>54</dd></div>
+    </dl>
+  </div>
+
+  <div class="ident">
+    <p class="nom">Hexagoal TV | Ligue 1, 2 et 3</p>
+    <p class="cat">Chaîne de télévision</p>
+    <p class="bio">Diffuseur officiel de la Ligue 1, de la Ligue 2 et de la Ligue 3.
+54 clubs, chaque journée, une seule destination.
+Dès 12,99 €/mois ↓</p>
+    <a class="lien" href="https://hexagoaltv.pages.dev" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>
+      hexagoaltv.pages.dev</a>
+  </div>
+
+  <div class="actions">
+    <button type="button" class="suivre" id="suivre" aria-pressed="false">Suivre</button>
+    <button type="button">Message</button>
+    <button type="button">Contacter</button>
+  </div>
+
+  <div class="une" id="une" aria-label="Stories à la une"></div>
+
+  <div class="onglets">
+    <span class="actif"><svg viewBox="0 0 24 24" aria-label="Publications"><path d="M3 3h18v18H3zM9 3v18M15 3v18M3 9h18M3 15h18"/></svg></span>
+    <span><svg viewBox="0 0 24 24" aria-label="Identifications"><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1M12 4a4 4 0 1 1 0 8 4 4 0 0 1 0-8z"/></svg></span>
+  </div>
+
+  <div class="grille">
+    <button type="button" class="tuile" data-post="a" aria-label="Ouvrir la publicité L'Hexagone s'allume">
+      <img src="media/cover-a.jpg" alt="">
+      <span class="coin"><svg viewBox="0 0 24 24"><path d="M14 3l7 7-4 1-3 3 1 5-2 2-4-5-5 5 5-5-5-4 2-2 5 1 3-3z"/></svg><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+      <span class="titre">54 clubs.<br><em>Une chaîne.</em></span>
+    </button>
+    <button type="button" class="tuile" data-post="b" aria-label="Ouvrir la publicité Verre liquide">
+      <img src="media/cover-b.jpg" alt="">
+      <span class="coin"><svg viewBox="0 0 24 24"><path d="M14 3l7 7-4 1-3 3 1 5-2 2-4-5-5 5 5-5-5-4 2-2 5 1 3-3z"/></svg><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+      <span class="titre">Enfin<br><em>réunies</em></span>
+    </button>
+    <button type="button" class="tuile" data-post="c" aria-label="Ouvrir la publicité Une seule destination">
+      <img src="media/cover-c.jpg" alt="">
+      <span class="coin"><svg viewBox="0 0 24 24"><path d="M14 3l7 7-4 1-3 3 1 5-2 2-4-5-5 5 5-5-5-4 2-2 5 1 3-3z"/></svg><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+      <span class="titre">Une seule<br><em>destination</em></span>
+    </button>
+  </div>
+</div>
+
+<div class="voile" id="voile-post" hidden>
+  <article class="post" role="dialog" aria-modal="true" aria-label="Publication">
+    <header><img src="media/avatar.jpg" alt=""><b>hexagoaltv</b><button type="button" class="fermer" data-fermer aria-label="Fermer">×</button></header>
+    <video id="lecteur" controls playsinline preload="metadata"></video>
+    <div class="gestes" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
+      <svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-11.8 7L4 20l1-4.2A8 8 0 1 1 20 12z"/></svg>
+      <svg viewBox="0 0 24 24"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg>
+      <svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-5-6 5z"/></svg>
+    </div>
+    <p class="legende" id="legende"></p>
+  </article>
+</div>
+
+<div class="voile" id="voile-story" hidden>
+  <div class="story" role="dialog" aria-modal="true" aria-label="Story à la une">
+    <img class="fond" id="story-img" alt="">
+    <div class="haut">
+      <div class="jauges" id="jauges"></div>
+      <div class="qui"><img src="media/avatar.jpg" alt=""><span id="story-nom"></span><button type="button" class="fermer" data-fermer aria-label="Fermer">×</button></div>
+    </div>
+    <button type="button" class="zone g" id="story-prec" aria-label="Story précédente"></button>
+    <button type="button" class="zone d" id="story-suiv" aria-label="Story suivante"></button>
+  </div>
+</div>
+
+<script>
+const POSTS = {
+  a: { src: "media/film-a.mp4", poster: "media/poster-a.jpg",
+       texte: "Ce soir, l'Hexagone s'allume. 54 clubs, trois championnats, et une seule chaîne pour tout suivre.\n\nLigue 1, Ligue 2, Ligue 3 : chaque journée et chaque montée, en direct sur Hexagoal TV.\n\nLe lien pour s'abonner est dans la bio.",
+       tags: "#Ligue1 #Ligue2 #Ligue3" },
+  b: { src: "media/film-b.mp4", poster: "media/poster-b.jpg",
+       texte: "Ligue 1 ici, Ligue 2 là, Ligue 3 on ne sait où. Sur Hexagoal TV, les trois sont enfin réunies.\n\nToutes les affiches et chaque journée, sur ton téléphone, ton ordinateur et ta télé. Dès 12,99 € par mois.\n\nLe lien est dans la bio.",
+       tags: "#Ligue1 #footfrançais #HexagoalTV" },
+  c: { src: "media/film-c.mp4", poster: "media/poster-c.jpg", vertical: true,
+       texte: "Tout le football français. Une seule destination.\n\nLigue 1, Ligue 2 et Ligue 3 dans la même appli, sur tous tes écrans.\n\nLe lien est dans la bio.",
+       tags: "#Ligue1 #Ligue2 #Ligue3" }
+};
+const UNE = [
+  { nom: "Offres",   images: ["media/poster_l1.jpg"] },
+  { nom: "Saison",   images: ["media/poster_saison.jpg"] },
+  { nom: "Affiches", images: ["media/poster_derby.jpg", "media/poster_ol.jpg"] },
+  { nom: "Trophée",  images: ["media/poster_trophee.jpg"] },
+  { nom: "Canal+",   images: ["media/poster_canal.jpg"] },
+  { nom: "Console",  images: ["media/poster_console.jpg"] }
+];
+const $ = id => document.getElementById(id);
+const voilePost = $("voile-post"), voileStory = $("voile-story"), lecteur = $("lecteur");
+
+$("suivre").addEventListener("click", e => {
+  const on = e.currentTarget.getAttribute("aria-pressed") !== "true";
+  e.currentTarget.setAttribute("aria-pressed", on);
+  e.currentTarget.textContent = on ? "Suivi(e)" : "Suivre";
+  e.currentTarget.style.background = on ? "var(--surface)" : "";
+  e.currentTarget.style.borderColor = on ? "var(--ligne)" : "";
+});
+
+document.querySelectorAll("[data-post]").forEach(b => b.addEventListener("click", () => {
+  const p = POSTS[b.dataset.post];
+  lecteur.poster = p.poster; lecteur.src = p.src; lecteur.classList.toggle("vertical", !!p.vertical);
+  const l = $("legende"); l.textContent = "";
+  const n = document.createElement("b"); n.textContent = "hexagoaltv";
+  const t = document.createElement("span"); t.className = "tags"; t.textContent = p.tags;
+  l.append(n, p.texte + "\n\n", t);
+  voilePost.hidden = false;
+  lecteur.play().catch(() => {});
+}));
+
+let une = null, rang = 0;
+function montreStory() {
+  $("story-img").src = une.images[rang];
+  $("story-img").alt = "Story " + une.nom;
+  $("story-nom").textContent = "hexagoaltv · " + une.nom;
+  $("jauges").innerHTML = une.images.map((_, i) => '<i class="' + (i <= rang ? "vu" : "") + '"></i>').join("");
+}
+function pas(d) {
+  const i = UNE.indexOf(une);
+  if (rang + d >= 0 && rang + d < une.images.length) rang += d;
+  else if (UNE[i + d]) { une = UNE[i + d]; rang = d > 0 ? 0 : une.images.length - 1; }
+  else return ferme();
+  montreStory();
+}
+UNE.forEach(u => {
+  const b = document.createElement("button"); b.type = "button";
+  b.innerHTML = '<span class="rond"><img src="' + u.images[0] + '" alt=""></span>';
+  b.append(u.nom);
+  b.addEventListener("click", () => { une = u; rang = 0; montreStory(); voileStory.hidden = false; });
+  $("une").append(b);
+});
+$("story-prec").addEventListener("click", () => pas(-1));
+$("story-suiv").addEventListener("click", () => pas(1));
+
+function ferme() {
+  lecteur.pause(); lecteur.removeAttribute("src"); lecteur.load();
+  voilePost.hidden = true; voileStory.hidden = true;
+}
+document.querySelectorAll("[data-fermer]").forEach(b => b.addEventListener("click", ferme));
+[voilePost, voileStory].forEach(v => v.addEventListener("click", e => { if (e.target === v) ferme(); }));
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") ferme();
+  if (!voileStory.hidden && e.key === "ArrowRight") pas(1);
+  if (!voileStory.hidden && e.key === "ArrowLeft") pas(-1);
+});
+</script>
+
+</body>
+</html>
