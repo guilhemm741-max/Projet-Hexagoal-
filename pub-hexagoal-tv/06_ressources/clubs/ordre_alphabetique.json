@@ -1,62 +1,224 @@
 {
  "1": [
-  "AJ Auxerre",
-  "Angers",
-  "AS Monaco",
-  "Brest",
-  "Le Havre AC",
-  "Le Mans",
-  "Lens",
-  "Lille",
-  "Lorient",
-  "Lyon",
-  "Marseille",
-  "Nice",
-  "Paris FC",
-  "Paris Saint-Germain",
-  "Stade Rennais",
-  "Strasbourg",
-  "Toulouse",
-  "Troyes"
+  {
+   "nom": "AJ Auxerre",
+   "k": 16
+  },
+  {
+   "nom": "Angers",
+   "k": 17
+  },
+  {
+   "nom": "AS Monaco",
+   "k": 8
+  },
+  {
+   "nom": "Brest",
+   "k": 4
+  },
+  {
+   "nom": "Le Havre AC",
+   "k": 18
+  },
+  {
+   "nom": "Le Mans",
+   "k": 13
+  },
+  {
+   "nom": "Lens",
+   "k": 9
+  },
+  {
+   "nom": "Lille",
+   "k": 5
+  },
+  {
+   "nom": "Lorient",
+   "k": 12
+  },
+  {
+   "nom": "Lyon",
+   "k": 7
+  },
+  {
+   "nom": "Marseille",
+   "k": 3
+  },
+  {
+   "nom": "Nice",
+   "k": 6
+  },
+  {
+   "nom": "Paris FC",
+   "k": 2
+  },
+  {
+   "nom": "Paris Saint-Germain",
+   "k": 1
+  },
+  {
+   "nom": "Stade Rennais",
+   "k": 11
+  },
+  {
+   "nom": "Strasbourg",
+   "k": 14
+  },
+  {
+   "nom": "Toulouse",
+   "k": 10
+  },
+  {
+   "nom": "Troyes",
+   "k": 15
+  }
  ],
  "2": [
-  "Annecy",
-  "AS Nancy Lorraine",
-  "Boulogne",
-  "Clermont Foot",
-  "Dijon FCO",
-  "Dunkerque",
-  "Grenoble",
-  "Guingamp",
-  "Metz",
-  "Montpellier",
-  "Nantes",
-  "Pau",
-  "Red Star FC 93",
-  "Rodez Aveyron",
-  "Saint-Étienne",
-  "Sochaux",
-  "Stade de Reims",
-  "Stade Laval"
+  {
+   "nom": "Annecy",
+   "k": 8
+  },
+  {
+   "nom": "AS Nancy Lorraine",
+   "k": 2
+  },
+  {
+   "nom": "Boulogne",
+   "k": 14
+  },
+  {
+   "nom": "Clermont Foot",
+   "k": 16
+  },
+  {
+   "nom": "Dijon FCO",
+   "k": 9
+  },
+  {
+   "nom": "Dunkerque",
+   "k": 10
+  },
+  {
+   "nom": "Grenoble",
+   "k": 18
+  },
+  {
+   "nom": "Guingamp",
+   "k": 13
+  },
+  {
+   "nom": "Metz",
+   "k": 5
+  },
+  {
+   "nom": "Montpellier",
+   "k": 3
+  },
+  {
+   "nom": "Nantes",
+   "k": 12
+  },
+  {
+   "nom": "Pau",
+   "k": 6
+  },
+  {
+   "nom": "Red Star FC 93",
+   "k": 7
+  },
+  {
+   "nom": "Rodez Aveyron",
+   "k": 11
+  },
+  {
+   "nom": "Saint-Étienne",
+   "k": 1
+  },
+  {
+   "nom": "Sochaux",
+   "k": 17
+  },
+  {
+   "nom": "Stade de Reims",
+   "k": 4
+  },
+  {
+   "nom": "Stade Laval",
+   "k": 15
+  }
  ],
  "3": [
-  "Amiens",
-  "Aubagne Air Bel",
-  "Bastia",
-  "Bourg-Péronnas",
-  "Caen",
-  "Cannes",
-  "Concarneau",
-  "Fleury",
-  "Le Puy-en-Velay",
-  "Orléans",
-  "Paris 13 Atletico",
-  "Quevilly-Rouen Métropole",
-  "Rouen",
-  "Thionville Lusitanos",
-  "Valenciennes",
-  "Versailles",
-  "VFC La Roche-sur-Yon",
-  "Villefranche Beaujolais"
+  {
+   "nom": "Amiens",
+   "k": 4
+  },
+  {
+   "nom": "Aubagne Air Bel",
+   "k": 16
+  },
+  {
+   "nom": "Bastia",
+   "k": 11
+  },
+  {
+   "nom": "Bourg-Péronnas",
+   "k": 18
+  },
+  {
+   "nom": "Caen",
+   "k": 5
+  },
+  {
+   "nom": "Cannes",
+   "k": 7
+  },
+  {
+   "nom": "Concarneau",
+   "k": 6
+  },
+  {
+   "nom": "Fleury",
+   "k": 8
+  },
+  {
+   "nom": "Le Puy-en-Velay",
+   "k": 9
+  },
+  {
+   "nom": "Orléans",
+   "k": 14
+  },
+  {
+   "nom": "Paris 13 Atletico",
+   "k": 12
+  },
+  {
+   "nom": "Quevilly-Rouen Métropole",
+   "k": 10
+  },
+  {
+   "nom": "Rouen",
+   "k": 2
+  },
+  {
+   "nom": "Thionville Lusitanos",
+   "k": 13
+  },
+  {
+   "nom": "Valenciennes",
+   "k": 15
+  },
+  {
+   "nom": "Versailles",
+   "k": 3
+  },
+  {
+   "nom": "VFC La Roche-sur-Yon",
+   "k": 1
+  },
+  {
+   "nom": "Villefranche Beaujolais",
+   "k": 17
+  }
  ]
 }

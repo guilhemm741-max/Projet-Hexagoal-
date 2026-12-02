@@ -8,7 +8,7 @@ H = os.path.dirname(os.path.abspath(__file__)); os.makedirs(os.path.join(H, 'cou
 key = lambda s: unicodedata.normalize('NFD', s).encode('ascii', 'ignore').decode().lower()
 ordre = json.load(open(os.path.join(H, 'ordre.json'))); noms = {}
 for L in (1, 2, 3):
-    clubs = sorted([(n, k) for l, k, n in ordre if l == L], key=lambda x: key(x[0])); noms[L] = [c[0] for c in clubs]
+    clubs = sorted([(n, k) for l, k, n in ordre if l == L], key=lambda x: key(x[0])); noms[L] = [{'nom': c[0], 'k': c[1]} for c in clubs]   # k : rang dans les données du site (= index du stade sur la carte)
     for i, (n, k) in enumerate(clubs):
         im = Image.open(os.path.join(H, 'originaux', f'L{L}_{k:02d}.png')).convert('RGBA'); im = im.crop(im.split()[3].getbbox())
         s = 200 / max(im.size); im = im.resize((max(1, round(im.size[0] * s)), max(1, round(im.size[1] * s))), Image.LANCZOS)
